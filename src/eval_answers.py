@@ -32,6 +32,12 @@ send_whole = False
 if len(sys.argv) > 3 and sys.argv[3] == "whole":
     send_whole = True
     results_path = "eval/answers_" + llm_model_name + "_top" + str(top_k) + "_whole.json"
+one_per_section = False
+if len(sys.argv) > 3 and sys.argv[3] == "unique":
+    send_whole = True
+    one_per_section = True
+    results_path = "eval/answers_" + llm_model_name + "_top" + str(top_k) + "_unique.json"
+search_depth = 30
 
 rules = """You answer questions about the Labour Act of Nepal (2017 / 2074).
 
@@ -86,6 +92,23 @@ def find_pieces(question):
     return found
 
 
+def find_pieces_unique(question):
+    question_vector = embed_model.encode(query_instruction + question, normalize_embeddings=True)
+    scores = vectors @ question_vector
+    best_positions = np.argsort(scores)[::-1][:search_depth]
+    found = []
+    sections_seen = []
+    for position in best_positions:
+        piece = pieces[position]
+        if piece["section_no"] in sections_seen:
+            continue
+        sections_seen.append(piece["section_no"])
+        found.append((piece, float(scores[position])))
+        if len(found) == top_k:
+            break
+    return found
+
+
 def build_prompt(question, found):
     text = "SECTIONS:\n\n"
     for piece, score in found:
@@ -132,14 +155,17 @@ def ask_llm(prompt):
 
 
 # ---------- Run the questions ----------
-print("Using top_k =", top_k, "| whole sections:", send_whole, "| already done:", len(results), "of", len(questions))
+print("Using top_k =", top_k, "| whole sections:", send_whole, "| one per section:", one_per_section, "| already done:", len(results), "of", len(questions))
 
 for row in questions:
     qid = row["id"]
     if qid in results:
         continue
 
-    found = find_pieces(row["question"])
+    if one_per_section:
+        found = find_pieces_unique(row["question"])
+    else:
+        found = find_pieces(row["question"])
     retrieved = []
     for piece, score in found:
         retrieved.append(piece["section_no"])
@@ -167,6 +193,7 @@ for row in questions:
         "gold": row["gold_sections"],
         "retrieved": retrieved,
         "answer": answer,
+        "prompt_words": len(prompt.split()),
     }
     with open(results_path, "w", encoding="utf-8") as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
@@ -253,3 +280,11 @@ print("   Wrongly refused               :", len(wrong_refusals), wrong_refusals)
 print("Questions with NO answer in the Act:", no_answer_total)
 print("   Refused correctly             :", no_answer_refused, "of", no_answer_total)
 print("   Answered anyway (check these) :", no_answer_answered)
+
+prompt_word_counts = []
+for row in questions:
+    qid = row["id"]
+    if qid in results and "prompt_words" in results[qid]:
+        prompt_word_counts.append(results[qid]["prompt_words"])
+if len(prompt_word_counts) > 0:
+    print("Average prompt length (words)    :", round(average(prompt_word_counts)))

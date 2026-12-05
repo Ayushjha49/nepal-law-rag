@@ -43,7 +43,7 @@ def average(numbers):
 answerable = []      # questions that have gold sections
 no_answer_scores = []  # best scores of the not_in_act questions
 
-print("id | type       | recall@5 | 1/rank | where the gold sections were | best score")
+print("id | type       | recall@" + str(recall_k) + " | 1/rank | where the gold sections were | best score")
 print("-" * 80)
 
 for row in questions:
@@ -117,7 +117,7 @@ for a in answerable:
     all_rrs.append(a["rr"])
 
 print("All answerable questions:", len(answerable))
-print("   Recall@5 :", round(average(all_recalls), 3))
+print("   Recall@" + str(recall_k) + " :", round(average(all_recalls), 3))
 print("   MRR      :", round(average(all_rrs), 3))
 
 for type_name in ["single", "multi"]:
@@ -129,7 +129,7 @@ for type_name in ["single", "multi"]:
             rrs.append(a["rr"])
     if len(recalls) > 0:
         print("Type", type_name + ":", len(recalls), "questions")
-        print("   Recall@5 :", round(average(recalls), 3))
+        print("   Recall@" + str(recall_k) + " :", round(average(recalls), 3))
         print("   MRR      :", round(average(rrs), 3))
 
 print("")

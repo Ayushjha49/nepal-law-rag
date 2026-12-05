@@ -80,3 +80,47 @@ Results saved to: `eval/answers_gemini-3.1-flash-lite_top10_whole.json` (the old
 **Interview version:**
 I search over small sub-section pieces for precision, but give the LLM the full parent section for context. This fixed answers where the model saw the wrong half of a section, without hurting refusals (12 of 12 still correct), at about 3 times the prompt size.
 It also showed me that "cited the right section" is a weak metric: one answer cited the right section but stated the wrong rule, which is why I am adding a hand-checked faithfulness review.
+
+---
+
+## Step 3: Experiment: one slot per section (6 Dec 2026)
+
+**What we did:** added a `unique` mode to `src/eval_answers.py`. The search takes the top 30 pieces, walks down the list best first, and keeps only the first piece of each section until it has 10 different sections. Gemini still gets whole sections. Also fixed the "Recall@5" label in `src/eval_retrieval.py` (it now prints Recall@10, built from `recall_k`).
+
+Run with: `python src/eval_answers.py 10 gemini-3.1-flash-lite unique`
+Results saved to: `eval/answers_gemini-3.1-flash-lite_top10_unique.json`
+
+**Why:** for row 15, all 10 search slots were filled by pieces of only two sections (52 and 53), so other sections never got a chance. Duplicates waste slots. In the `whole` run, Gemini saw only about 7 different sections per question on average, not 10.
+
+**Bug found on the way:** my two scripts measured different searches. `eval_retrieval.py` already kept one piece per section (Recall@10 = 0.979), but `eval_answers.py` kept duplicates (right section in pile = 0.958). So my retrieval score described a slightly better search than the one Gemini actually got. Lesson: the evaluation must use exactly the same retrieval as the real system.
+
+**Measure first:** before spending Gemini calls, I ran `eval_retrieval.py` to predict the result. It showed row 41 found at rank 9 (so this change should fix it) and row 15 still missed (so this change cannot fix it).
+
+**Fair test:** same 60 questions, same model, same top 10, whole sections in both runs. Only the duplicate removal changed.
+
+**Results:**
+
+| Setting | Right section in pile | Right section cited | Wrongly refused | No-answer refused correctly | Section text per question |
+|---|---|---|---|---|---|
+| Pieces | 0.958 | 0.938 | 3 (15, 18, 41) | 12 of 12 | about 510 words (estimate) |
+| Whole sections | 0.958 | 0.958 | 2 (15, 41) | 12 of 12 | 1,489 words |
+| Whole + one per section | 0.979 | 0.979 | 1 (15) | 12 of 12 | 2,075 words |
+
+Full prompt length (measured for the first time): 2,163 words on average, 3,312 at most.
+
+**What changed in the answers:** row 41 (working on the weekly day off) went from a refusal to the correct answer: substitute leave within twenty-one days [Section 42].
+
+**Cost:** about 40% more section text than the `whole` run (10 different sections instead of about 7).
+
+**Still failing:** row 15. Section 163 is not in the top 10 different sections. It needs a better search, not a different prompt.
+
+**Words I learned:**
+- *Recall@10*: (right sections found in the top 10) / (right sections needed).
+- *Reciprocal rank*: 1 / (position of the first right section), or 0 if missing. Rank 1 gives 1.0, rank 2 gives 0.5, rank 9 gives 0.11.
+- *MRR*: the average reciprocal rank over all answerable questions. Example: ranks 1, 2 and 9 give (1.0 + 0.5 + 0.11) / 3 = 0.54.
+
+**How far to trust it:** these fixes were chosen after looking at these same failures, so the 60-question set now flatters the system. With only one failure left, this set cannot guide more experiments. Next: grow the golden set with harder questions, and keep a separate blind test set for the final numbers.
+
+**Interview version:**
+I found that my retrieval metric and my end-to-end evaluation were using slightly different retrieval logic, so I aligned them. Then I removed duplicate sections from the top 10, which raised end-to-end recall from 0.958 to 0.979 and fixed one more wrong refusal, at about 40% more prompt text.
+Because I tuned on the same questions I measured on, I treat these as development numbers, and the final numbers will come from a separate blind test set.
