@@ -27,6 +27,11 @@ if len(sys.argv) > 2:
     llm_model_name = sys.argv[2]
 pause_seconds = 5
 results_path = "eval/answers_" + llm_model_name + "_top" + str(top_k) + ".json"
+sections_path = "data/clean/labour_act_2074_ready.json"
+send_whole = False
+if len(sys.argv) > 3 and sys.argv[3] == "whole":
+    send_whole = True
+    results_path = "eval/answers_" + llm_model_name + "_top" + str(top_k) + "_whole.json"
 
 rules = """You answer questions about the Labour Act of Nepal (2017 / 2074).
 
@@ -50,6 +55,11 @@ client = genai.Client(api_key=api_key)
 with open(pieces_path, "r", encoding="utf-8") as f:
     pieces = json.load(f)
 vectors = np.load(vectors_path)
+with open(sections_path, "r", encoding="utf-8") as f:
+    sections = json.load(f)
+section_by_number = {}
+for section in sections:
+    section_by_number[section["section_no"]] = section
 embed_model = SentenceTransformer(embed_model_name)
 
 questions = []
@@ -86,6 +96,21 @@ def build_prompt(question, found):
     return text
 
 
+def build_prompt_whole(question, found):
+    text = "SECTIONS:\n\n"
+    already_added = []
+    for piece, score in found:
+        number = piece["section_no"]
+        if number in already_added:
+            continue
+        already_added.append(number)
+        section = section_by_number[number]
+        text = text + "[Section " + number + ": " + section["section_title"] + "]\n"
+        text = text + section["text"] + "\n\n"
+    text = text + "QUESTION: " + question + "\n"
+    return text
+
+
 def ask_llm(prompt):
     last_error = None
     for attempt in range(4):
@@ -107,7 +132,7 @@ def ask_llm(prompt):
 
 
 # ---------- Run the questions ----------
-print("Using top_k =", top_k, "| already done:", len(results), "of", len(questions))
+print("Using top_k =", top_k, "| whole sections:", send_whole, "| already done:", len(results), "of", len(questions))
 
 for row in questions:
     qid = row["id"]
@@ -119,7 +144,10 @@ for row in questions:
     for piece, score in found:
         retrieved.append(piece["section_no"])
 
-    prompt = build_prompt(row["question"], found)
+    if send_whole:
+        prompt = build_prompt_whole(row["question"], found)
+    else:
+        prompt = build_prompt(row["question"], found)
 
     try:
         answer = ask_llm(prompt)
