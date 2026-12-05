@@ -1,0 +1,262 @@
+{
+  "1": {
+    "question": "How much extra pay do I get for overtime?",
+    "type": "single",
+    "gold": "31",
+    "retrieved": [
+      "31",
+      "30",
+      "31",
+      "19",
+      "145"
+    ],
+    "answer": "For working overtime, an employer must pay remuneration at a rate of 1.5 times the basic remuneration earned during regular working hours [Section 31]. \n\nIf you are a part-time employee, you are also entitled to 1.5 times your regular part-time remuneration for overtime work [Section 19]. \n\nHowever, if you are at a managerial level, an employment contract or collective agreement may provide other benefits instead of additional overtime pay [Section 31].\n\nThis is information, not legal advice."
+  },
+  "2": {
+    "question": "How much notice is needed before ending a job of more than one year?",
+    "type": "single",
+    "gold": "144",
+    "retrieved": [
+      "144",
+      "142",
+      "146",
+      "145",
+      "144"
+    ],
+    "answer": "At least thirty days' notice must be given prior to terminating employment for a period of more than one year [Section 144].\n\nThis is information, not legal advice."
+  },
+  "3": {
+    "question": "Can my employer make me work overtime, and if so how much extra will I be paid?",
+    "type": "multi",
+    "gold": "29;31",
+    "retrieved": [
+      "31",
+      "30",
+      "29",
+      "30",
+      "87"
+    ],
+    "answer": "An employer cannot compel you to work more than regular working hours [Section 29]. However, if an employer needs you to work overtime, it cannot exceed four hours a day and 24 hours a week [Section 30]. \n\nFor overtime work, your employer must pay you remuneration at a rate of 1.5 times your basic remuneration during regular hours [Section 31]. If you are a tourism worker sent to a workplace, you may choose between a field allowance, food allowance, or 1.5 times remuneration for overtime work [Section 87].\n\nThis is information, not legal advice."
+  },
+  "4": {
+    "question": "Do part-time workers get paid differently for overtime?",
+    "type": "single",
+    "gold": "19",
+    "retrieved": [
+      "19",
+      "31",
+      "10",
+      "19",
+      "31"
+    ],
+    "answer": "When a part-time worker works overtime, they are paid 1.5 times the remuneration they are entitled to based on their working hours or employment contract [Section 19]. By comparison, standard overtime for labor is paid at 1.5 times the basic remuneration receivable during regular hours of work [Section 31]. \n\nThis is information, not legal advice."
+  },
+  "5": {
+    "question": "Can my employer move me from a full-time job to part-time work without asking me?",
+    "type": "single",
+    "gold": "19",
+    "retrieved": [
+      "19",
+      "10",
+      "20",
+      "109",
+      "86"
+    ],
+    "answer": "No, an employer cannot move a full-time worker to part-time work without their consent [Section 19].\n\nThis is information, not legal advice."
+  },
+  "6": {
+    "question": "What does an employer owe me if he ends my job without the required notice?",
+    "type": "single",
+    "gold": "144",
+    "retrieved": [
+      "144",
+      "144",
+      "144",
+      "146",
+      "141"
+    ],
+    "answer": "If your employer terminates your employment without giving the required notice, they must pay you an amount equal to the remuneration for the required notice period [Section 144].\n\nThis is information, not legal advice."
+  },
+  "7": {
+    "question": "Which earlier laws were cancelled when the Labour Act 2074 came in?",
+    "type": "single",
+    "gold": "183",
+    "retrieved": [
+      "1",
+      "146",
+      "141",
+      "142",
+      "183"
+    ],
+    "answer": "The following earlier laws were repealed (cancelled) when the Labour Act came into effect:\n\n* The Labour Act, 1992 (2048) [Section 183]\n* The Industrial Apprenticeship and Training Act, 1983 (2039) [Section 183]\n* The Retirement Fund Act, 1986 (2042) [Section 183]\n\nThis is information, not legal advice."
+  },
+  "8": {
+    "question": "Who counts as a labour under this law?",
+    "type": "single",
+    "gold": "2",
+    "retrieved": [
+      "74",
+      "8",
+      "85",
+      "6",
+      "2"
+    ],
+    "answer": "A \"labour\" means a worker, employee, or person employed under any job title who performs physical or intellectual work for an employer [Section 2].\n\nThis is information, not legal advice."
+  },
+  "9": {
+    "question": "Who decides if there is a dispute about whether I was actually employed?",
+    "type": "single",
+    "gold": "12",
+    "retrieved": [
+      "12",
+      "114",
+      "12",
+      "12",
+      "115"
+    ],
+    "answer": "If there is a dispute over whether an employment relationship exists between an employer and a worker, it is settled by the Office [Section 12]. \n\nHowever, if the dispute is part of a matter that is already sub judice (under consideration) in the Department or a Court, it will be settled by the Department or Court [Section 12].\n\nThis is information, not legal advice."
+  },
+  "10": {
+    "question": "What is the minimum age for a child to work?",
+    "type": "not_in_act",
+    "gold": "",
+    "retrieved": [
+      "147",
+      "5",
+      "45",
+      "28",
+      "45"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nSection 5 prohibits employing a child contrary to law, but it does not state a specific minimum age.\n\nThis is information, not legal advice."
+  },
+  "11": {
+    "question": "My workplace is closed during the off-season. Do I still get any pay during that time?",
+    "type": "single",
+    "gold": "89",
+    "retrieved": [
+      "89",
+      "89",
+      "143",
+      "149",
+      "43"
+    ],
+    "answer": "Yes. If you are in regular employment at a seasonal enterprise that is closed during the off-season, your employer must pay you an amount equal to 25 percent of the remuneration you are entitled to during the period of off-season closure [Section 89]. During this time, workers are kept in reserve [Section 89].\n\nThis is information, not legal advice."
+  },
+  "12": {
+    "question": "Our union wants to go on strike. How much notice do we have to give, and who must be told?",
+    "type": "single",
+    "gold": "121",
+    "retrieved": [
+      "121",
+      "124",
+      "144",
+      "117",
+      "117"
+    ],
+    "answer": "To go on strike, you must give a written notice in advance of thirty days [Section 121]. \n\nThe notice must be submitted to the employer, and information must also be given to the local administration and the concerned Labour Office [Section 121]. \n\nThe notice must include your claims, demands, and the date on which the strike is to start [Section 121].\n\nThis is information, not legal advice."
+  },
+  "13": {
+    "question": "My employer fired me and I think it was unfair. How long do I have to challenge the decision?",
+    "type": "single",
+    "gold": "165",
+    "retrieved": [
+      "165",
+      "167",
+      "142",
+      "166",
+      "141"
+    ],
+    "answer": "You may make an appeal to the Labour Court within thirty-five days from the date you receive the notice of the termination decision [Section 165].\n\nThis is information, not legal advice."
+  },
+  "14": {
+    "question": "I am a foreign worker in Nepal. Can I send my salary back to my home country?",
+    "type": "single",
+    "gold": "26",
+    "retrieved": [
+      "26",
+      "90",
+      "23",
+      "23",
+      "22"
+    ],
+    "answer": "Yes. If you are a foreign worker who has obtained a work permit, you are allowed to send (repatriate) the salary you earned working in Nepal back to your home country in convertible foreign currency [Section 26]. Foreign citizens must obtain a work permit to work in Nepal, unless they are exempt due to diplomatic immunity or a treaty agreement [Section 23].\n\nThis is information, not legal advice."
+  },
+  "15": {
+    "question": "My employer never deposited my provident fund and gratuity. Who can I complain to and what can they make him do?",
+    "type": "single",
+    "gold": "163",
+    "retrieved": [
+      "53",
+      "52",
+      "52",
+      "52",
+      "53"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\n\nThe provided sections are about the rules and requirements for employer contributions to the provident fund [Section 52] and gratuity [Section 53].\n\nThis is information, not legal advice."
+  },
+  "16": {
+    "question": "Our company sells chemicals to factories. What paperwork must we give the factory owner about them?",
+    "type": "single",
+    "gold": "72",
+    "retrieved": [
+      "72",
+      "70",
+      "72",
+      "96",
+      "61"
+    ],
+    "answer": "You must provide the employer with details about the chemical material, including the chemical safety data sheet as prescribed [Section 72].\n\nThis is information, not legal advice."
+  },
+  "17": {
+    "question": "My complaint to the labour office could not be settled. How long does the office have to give a decision?",
+    "type": "single",
+    "gold": "115",
+    "retrieved": [
+      "115",
+      "114",
+      "167",
+      "165",
+      "165"
+    ],
+    "answer": "If the complaint could not be settled, the Office must make a decision on the basis of the available evidence within fifteen days [Section 115].\n\nThis is information, not legal advice."
+  },
+  "18": {
+    "question": "An inspector ordered our workshop to stop work because of danger. We think that is wrong. What can we do, and how fast must it be decided?",
+    "type": "single",
+    "gold": "77",
+    "retrieved": [
+      "76",
+      "76",
+      "76",
+      "76",
+      "76"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nThe provided sections cover stopping work during immediate danger, informing the employer, mitigating risks, and dispute settlement regarding work stoppages.\n\nThis is information, not legal advice."
+  },
+  "19": {
+    "question": "The agency that found me this job is asking me to pay them a commission. Is that allowed?",
+    "type": "single",
+    "gold": "67",
+    "retrieved": [
+      "163",
+      "67",
+      "131",
+      "131",
+      "167"
+    ],
+    "answer": "No, it is not allowed. No labour supplier is permitted to collect any kind of fee or commission from any labour whom it has supplied [Section 67].\n\nThis is information, not legal advice."
+  },
+  "20": {
+    "question": "A government office thinks one of our machines is dangerous. Can it ban us from using it?",
+    "type": "single",
+    "gold": "77",
+    "retrieved": [
+      "77",
+      "176",
+      "131",
+      "95",
+      "124"
+    ],
+    "answer": "Yes. If the Office determines that it is not appropriate to operate or use any equipment in the workplace, it can issue an order forbidding the use of that equipment [Section 77]. \n\nWhen issuing the order, the Office may also place a seal or Tancha on the equipment or a part of it [Section 77].\n\nThis is information, not legal advice."
+  }
+}

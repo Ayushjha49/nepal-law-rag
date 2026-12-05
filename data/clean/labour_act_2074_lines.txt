@@ -1,0 +1,2718 @@
+p1 | The Labour Act, 2017 (2074)
+p1 | Date of Authentication:
+p1 | 4 September 2017 (19 Bhadra 2074)
+p1 | Act number 14 of the year 2017 (2074)
+p1 | An Act Made for the Amendment and Consolidation of the Laws Relating to
+p1 | Labour
+p1 | Preamble:
+p1 | Whereas, it is expedient to amend and consolidate the laws relating to labour in
+p1 | order to provide for rights, interests and benefits of labours, develop good labour relations
+p1 | by making explicit provisions on the rights and duties of labours and employers and
+p1 | increase productivity by ending all forms of labour exploitation;
+p1 | Now, therefore, the Legislature-Parliament referred to in clause (1) of Article 296
+p1 | of the Constitution of Nepal has enacted this Act.
+p1 | Chapter-1
+p1 | Preliminary
+p1 | 1. Short title and commencement: (1) This Act may be cited as the "Labour Act,
+p1 | 2017 (2074)."
+p1 | (2) This Act shall commence forthwith.
+p1 | 2. Definitions: Unless the subject or the context otherwise requires, in this Act:
+p1 | (a) "Basic remuneration" means the basic remuneration to be received
+p1 | by a labour for employment, and this term also include amount of
+p1 | increment in remuneration after completion of one year of the
+p1 | employment period.
+p1 | (b) "Chief Executive" means a person who bears the final responsibility
+p1 | for the activities of the enterprise.
+p1 | (c) "Workplace" means the place or location where a labour works, and
+p1 | this term also includes a place or situation where a labour has to stay
+p1 | or visit in the course of the work.
+p1 | (d) "Office" means the Labour Office.
+p2 | (e) “Lockout" means the closure of any enterprise or workplace by the
+p2 | employer to prevent fully or partly the labours from performing their
+p2 | regular work.
+p2 | Provided that this term does not refer to a situation where the
+p2 | labours are held in reserve or where the work is stopped because of
+p2 | the occurrence of an immediate danger.
+p2 | (f) “Prescribed” or “as prescribed” means prescribed or as prescribed
+p2 | in the rules framed under this Act, and this term also includes a
+p2 | notice published in the Nepal Gazette as provided for in this Act or
+p2 | the rules framed under this Act.
+p2 | (g) "Inspector" means the senior labour inspector, labour inspector,
+p2 | senior occupational safety and health inspector and occupational
+p2 | safety and health inspector, and this term also includes any other
+p2 | employee deputed for inspection.
+p2 | (h) "Council" means the Central Labour Advisory Council formed
+p2 | pursuant to Section 102.
+p2 | (i) "Remuneration" means the basic remuneration to which a labour is
+p2 | entitled, and this term also includes an allowance.
+p2 | (j) "Enterprise" means any company, private firm, partnership firm,
+p2 | cooperative organization or association or other organization which
+p2 | is established, incorporated, registered or formed or operated in
+p2 | accordance with the prevailing law with the objective to carry on
+p2 | any industry, business or service, with or without profit motive.
+p2 | (k) "Ministry" means the Ministry of Labour and Employment,
+p2 | Government of Nepal.
+p2 | (l) "Main employer" means an employer who employs labours through
+p2 | a labour provider.
+p2 | (m) "Employer" means any person or enterprise that employs labours,
+p2 | and this term also includes a manager in the case of an enterprise,
+p2 | and a labour provider in the case of a labour supplied pursuant to
+p2 | this Act.
+p2 | (n) "Employment contract" means an agreement entered into between
+p2 | an employer and a labour in relation to the service, conditions and
+p3 | benefits of employment, and this term also includes the letter of
+p3 | appointment given by the employer to the labour.
+p3 | (o) "Employment period" means the period during which a labour is
+p3 | employed with an employer, and this term also includes the
+p3 | following period:
+p3 | (1) Period held in the reserve,
+p3 | (2) Period of leave with remuneration,
+p3 | (3) Period of unpaid leave taken for maternity or
+p3 | maternity care,
+p3 | (4) Period of leave taken for medical treatment in case of
+p3 | accident during or while working for the employer.
+p3 | (p) "By-law" means the by-law relating to conditions of service of the
+p3 | labours framed by an enterprise pursuant to Section 108, and this
+p3 | term also includes the financial administration by-law of the
+p3 | enterprise.
+p3 | (q) "Department" means the Department of Labour.
+p3 | (r) "Manager" means the chief executive of an enterprise. and this term
+p3 | also includes the chief of any section or unit so appointed as taking
+p3 | or exercising the final responsibility or authority.
+p3 | (s) "Managerial level labour" means a labour appointed to a post at the
+p3 | managerial or higher level thereof entrusting the authority to
+p3 | evaluate, control and supervise the work of labours on behalf of the
+p3 | employer, and this term also includes the manager.
+p3 | (t) "Social Security Fund" means the Social Security Fund established
+p3 | pursuant to the prevailing law.
+p3 | (u) "Collective agreement" means an agreement entered into between
+p3 | the employer or employers' association and the trade union or
+p3 | Collective Bargaining Committee on remuneration, conditions of
+p3 | service, benefits of the labours or matters of common concern to the
+p3 | employer and the labours.
+p3 | (v) "Collective
+p3 | Bargaining
+p3 | Committee"
+p3 | means
+p3 | the
+p3 | Collective
+p3 | Bargaining Committee referred to in sub-section (1) of Section 116.
+p3 | (w) "Labour Court" means the Labour Court formed pursuant to Section 151.
+p4 | (x) "Labour" means a worker or employee or a person employed with
+p4 | any job title who performs a physical or intellectual work for the
+p4 | employer.
+p4 | (y) "Labour supplier" means a person or body having obtained the
+p4 | license pursuant to Chapter 11 to supply labours.
+p4 | (z) "Strike" means a situation where labours collectively refuse to
+p4 | perform their regular work partially or completely.
+p4 | Provided that a situation where labours are on leave or
+p4 | stopped the work as a result of the occurrence of an immediate
+p4 | danger or have become unable to attend or perform the work due to
+p4 | a situation beyond the control of labours shall not be considered as
+p4 | a strike.
+p4 | Chapter-2
+p4 | Basic Provisions Relating to Labours
+p4 | 3. To remain as minimum standards: (1) This Act shall remain as minimum
+p4 | standards for labours and on matters relating to labours.
+p4 | (2) Where an employment contract is entered into between an employer
+p4 | and a labour with provisions to pay or receive remuneration or benefits lesser than
+p4 | the remuneration or benefits set forth in this Act and the rules framed under this
+p4 | Act or in contravention of the conditions set forth in this Act, such an employment
+p4 | contract shall be deemed to be contrary to this Act, and it shall, to that extent, be
+p4 | void.
+p4 | 4. Prohibition on employing in forced labour: (1) No person shall employ any
+p4 | labour in forced labour, directly or indirectly.
+p4 | (2) Notwithstanding anything contained in sub-section (1), the
+p4 | following work or service performed by a labour shall not be deemed to be forced
+p4 | labour:
+p4 | (a) Any work or service required to be performed under the duties of
+p4 | citizens as and when the nation so requires,
+p4 | (b) Any work or service required to be performed by any person in
+p4 | consideration for the sentence imposed by a decision or order of a
+p4 | court,
+p5 | (c) Any work or service required to be performed as a member of a
+p5 | community for the interest of such a community.
+p5 | Explanation: For the purpose of this Section, "forced labour" means any
+p5 | work or service performed by any labour against his or her will as a result of a
+p5 | threat of taking any action having financial, physical or mental impact if he or she
+p5 | does not perform such a work or service.
+p5 | 5. Prohibition on employment of children: No person shall so employ a child in
+p5 | any work as to be contrary to law.
+p5 | 6. Prohibition on discrimination: (1) No employer shall discriminate any labour on
+p5 | the ground of religion, colour, sex, caste, tribe, origin, language, ideological
+p5 | conviction or other similar ground.
+p5 | (2) Notwithstanding anything contained in sub-section (1), the
+p5 | following act shall not be considered as discrimination:
+p5 | (a) To give preference to any person for employment on the basis of
+p5 | inherent requirement of a work or service,
+p5 | (b) To engage a female labour who is pregnant in any work or service
+p5 | which is easier and suitable to her physical condition, without any
+p5 | reduction in the remuneration and benefits, or
+p5 | (c) To give preference to a labour with physical disability for such job
+p5 | responsibility as is suitable to his or her physical condition.
+p5 | 7. Prohibition on discrimination in remuneration for equal work: (1) No
+p5 | discrimination shall be made between the labours in remuneration for equal value
+p5 | of work on the ground of sex.
+p5 | (2) For the purpose of sub-section (1), whether the work is of equal
+p5 | value shall be determined on the basis of the nature of the concerned work, the
+p5 | time required for its performance, labour, skill and productivity.
+p5 | 8. Right relating to trade union: (1) Every labour shall, subject to this Act and other
+p5 | laws, have a right to form and operate a trade union, acquire the membership of,
+p5 | or get affiliated with, such union or involve in other activities relating to trade
+p5 | union.
+p5 | (2) While exercising the right relating to labour pursuant to this Act and
+p5 | other laws, the labour shall be dutiful and responsible towards the employer.
+p6 | 9. Right to remedy: In the event of infringement of any right conferred by this Act
+p6 | and other law to a labour, such a labour can get remedy pursuant to this Act or
+p6 | other law.
+p6 | Chapter- 3
+p6 | Provisions Relating to Employment
+p6 | 10. Types of employment: (1) An employer may engage a labour in any type of the
+p6 | following employment:
+p6 | (a) Regular employment,
+p6 | (b) Work-based employment,
+p6 | (c) Time-based employment,
+p6 | (d) Casual employment,
+p6 | (e) Part-time employment.
+p6 | Explanation: For the purpose of this Section, -
+p6 | (1) “Regular employment” means employment of any type whatever
+p6 | other than that set forth in clauses (b), (c) and (d).
+p6 | (2) “Work-based employment” means employment that the employer
+p6 | provides or has provided specifying any particular work or service
+p6 | for performance.
+p6 | (3) “Time-based employment” means employment that the employer
+p6 | provides or has provided to the labour specifying a certain period on
+p6 | the condition that the labour has to provide any service or perform
+p6 | any work within that period.
+p6 | (4) “Casual employment” means employment that the employer
+p6 | provides or has provided to the labour on the condition that the
+p6 | labour has to provide any service or perform any work, for seven
+p6 | days or less within a period of one month.
+p6 | (5) "Part-time employment" means employment that the employer
+p6 | provides or has provided to the labour on the condition that the
+p6 | labour has to perform a work in thirty-five hours or less than thirty-
+p6 | five hours in a week.
+p6 | (2) If there arises a question as to whether any employment is regular
+p6 | or not, it shall be determined as prescribed on the basis of the nature of the work,
+p6 | notwithstanding anything contained in the employment contract.
+p7 | 11. Prohibition on employment without entering into employment contract: (1)
+p7 | No employer shall employ a person without entering into an employment contract.
+p7 | (2) Notwithstanding anything contained in sub-section (1), it shall not
+p7 | be necessary to enter into an employment contract in writing for a casual
+p7 | employment.
+p7 | (3) While entering into an employment contract pursuant to sub-section
+p7 | (1), remuneration, benefits to be received by the labour, conditions of employment
+p7 | and other matters as prescribed shall be set out in such a contract.
+p7 | 12. Employment relationship to be established: (1) Where the employer enters into
+p7 | an employment contract with a labour or employs a labour verbally or engages a
+p7 | worker on casual employment, the employment relationship between the employer
+p7 | and the employee shall be established, or in the case of the casual employment,
+p7 | such relation is established from the date or time when the labour is employed or
+p7 | he or she provides the service.
+p7 | (2) Where there arises a dispute as to whether the employment
+p7 | relationship has existed between an employer and a labour, such a dispute shall be
+p7 | settled by the Office.
+p7 | (3) Where the dispute referred to in sub-section (2) is also included in
+p7 | any issue that is sub judice in the Department or a Court, such a dispute shall also
+p7 | be settled by the Department or Court.
+p7 | (4) For the purpose of sub-section (2), the Office may give an order to
+p7 | the employer to submit any evidence or document relating to the employment
+p7 | which remains in his or her custody, and if the employer does not submit such
+p7 | evidence or document in pursuance of the order, the employment relationship
+p7 | between the employer and the labour shall be deemed to have been established.
+p7 | 13. Provision relating to probation period: In entering into an employment contract
+p7 | with a labour, the employer may so enter into the contract that he or she remains
+p7 | in a probation period for six months, and terminate the employment contract with
+p7 | the labour if his or her work is not satisfactory during the probation period. After
+p7 | the end of the probation period of a labour in respect of whom the employment
+p7 | contract has not been so terminated, the employment relation shall ipso facto be
+p7 | deemed to be valid.
+p7 | 14. Continuity of existence of the employment relationship despite change in
+p7 | ownership: (1) In the case of a change in or transfer of ownership of any work or
+p8 | business or any part thereof of any employer or hand over of such a work or
+p8 | business to another person for its operation or creation of a new enterprise or
+p8 | business as a result of the merger of two or more enterprises or businesses, the
+p8 | employment relationship of the labour working in such an enterprise or business
+p8 | the ownership of which has been so changed or transferred or which has been so
+p8 | handed over to the other person for its operation or in the enterprise or business
+p8 | which has been merged shall continue to exist.
+p8 | (2) For the purpose of sub-section (1), the employer who so undertakes
+p8 | the ownership or acquires the ownership by way of transfer or undertakes
+p8 | responsibility to operate the work or business or, in the case of a merger of
+p8 | businesses or enterprises, the new enterprise or business created from such merger
+p8 | or, in the case of the transfer of the ownership and liability of a project in
+p8 | accordance with the prevailing law relating to private investment in the building
+p8 | and operation of infrastructures, the enterprise undertaking such ownership and
+p8 | liability shall bear the liability under this Act or the rules framed under this Act or
+p8 | the collective agreement, if any, entered into.
+p8 | Provided that if any agreement on interim management has been made
+p8 | between the previous employer, new employer and union of the concerned
+p8 | enterprise, the provisions of the agreement shall apply.
+p8 | 15. Continuity of existence of employment relationship during the period held in
+p8 | reserve: (1) If any special circumstance arises in the workplace, the employer may
+p8 | suspend the work and hold the worker in reserve.
+p8 | Explanation: For the purpose of this Section, "special circumstance"
+p8 | means a situation involving the shortage of electricity, water, raw materials or lack
+p8 | of financial resources or inability to reach the workplace or work or operate the
+p8 | workplace because of the occurrence of any situation beyond control.
+p8 | (2) Where any labour is held in reserve pursuant to sub-section (1), the
+p8 | employment relationship between such an employer and worker shall continue to
+p8 | exist.
+p8 | (3) Any employer employing ten or more labours may hold the labour
+p8 | in reserve for a period not exceeding fifteen days, pursuant to sub-section (1).
+p8 | Provided that if it is necessary to hold in reserve for more than the said period, the
+p8 | employer shall consult with the authorised trade union or labour relation
+p8 | committee.
+p9 | (4) Other provisions relating to holding the labour in reserve shall be as
+p9 | prescribed.
+p9 | Chapter-4
+p9 | Provisions Relating to Trainees and Apprentices
+p9 | 16. Trainees may be engaged in work: (1) Any enterprise may, by making an
+p9 | agreement with any educational institute, employ any person as an apprentice in
+p9 | accordance with the approved curriculum of such an institute.
+p9 | (2) The apprentice referred to in sub-section (1) shall not be deemed to
+p9 | be a labour for the purpose of this Act.
+p9 | Provided that if the person is employed contrary to the approved
+p9 | curriculum, he or she shall be deemed to be a labour in the regular employment.
+p9 | 17. Provisions relating to labour to be applicable: (1) Notwithstanding anything
+p9 | contained in Section 16, in employing an apprentice pursuant to this Chapter, he
+p9 | or she shall not be engaged in work for more than eight hours a day and forty-eight
+p9 | hours a week.
+p9 | (2) The provisions relating to occupational health and safety shall apply
+p9 | to the apprentices as if they were labours.
+p9 | (3) Where an apprentice meets with an accident in the course of
+p9 | performing the work of the enterprise, the enterprise shall, unless otherwise agreed
+p9 | between the enterprise and the educational institute, have medical treatment of
+p9 | such an apprentice, and provide compensation to him or her if he or she suffers
+p9 | grievous hurt, as if he or she were a labour.
+p9 | (4) The matters other than those set forth in sub-sections (1), (2) and (3)
+p9 | shall be as mentioned in the agreement between the enterprise and the educational
+p9 | institute.
+p9 | 18. Engagement in work as trainee labour: (1) An employer may employ any person
+p9 | as a trainee providing on the job training.
+p9 | (2) The period of training referred to in sub-section (1) shall not be more
+p9 | than one year.
+p9 | Provided that any period is specified by the prevailing law for a specific
+p9 | work or specific training period is required for it, a trainee may accordingly be
+p9 | employed for that period.
+p10 | (3) The employer shall provide the person employed a trainee pursuant
+p10 | to this Section with at least such facilities as may not be less than the minimum
+p10 | remuneration and other social security benefits including the sick leave, gratuity,
+p10 | provident fund and insurance.
+p10 | (4) The employer shall not be compelled to continue the employment of
+p10 | the trainee after the completion of the training period.
+p10 | Provided that if the same employer engages the trainee in work, the
+p10 | probation period shall not apply to him or her.
+p10 | Chapter-5
+p10 | Provisions Relating to Part-Time Labours
+p10 | 19. Part-time employment: (1) An employer may employ a labour for part time.
+p10 | Provided that a worker who works full time shall not be employed in part-
+p10 | time work without his or her consent.
+p10 | (2) The remuneration of part time labours shall be fixed generally on
+p10 | the basis of working time (hours) or on the basis of the employment contract
+p10 | entered into between the two parties.
+p10 | (3) While fixing the remuneration of the part time labours pursuant to
+p10 | sub-section (2), such remuneration shall be fixed on the basis of at least the
+p10 | monthly remuneration of the labours working full time at the same level for the
+p10 | work of same nature.
+p10 | (4) Where a labour employed part-time pursuant to this Section is
+p10 | employed in the overtime work, such a labour shall be provided with a
+p10 | remuneration that is 1.5 times of the remuneration to which he or she is entitled
+p10 | under sub-section (2).
+p10 | 20. Not to restrain from working elsewhere: No part time labour shall be restrained
+p10 | from working elsewhere.
+p10 | 21. Provisions relating to social security: In the case of a part-time labour who works
+p10 | for more than one employer, each employer shall, on the basis of the basic
+p10 | remuneration to which the labour is entitled, make contribution for gratuity,
+p10 | provident fund or other social security related benefits.
+p11 | Chapter-6
+p11 | Provisions Relating to Work Permit
+p11 | 22. Restriction on employment of foreigners: (1) No employer shall employ any
+p11 | foreign citizen as a labour without obtaining the work permit from the Department.
+p11 | (2) Notwithstanding anything contained in sub-section (1), the
+p11 | employer may, if the skilled labour that it needs cannot be supplied from among
+p11 | Nepali citizens, employ a foreign labour subject to this Section.
+p11 | (3) Prior to employing a foreign labour pursuant to sub-section (2), the
+p11 | employer shall publish an advertisement in a national daily newspaper in order to
+p11 | acquire the required skilled labour from among the Nepali citizens. If, in spite of
+p11 | such an advertisement, no application is received from any Nepali citizen as
+p11 | prescribed or any Nepali citizen cannot be selected, the employer may make an
+p11 | application, accompanied by the evidence thereof, to the Department for the work
+p11 | permit for employing a foreign labour.
+p11 | (4) The Department may, if it deems reasonable upon inquiring into the
+p11 | application received under sub-section (3) and the evidence attached therewith,
+p11 | issue a work permit for the employment of a foreign skilled labour.
+p11 | (5) Any employer who employs a foreign labour by obtaining the work
+p11 | permit pursuant to sub-section (4) shall make arrangement for making Nepali
+p11 | citizens skilled and gradual replacement of foreign labours.
+p11 | (6) The fees and other provisions relating to the work permit shall be as
+p11 | prescribed.
+p11 | 23. Foreign citizen to obtain work permit to work in Nepal: (1) A foreign labour
+p11 | shall obtain the work permit as prescribed in order to work in Nepal.
+p11 | (2) Notwithstanding anything contained elsewhere in this Act, any
+p11 | foreign citizen who work in Nepal shall, except where he or she is entitled to
+p11 | diplomatic immunity or is not required to obtain a work permit under any treaty
+p11 | or agreement concluded with the Government of Nepal, obtain a work permit as
+p11 | prescribed.
+p11 | 24. Work permit may be issued: Notwithstanding anything contained in Sections 22
+p11 | and 23, the Department may, upon maintaining the records, issue the work permit
+p11 | to foreign nationals in the following circumstance:
+p12 | (a) The chief executive of an enterprise with foreign investment or
+p12 | operated with foreign assistance and such number of labours as
+p12 | prescribed to work in that enterprise,
+p12 | (b) Any technician who comes to repair or maintain any machinery
+p12 | object or install any new technology or to do similar other unforeseen work for a
+p12 | period of three months or less than three months.
+p12 | 25. Language of the contract: While entering into the employment contract with a
+p12 | foreign labour and providing information relating to the work to be performed by
+p12 | him or her, conditions of his or her service and benefits, the employer shall enter
+p12 | into, or cause to be entered into, such a contract or provide such information in
+p12 | such a language that he or she understands or in the English language.
+p12 | 26. Remuneration may be repatriated in convertible foreign currency: Any
+p12 | foreign labour who has obtained the work permit pursuant to this Chapter shall be
+p12 | allowed to repatriate to his or her country the amount of remuneration earned by
+p12 | working in Nepal in a convertible foreign currency.
+p12 | 27. Remuneration, conditions of service, benefits of and other provisions relating
+p12 | to foreign labours: (1) The remuneration to which a foreign labour is entitled for
+p12 | the work performed, conditions of service and benefits of him or her shall be so
+p12 | mentioned in the time-based or task-based employment contract entered into
+p12 | between the employer and the labour as not being less favourable than the
+p12 | standards set by this Act or the rules framed under this Act.
+p12 | (2) The employment contract shall remain valid for such a period as
+p12 | mentioned in that contract, and failing such a provision, for a period not exceeding
+p12 | three years.
+p12 | (3) Other provisions relating to foreign labours shall be as prescribed.
+p12 | Chapter-7
+p12 | Provisions Relating to Working Hours
+p12 | 28. Working hours: (1) No employer shall employ labours to work more than eight
+p12 | hours a day and forty-eight hours a week.
+p12 | (2) The labours shall be provided with half an hour rest after five
+p12 | hours of continuous work.
+p12 | (3) In the cases of work which is not to be stopped and is to be carried
+p12 | out continuously, labours shall be provided with such a rest time turn by turn.
+p13 | (4) The rest time to be provided pursuant to sub-sections (2) and (3)
+p13 | shall be counted in the working hours referred to in sub-section (1).
+p13 | 29. Not to compel to work overtime: (1) No employer shall compel a labour to work
+p13 | more than the hours set forth in sub-section (1) of Section 28.
+p13 | (2) Notwithstanding anything contained in sub-section (1), if the non-
+p13 | performance of a work is likely to cause an adverse effect on the life, safety and
+p13 | health of any person or a serious loss or damage to the employer, the concerned
+p13 | labour may, subject to sub-section (1) of Section 30, be caused to work overtime.
+p13 | 30. Provisions relating to overtime: (1) Where an employer needs to cause any
+p13 | labour to work for more than the working hours specified subject to Section 28,
+p13 | such a labour may be caused to work not exceeding four hours a day and twenty-
+p13 | four hours a week.
+p13 | (2) The work which any labour has been caused by the employer to
+p13 | perform without giving the substitute leave pursuant to Section 42 shall be deemed
+p13 | to be an overtime work.
+p13 | 31. Additional remuneration to be paid: (1) While employing any labour to work
+p13 | overtime pursuant to Section 30, the employer shall pay to the labour remuneration
+p13 | at a rate of 1.5 times of the basic remuneration receivable during regular hours of
+p13 | work.
+p13 | (2) Notwithstanding anything contained in sub-section (1), nothing
+p13 | contained in this Section shall bar the collective agreement to provide for certain
+p13 | benefits or the providing of such benefits as mentioned in the employment contract
+p13 | in the case of the labour of managerial level, in lieu of the additional remuneration
+p13 | receivable for an overtime work.
+p13 | 32. Fixation of working hours: (1) Where an employment contract specifies the
+p13 | starting and finishing time of working hours for workers, it shall be followed
+p13 | accordingly or in its absence, it shall be as determined by the employer.
+p13 | (2) Other provisions relating to working hours shall be as prescribed.
+p13 | 33. Arrangement for transportation to be made: In employing a female labour
+p13 | where the working hours begin after the sunset or before the sun rise, the employer
+p13 | shall make necessary arrangement for transportation to and from the workplace.
+p14 | Chapter-8
+p14 | Provisions Relating to Remuneration
+p14 | 34. Entitlement of labours to remuneration: (1) Each worker shall be entitled to
+p14 | receive the remuneration and benefits from the date on which he or she starts the
+p14 | work.
+p14 | (2) The remuneration and benefits which a labour is entitled to shall be
+p14 | so specified in the employment contract as not to be less than that specified in this
+p14 | Act and the rules framed under this Act.
+p14 | (3) Except as mentioned in the collective agreement between the
+p14 | employer and the labour, the remuneration and benefits being received and
+p14 | enjoyed by the labour shall not be decreased.
+p14 | 35. Payment of remuneration: (1) In paying the remuneration to the labour, the
+p14 | employer shall make such payment in accordance with the provision, if any,
+p14 | mentioned in the employment contract to that effect, and failing such a provision,
+p14 | at such a time as determined by the employer.
+p14 | Provided that the remuneration shall be paid as follows to the following
+p14 | labour:
+p14 | (a) In the case of a labour working for a period of less than one month,
+p14 | within three days from the date of completion of the work.
+p14 | (b) In the case of a labour employed in a casual work, immediately after
+p14 | the completion of the work.
+p14 | (2) Notwithstanding anything contained in sub-section (1), the interval
+p14 | between the dates for payment of remuneration shall not be more than one month.
+p14 | 36. Entitlement to annual increment in remuneration (grade): Any labour who has
+p14 | completed one year of service period shall be entitled to an annual increment in
+p14 | remuneration (grade) each year in an amount equal to at least half a day
+p14 | remuneration based on the monthly basic remuneration to which the labour is
+p14 | entitled.
+p14 | 37. Entitlement to festival expense: (1) Each labour shall be entitled to an amount
+p14 | equal to the basic remuneration of one month as the festival expense each year for
+p14 | the festival to be celebrated according to his or her religion, culture and tradition.
+p14 | (2) A labour may make a written request to the employer for the
+p14 | payment of the festival expense referred to in sub-section (1) at one time in one
+p14 | fiscal year on the occasion of the main festival to be celebrated according to his
+p15 | or her religion, culture and tradition. In the case absent such a request, the festival
+p15 | expense shall be provided at the time of Dashain festival every year.
+p15 | (3) A labour who has not completed one year of service period on or
+p15 | before the day of payment of the festival expense shall be entitled to such expense
+p15 | in proportion to the period of service he or she has completed.
+p15 | 38. Prohibition on deduction of remuneration: (1) Except in the following
+p15 | circumstance, no amount shall be deducted from the remuneration receivable by
+p15 | the labour:
+p15 | (a) Any tax, fees leviable under law,
+p15 | (b) Any amount of contribution required to be made for provident fund
+p15 | or insurance or any other social security,
+p15 | (c) Any amount required to be deducted pursuant to the order or
+p15 | decision by any judicial or quasi-judicial body or arbitration,
+p15 | (d) Such amount as prescribed for such service or facility provided by
+p15 | the employer to the labour as prescribed,
+p15 | (e) Amount of remuneration for the period during which the labour
+p15 | remains absent from the work,
+p15 | (f) In the event of loss of or damage to cash or in-kind of the employer
+p15 | with ulterior motive or recklessly, such amount as mentioned in the
+p15 | cash or in-kind book or the amount equivalent to the production cost
+p15 | in the case of a manufactured good,
+p15 | (g) Such amount as specified in the collective agreement to be
+p15 | deductible from remuneration,
+p15 | (h) Membership fee chargeable by the trade union,
+p15 | (i) Amount of loan or advance provided or paid to the labour by the
+p15 | employer.
+p15 | (2) While deducting the amount pursuant to sub-section (c), (d), (e), (f),
+p15 | (g), (h) or (i), it shall be deducted from the monthly remuneration that remains
+p15 | after deducting the amounts set forth in sub-sections (a) and (b).
+p15 | (3) The limit of, procedure and other provisions relating to the amount
+p15 | deductible under sub-section (2) shall be as prescribed.
+p15 | (4) Where a labour dies or is relieved of service for any reason
+p15 | whatsoever before the amount deductible pursuant to this Section is deducted, such
+p15 | an amount may be deducted from any amount whatsoever payable to such a labour.
+p16 | (5) Where the amount to be deducted cannot be recovered even after
+p16 | making deductions pursuant to sub-section (4) and the labour has died, the
+p16 | employer shall give a notice of fifteen days to his or her heir under the law for the
+p16 | payment of such an amount.
+p16 | (6) Where the amount is not paid even within the period referred to in
+p16 | sub-section (5), the employer may make a petition to the court for the recovery of
+p16 | such an amount within thirty-five days of the expiry of the period.
+p16 | 39. Remuneration for reserve period:  Where a labour is held in reserve pursuant to
+p16 | this Act, the employer shall pay half the remuneration which he or she is entitled
+p16 | to until the work is resumed.
+p16 | Provided that such a labour shall not be required to make attendance in the
+p16 | workplace during the reserve period unless the requirement of attendance is
+p16 | mentioned in the notice on holding the labour in reserve.
+p16 | Chapter- 9
+p16 | Provisions Relating to Leave
+p16 | 40. Weekly leave: A labour shall get the weekly leave of one day in each month.
+p16 | 41. Public leave: (1) Each labour shall each year get a paid public leave of thirteen
+p16 | days including the May Day, and fourteen days including International Women
+p16 | Labour Day in the case of a female labour.
+p16 | (2) Notwithstanding anything contained in sub-section (1), the public
+p16 | holidays in the case of an enterprise shall be as determined by the regulatory
+p16 | authority, if any, that regulates such an enterprise and as determined by the
+p16 | employer in the other situations.
+p16 | 42. Substitute leave: (1) A labour who is involved in a work that must not be stopped
+p16 | or must be done continuously shall get the substitute leave in consideration for
+p16 | having worked on any day of weekly or public leave.
+p16 | (2) Any labour who has been engaged in work on a day of weekly or
+p16 | public leave shall be provided with the substitute leave within twenty-one days of
+p16 | the date of engagement in work.
+p16 | 43. Home leave: (1) Every labour shall get paid home leave at the rate of one day for
+p16 | twenty days of the period he or she has worked.
+p16 | (2) A labour who is employed in an educational institution or who gets
+p16 | summer or winter leave shall not get home leave.
+p17 | Provided that where such leave is lesser than the period of home leave, the
+p17 | labour shall get home leave for such number of days as is so lesser.
+p17 | 44. Sick leave: (1) A labour shall get paid sick leave of twelve days a year.
+p17 | Provided that a labour who work for a period of one year or lesser than one
+p17 | year shall get the sick leave proportionately.
+p17 | (2) A labour who seeks the sick leave for more than three consecutive
+p17 | days shall submit a certificate on his or her medical check-up by a recognized
+p17 | doctor.
+p17 | (3) Where a labour has to take leave because of sudden illness, the
+p17 | labour shall inform the employer or the person specified by the employer through
+p17 | the fastest means to the extent available.
+p17 | 45. Maternity leave: (1) A pregnant female labour shall get a maternity leave of a
+p17 | total of fourteen weeks before or after delivery.
+p17 | (2) A pregnant labour shall compulsorily take leave from at least two
+p17 | weeks before the expected date of delivery to at least six weeks after the date of
+p17 | delivery.
+p17 | (3) A female labour who takes the maternity leave referred to in sub-
+p17 | section (1) shall get full remuneration for sixty days and shall not get remuneration
+p17 | for the remaining period.
+p17 | (4) Where a recognized medical doctor recommends that the female
+p17 | labour who has delivered a baby needs further rest for her or her baby’s health, the
+p17 | employer shall approve unpaid leave of up to one month in addition to the period
+p17 | referred to in sub-section (1) or sanction such leave to be adjusted with other leave,
+p17 | in continuity with the maternity leave.
+p17 | (5) Where a female labour in a state of seven months’ pregnancy or
+p17 | more than seven months gives birth to a deceased child or suffers miscarriage, she
+p17 | shall get leave as if she made normal delivery.
+p17 | (6) Where the mother dies before the completion of sixty days of the
+p17 | birth of her child, the labour whose wife has so died may take paid leave for the
+p17 | remaining period for the care of the child from the employer for whom he is
+p17 | working.
+p17 | (7) If a male labour’s wife is going to deliver a baby, he shall get paid
+p17 | maternity care leave for a period of fifteen days.
+p18 | 46. Birth registration certificate to be submitted: Except where a newly born child
+p18 | dies, a female worker who is on maternity leave shall submit a copy of such birth
+p18 | registration certificate as prescribed to the employer.
+p18 | 47. Remuneration need not be paid: Notwithstanding anything contained elsewhere
+p18 | in this Chapter, where a provision is made that a female labour is to receive
+p18 | remuneration for the period of maternity leave from the Social Security Fund, the
+p18 | employer shall not be required to pay, to that extent, the remuneration referred to
+p18 | in this Chapter to the labour for such a period of leave.
+p18 | 48. Mourning leave: (1) Where a labour himself or herself has to mourn according to
+p18 | his or her religion or because her husband or his wife dies or a married female
+p18 | worker has to mourn on the death of her father or mother or father-in-law or
+p18 | mother-in-law, such a labour shall get a mourning leave of thirteen days.
+p18 | (2) The labour who goes on the mourning leave referred to in sub-
+p18 | section (1) shall get full remuneration.
+p18 | 49. Accumulation of leave: (1) A labour is entitled to accumulate the home leave and
+p18 | the sick leave for up to ninety days and forty-five days, respectively.
+p18 | (2) Where a labour is relieved of the service for any reason or dies, he
+p18 | or she or such family member of him or her as prescribed shall get the lump sum
+p18 | amount to be set by the last basic remuneration being drawn by him or her for his
+p18 | or her accumulated home leave and sick leave.
+p18 | (3) A labour whose accumulated leave exceeds the period specified in
+p18 | sub-section (1) shall, at the end of each year, get the amount to be set by his or her
+p18 | basic remuneration for the leave of such excess period.
+p18 | 50. Computation of year: A year shall, for the purpose of leave, be computed on the
+p18 | following basis:
+p18 | (a) Where it is determined by law, it shall be in accordance with such
+p18 | law,
+p18 | (b) Where it is determined by the regulatory body, it shall be in
+p18 | accordance with such provision,
+p18 | (c) Where it is not determined pursuant to clause (a) or (b), it shall be
+p18 | as set out in the employment contract,
+p18 | (d) Where it is not determined as set forth in clauses (a), (b) and (c), it
+p18 | shall be in accordance with the financial year of the Government of
+p18 | Nepal.
+p19 | 51. Leave not as a matter of right: (1) All leaves except the sick leave, mourning
+p19 | leave and maternity leave which the labour is entitled to pursuant to this Chapter
+p19 | are only facility and cannot be claimed as a matter of right.
+p19 | (2) In the case of leaves other than that mentioned in sub-section (1),
+p19 | the employer may, for the reason to be specified, refuse, withhold, deduct or alter
+p19 | the time of the approved leave, on the basis of the need of the work at the
+p19 | workplace.
+p19 | Chapter-10
+p19 | Provisions Relating to Provident Fund, Gratuity and Insurance
+p19 | 52. Contribution for provident fund: (1) The employer shall deduct ten percent of
+p19 | the basic remuneration of each labour, add cent percent to that amount and deposit
+p19 | the total amount for the purpose of provident fund.
+p19 | (2) The employer shall deposit the amount referred to in sub-section (1)
+p19 | in the Social Security Fund in the name of the concerned labour, with effect from
+p19 | the date on which he or she started to work.
+p19 | (3) Notwithstanding anything contained in the sub-section (2), the
+p19 | employer shall, in the following circumstance, deposit such provident fund amount
+p19 | as prescribed:
+p19 | (a) Until the Social Security Fund is established and comes into
+p19 | operation, or
+p19 | (b) Until the law relating to the Social Security Fund becomes
+p19 | applicable to the concerned employer.
+p19 | (4) In the case of a labour for whom the amount for provident fund was
+p19 | not contributed before the commencement of this Act, the employer shall
+p19 | contribute the amount for provident fund from the date of the commencement of
+p19 | this Act.
+p19 | (5) The amount for the provident fund deposited in the retirement fund
+p19 | or any other similar fund established under the laws in force at the time of the
+p19 | commencement of this Act or held in the custody of the employer shall be
+p19 | transferred to the Social Security Fund as prescribed after the commencement of
+p19 | this Act.
+p19 | (6) Notwithstanding anything contained elsewhere in this Section, the
+p19 | employer shall make payment of an additional amount equivalent to ten percent of
+p20 | the basic remuneration of such a labour if the amount for the provident fund cannot
+p20 | be deposited pursuant to Section (2) or (3) for any reason.
+p20 | 53. To receive gratuity: (1) The employer shall deduct an amount equivalent to eight
+p20 | point three and three (8.33) percent of the basic remuneration of each labour each
+p20 | month and deposit it for the purpose of gratuity.
+p20 | (2) The amount referred to in sub-section (1) shall be deposited in the
+p20 | Social Security Fund in the name of the concerned labour with effect from the date
+p20 | on which such a labour begins to work.
+p20 | (3) Notwithstanding anything contained in sub-section (2), the
+p20 | employer shall, in the following circumstance, deposit such amount of gratuity as
+p20 | prescribed:
+p20 | (a) Until the Social Security Fund is established and comes into
+p20 | operation, or
+p20 | (b) Until the law relating to the Social Security Fund is applicable to
+p20 | the concerned employer.
+p20 | (4) The employer shall provide the gratuity referred to in sub-section
+p20 | (1) from the date of the commencement of this Act in the case of a labour whom
+p20 | the gratuity is not required to be paid to before the commencement of this Act.
+p20 | (5) The amount for gratuity deposited in the retirement fund or any
+p20 | other similar fund established under the laws in force at the time of the
+p20 | commencement of this Act or held in the custody of the employer shall be
+p20 | transferred to the Social Security Fund as prescribed after the commencement of
+p20 | this Act.
+p20 | (6) Notwithstanding anything contained elsewhere in this Section, the
+p20 | employer shall pay to a labour an additional amount equivalent to eight point three
+p20 | and three (8.33) percent of the basic remuneration of such a labour if the amount
+p20 | for gratuity cannot be deposited for any reason pursuant to sub-section (2) or (3).
+p20 | (7) Any labour who is entitled to pension shall not get the gratuity
+p20 | referred to in this Act.
+p20 | 54. Medical insurance to be made: (1) The employer shall procure make an annual
+p20 | medical insurance of at least one hundred thousand rupees for each labour.
+p20 | (2) The premium required for the medical insurance referred to in sub-
+p20 | section (1) shall be borne by both the employer and the labour on pro rata basis.
+p21 | 55. Accidental insurance to be made: (1) The employer shall procure accidental
+p21 | insurance of at least seven hundred thousand rupees covering all kinds of accidents
+p21 | for each labour.
+p21 | (2) The whole premium required for the accidental insurance referred
+p21 | to in sub-section (1) shall be borne by the employer.
+p21 | (3) If a labour dies or gets completely incapacitated mentally or
+p21 | physically as a result of an accident, such a labour or his or her legal heir under
+p21 | the prevailing law shall get for compensation the cent percent of the amount of
+p21 | insurance referred to in sub-section (1).
+p21 | (4) If a labour gets injured or incapacitated in an accident, he or she
+p21 | shall get compensation on the basis of the percentage of incapacitation as
+p21 | prescribed.
+p21 | 56. Amount to be paid by the employer: Where a labour or his or her dependent heir
+p21 | is not able to obtain the amount of insurance because of the failure of the employer
+p21 | to procure insurance referred to in this Chapter or any recklessness or error made
+p21 | in the making of insurance, the employer shall pay an amount equivalent to the
+p21 | insurance to such a labour or dependent heir. \
+p21 | 57. Social security scheme to be applicable: Any employer or labour who so makes
+p21 | contribution in the social security scheme as to be entitled to the benefits including
+p21 | the provident fund, gratuity and medical insurance pursuant to the law relating to
+p21 | the Social Security Fund shall not be required to make additional contribution or
+p21 | insurance under this Chapter, to the extent of such contribution.
+p21 | Chapter- 11
+p21 | Provisions Relating to Supply of Labours
+p21 | 58. Labours may be employed through supplier: (1) The Ministry shall, on
+p21 | recommendation of the Council, publish a list of works in which labours may be
+p21 | employed through labour suppliers, by publishing a notification in the Nepal
+p21 | Gazette.
+p21 | (2) While employing a labour through a labour supplier pursuant to sub-
+p21 | section (1), the employer shall employ him or her in any work other than the core
+p21 | work of the business or service.
+p21 | (3) While inviting or submitting any kind of proposal or tender for the
+p21 | purpose of supplying or causing to supply a labour through a labour supplier or
+p22 | entering into an agreement for the supply of labour, such proposal or tender or
+p22 | agreement shall be invited or submitted or entered into so that the remuneration
+p22 | and other benefits of the labour to be supplied shall not be less than that specified
+p22 | in this Act.
+p22 | (4) Any proposal or tender invited or submitted or agreement entered
+p22 | into contrary to sub-section (3) shall ipso facto be invalid.
+p22 | Explanation: For the purpose of this Section, "core work" means the work
+p22 | mentioned while establishing the business and work directly related thereto.
+p22 | 59. License to be obtained: (1) A company that wishes to supply labours shall obtain
+p22 | a license pursuant to this Act.
+p22 | Explanation: For the purpose of this Chapter, "company" means any
+p22 | company incorporated in accordance with law.
+p22 | (2) A company that wishes to obtain a license shall make an application
+p22 | in the prescribed format, accompanied by such fees, details and documents as
+p22 | prescribed, to the Office of the concerned area.
+p22 | Provided that a company that wishes to supply labours in an area with more
+p22 | than one Offices shall make an application in the prescribed format, accompanied
+p22 | by such fees, details and documents as prescribed, to the Department in order to
+p22 | obtain the license.
+p22 | (3) If the content of an application received pursuant to sub-section (2)
+p22 | seems to be reasonable upon its examination, the Department or Office shall, by
+p22 | taking such a deposit or bank guarantee as prescribed, issue the license to such an
+p22 | applicant on such conditions and in such a format as prescribed not later than
+p22 | fifteen days.
+p22 | (4) While issuing a license pursuant to sub-section (3), the work or
+p22 | service and scope of work relating to the supply of labours shall be mentioned in
+p22 | such a license.
+p22 | Provided that the same company shall not be allowed to supply labours for
+p22 | more than two works or services.
+p22 | (5) Any organization or person carrying out labour supply related
+p22 | business at the time of commencement of this Act shall, not later than six months
+p22 | from the date of commencement of this Act, incorporate a company carrying out
+p22 | the business of supplying labours in accordance with the prevailing company law
+p22 | and obtain the license pursuant to this Section.
+p23 | 60. Submission of details by licensee: A licensee who has obtained a license from
+p23 | the Office shall submit to the Office, and a licensee who has obtained a license
+p23 | from the Department shall submit to the Department, such details as prescribed
+p23 | before the last day of the month of Poush (mid January) each year.
+p23 | 61. Obligations of labour supplier: (1) The labour supplier shall not perform acts
+p23 | and actions contrary to the conditions or directions as prescribed under this Act or
+p23 | the rules framed under this Act.
+p23 | (2) The labour supplier shall, in the capacity of the employer referred
+p23 | to in this Act, provide such remuneration and other benefits regularly to the labour
+p23 | it supplies as may not be less than that determined under this Act.
+p23 | (3) The labour supplier shall regularly obtain information as to whether
+p23 | or not the main employer has taken or made such measures and provisions or
+p23 | arrangements as required to be taken or made in the workplace for occupational
+p23 | safety and health of the labour, and recommend for making such arrangements
+p23 | immediately if it is found that such arrangements have not been made.
+p23 | (4) Where it is found that the main employer has not implemented the
+p23 | recommendation referred to in sub-section (3), the labour supplier shall give
+p23 | information thereof to the Department or concerned Office.
+p23 | 62. Revocation, suspension of license or fine: (1) The Department or Office issuing
+p23 | the license may revoke the licence of a labour supplier in the following
+p23 | circumstance:
+p23 | (a) If the labour supplier makes an application in writing for the
+p23 | revocation of his or her license, or
+p23 | (b) If, in spite of the fine imposed pursuant to sub-section (6), the labour
+p23 | supplier continues to violate the conditions specified or directions
+p23 | issued pursuant to this Act or the rules framed under this Act.
+p23 | (2) Prior to the revocation of a license pursuant to clause (b) of sub-
+p23 | section (1), the concerned labour supplier shall be provided with an opportunity
+p23 | of at least seven days to furnish his or her explanation.
+p23 | (3) A notice on the decision made to revoke the license pursuant to this
+p23 | Section shall be published publicly.
+p23 | (4) Notwithstanding anything contained elsewhere in this Section, if it
+p23 | appears that the labour supplier whose license has been revoked has any financial
+p23 | liability towards the Government of Nepal or any labour, he or she shall not get
+p24 | immunity from the performance of such liability by the reason of the revocation
+p24 | of the license.
+p24 | (5) The Department or Office may suspend as prescribed the license of
+p24 | any labour supplier if such a labour supplier fails to comply with the terms
+p24 | specified in and directions given under this Act and the rules framed under this
+p24 | Act.
+p24 | (6) If any labour supplier fails to comply with the terms specified in and
+p24 | directions given under this Act and the rules framed under this Act, the Department
+p24 | or Office may impose on such a labour supplier a fine not exceeding twenty-five
+p24 | thousand rupees for the first time.
+p24 | 63. Payment of remuneration and other benefits: (1) In the event of revocation of
+p24 | the license of a labour supplier, such a labour supplier shall pay such amount of
+p24 | remuneration and other benefits as is payable to a labour within fifteen days.
+p24 | (2) In the event of failure to pay the amount of remuneration and other
+p24 | benefits receivable by a labour within the period specified in sub-section (1), the
+p24 | Department or Office that has issued the license shall arrange the payment of such
+p24 | amount from the deposit or bank guarantee furnished or given by such a labour
+p24 | supplier  to such a labour at the time of obtaining the license.
+p24 | (3) Where the amount of deposit or bank guarantee is not sufficient to
+p24 | pay the remuneration and other benefits pursuant to sub-section (2), the payment
+p24 | shall be made on pro rata basis. If such a labour supplier body is liquidated or
+p24 | dissolved, payment of the remaining remuneration and other benefits shall be made
+p24 | in accordance with the prevailing law. If such a body is continuing other activities
+p24 | without being dissolved or liquidated, the Office shall give an order for the
+p24 | payment of such remuneration and benefits from its other properties.
+p24 | 64. Obligations of the main employer: (1) The main employer shall, while
+p24 | employing a labour through a licensee labour supplier, so employ him or her in
+p24 | accordance with the agreement entered with such a labour supplier.
+p24 | (2) The main employer shall, before entering into the agreement,
+p24 | arrange for the provision of such remuneration and benefits as may not be less
+p24 | than that specified in this Act or the rules framed under this Act to the labour.
+p24 | (3) The main employer shall regularly obtain information as to whether
+p24 | or not the labour supplier has provided the remuneration and benefits regularly to
+p24 | the labour employed through such a labour supplier.
+p25 | (4) If, while obtaining information pursuant to sub-section (3), it is
+p25 | found that the labour supplier has not provided the remuneration and benefits to
+p25 | the labour, the main employer shall immediately recommend the labour supplier
+p25 | to provide such remuneration and benefits and give information thereof to the
+p25 | Department or Office as well.
+p25 | (5) If the labour supplier fails to provide the remuneration and benefits
+p25 | to the labour in spite of the request made pursuant to sub-section (4), the main
+p25 | employer shall give information thereof to the Department or Office.
+p25 | (6) If information is received pursuant to sub-section (5) or information
+p25 | is received through any other means about the labour supplier’s failure to provide
+p25 | the remuneration and benefits to a labour, the Department or Office may make
+p25 | payment from the deposit or bank guarantee furnished by such a labour supplier
+p25 | at the time of obtaining the license.
+p25 | (7) The main employer shall take or make such measures and provisions
+p25 | or arrangements as required to be taken or made at the workplace for occupational
+p25 | safety and health.
+p25 | (8) If the remuneration or benefits to be provided to the labour pursuant
+p25 | to the prevailing law increase after the agreement between the labour supplier and
+p25 | the main employer has been made, the main employer shall add and pay such
+p25 | increased remuneration or benefits.
+p25 | (9) No labour shall be supplied from any enterprise established with the
+p25 | involvement of the main employer or of any manager or director or family
+p25 | member, on his or her behalf.
+p25 | (10) Other provisions relating to the obligations of the main employer
+p25 | shall be as prescribed.
+p25 | 65. To make inspection, supervision and monitoring: (1) The Office shall regularly
+p25 | make inspection and monitoring as to whether or not the labour supplier has acted
+p25 | in accordance with this Act or the rules framed under this Act and the directions
+p25 | and conditions given and prescribed pursuant to this Act and the rules framed
+p25 | under this Act.
+p25 | (2) If it is found from an on-site inspection, monitoring or any other
+p25 | means that any labour supplier has not acted pursuant to this Act and the rules
+p25 | framed under this Act or the conditions specified as applicable to him or her, the
+p25 | Office may give necessary direction to the labour supplier.
+p26 | (3) It shall be the duty of the concerned labour supplier to comply with
+p26 | the direction given pursuant to sub-section (2).
+p26 | 66. Liability of labours to rest on the main employer: Where any main employer
+p26 | employs any labour by supplying such a labour through a person or company who
+p26 | has not obtained the license to supply labours pursuant to this Act or contrary to
+p26 | the provisions of this Act, such a labour shall be deemed to be a labour of the main
+p26 | employer.
+p26 | 67. Prohibition on collecting fee from labour: No labour supplier shall collect any
+p26 | kind of fee or commission from any labour whom it has supplied.
+p26 | Chapter-12
+p26 | Provisions Relating to Occupation Safety and Health
+p26 | 68. Formulation of safety and health Policy: (1) Subject to the provisions of this
+p26 | Act, the rules framed under this Act and directions given pursuant to this Act and
+p26 | the rules framed under this Act, the employer shall formulate and implement a
+p26 | policy on safety and health of the labours and other persons at the workplace.
+p26 | (2) The policy formulated pursuant to sub-section (1) shall be registered
+p26 | with the Office.
+p26 | (3) Other provisions relating to the safety and health policy to be
+p26 | formulated by the employer shall be as prescribed.
+p26 | (4) The Office shall regularly monitor as to whether or not the safety
+p26 | and health policy formulated by the employer under this Section has been
+p26 | complied with.
+p26 | 69. Duties of employer towards labour: (1) The duties of the employer towards the
+p26 | labour in respect of occupational safety and health shall be as follows:
+p26 | (a) To make safe environment for work by making appropriate
+p26 | safety and health arrangements at the workplace,
+p26 | (b) To make provision for the use, operation, storing and
+p26 | transportation of chemical, physical or biological materials
+p26 | or equipment so that it would not adversely affect the safety
+p26 | and health,
+p26 | (c) To provide necessary information, notice and training
+p26 | relating to the safety and health to the labour, as required,
+p27 | (d) To provide necessary training and information in an
+p27 | appropriate language to the labour in relation to the use and
+p27 | operation of the equipment or chemical, physical or
+p27 | biological materials related to the work,
+p27 | (e) To make proper arrangement for the safe entry and exit from
+p27 | the workplace,
+p27 | (f) To provide personal safety means to the labour, as required,
+p27 | and
+p27 | (g) To make such other provisions as prescribed.
+p27 | (2) The employer shall not collect any fee or charge from a labour in
+p27 | consideration for the provision of any safety related facility or equipment to the
+p27 | labour.
+p27 | 70. Duties of employer towards non-labour: (1) The employer shall make such
+p27 | provision as may be necessary to avoid any adverse effect on the safety and health
+p27 | of any non-labour who walks in and out of, or passes through, the workplace.
+p27 | (2) Where any operating system of the workplace is likely to cause any
+p27 | harmful effect or risk on the safety or health of any person, the employer shall
+p27 | make arrangement for giving, putting a signal or providing information in that
+p27 | respect.
+p27 | (3) Any enterprise that uses or manufactures chemical materials shall
+p27 | so manage that the chemical substance, gas or any other thing emitting during the
+p27 | operation of its business does not cause any adverse effect on the local animals,
+p27 | vegetation, human beings and environment.
+p27 | 71. Duties of the responsible person: (1) It shall be the duty of the responsible person
+p27 | to ensure whether any workplace, equipment, product or material is safe and
+p27 | healthy for the concerned work.
+p27 | Explanation: For the purpose of this Section, "responsible person" means
+p27 | any person who has the ownership or control over the workplace, equipment,
+p27 | product or material, and this term also includes any person or organization
+p27 | assigned with the ownership or control in accordance with the agreement, if any,
+p27 | made in relation to the chief of such a workplace, use of the equipment, product
+p27 | or material.
+p28 | 72. Duties of manufacturers, importers and suppliers: (1) The duties of the
+p28 | manufacturer, importer or supplier of any equipment, product or material to be
+p28 | used at the workplace shall be as follows:
+p28 | (a) To manufacture, import and supply equipment, product or material
+p28 | found suitable from the examination for the operation and use at the
+p28 | workplace from the viewpoint of safety and health;
+p28 | (b) To determine such a method or process for using or operating such
+p28 | equipment, product or material properly so that the safety and health
+p28 | of the concerned persons at the workplace is not affected adversely,
+p28 | (c) To identify possible risks of causing adverse effect on the safety
+p28 | and health by the use of such equipment, product or material,
+p28 | (d) To conduct necessary research, use or experiment to eliminate or
+p28 | minimize the risks identified pursuant to clause (c),
+p28 | Provided that where there is a reasonable ground to believe
+p28 | in the results of any research, use or experiment conducted earlier
+p28 | by any other person such a research, use or experiment may be given
+p28 | recognition.
+p28 | (e) To prepare a manual in order to provide all the information relating
+p28 | to the necessary measures required to be taken, from the viewpoint
+p28 | of safety and health, during the operation and use of the equipment,
+p28 | product or material to be operated or used at the workplace.
+p28 | (2) A person or organization that manufactures or installs any
+p28 | equipment to be used in the workplace shall give the employer a report in writing
+p28 | to the effect that such equipment so manufactured or installed, if used properly,
+p28 | will not cause any adverse effect on the safety or health of any person.
+p28 | (3) If any equipment, product or material is not used in accordance with
+p28 | the information or instruction provided by the manufacturer or supplier providing
+p28 | such equipment, product or material in relation to the use of the equipment,
+p28 | product or material, such equipment or material shall, for the purpose of this
+p28 | Section, not be deemed to have been used properly.
+p28 | (4) The manufacturer, importer or supplier of any chemical material to
+p28 | be used in the workplace shall provide the employer with such other details
+p28 | including the chemical safety data sheet in relation such material as prescribed.
+p29 | 73. Duties of labour: (1) The duties of the labour in relation to occupational safety
+p29 | and health shall be as follows:
+p29 | (a) Not to perform any such act in the workplace intentionally or
+p29 | recklessly that may cause adverse effect or risk on the safety
+p29 | and health of him or her or of others,
+p29 | (b) To provide necessary assistance to the employer and
+p29 | concerned person in the fulfilment of any duties mentioned
+p29 | in this Chapter, (c)
+p29 | To obtain information about the manuals, instructions and
+p29 | other matters prepared for the operation and use of the
+p29 | equipment, product or material to be operated and used in the
+p29 | workplace safely and cautiously,
+p29 | (d) To operate and use the workplace, equipment, product or
+p29 | material safely and cautiously in accordance with the
+p29 | manuals, information and instructions prepared for the
+p29 | operation and use of such a workplace, equipment, product
+p29 | or material, and
+p29 | (e) To use compulsorily the personal safety equipment provided
+p29 | by the employer.
+p29 | 74. To form safety and health committee: (1) The employer shall form such a safety
+p29 | and health committee with representation of the labours also as prescribed in an
+p29 | enterprise where twenty or more labours are employed.
+p29 | (2) For the purpose of sub-section (1), the labours employed through a
+p29 | labour supplier shall also be counted.
+p29 | (3) The functions, duties and powers of the safety and health committee
+p29 | formed pursuant to sub-section (1) shall be as follows:
+p29 | (a) To give advice to the employer regularly on the arrangement
+p29 | on safety and health required to be made in the workplace
+p29 | and on making such an arrangement effective,
+p29 | (b) To evaluate the arrangement on safety and health made in the
+p29 | workplace, and draw the attention of the employer for
+p29 | making such an arrangement more effective,
+p30 | (c) In the event of failure to do the act in spite of the attention
+p30 | drawn pursuant to clause (b), to give information thereof to
+p30 | the Office,
+p30 | (d) To review each year the safety and health policy formulated
+p30 | pursuant to Section 68,
+p30 | (e) To perform such other functions as prescribed.
+p30 | 75. Saving from action: No employer shall take disciplinary action against any labour
+p30 | for the sole reason that he or she has committed the following act:
+p30 | (a) To give information, notice or make or assist in the making of a
+p30 | complaint against the employer as to failure to make arrangements
+p30 | on safety and health,
+p30 | (b) To do any act in the capacity of a member of the safety and health
+p30 | committee referred to in Section 74, or
+p30 | (c) To stop the work pursuant to Section 76 or 77 because of occurrence
+p30 | of an immediate danger to safety and health.
+p30 | 76. To stop work in the case of immediate danger: (1) Where it is likely to cause
+p30 | bodily injury or risk to, or serious effect on the health of, a labour or other person
+p30 | or cause unexpected loss or damage to any equipment, product or material if any
+p30 | work is not stopped immediately, the labour involved in such a work shall give
+p30 | information thereof to the employer or responsible person referred to in Section 71.
+p30 | (2) The employer or responsible person shall, upon receipt of the
+p30 | information referred to in sub-section (1), immediately give appropriate direction
+p30 | in that respect.
+p30 | (3) Where the employer or responsible person is not available for the
+p30 | time being for the purpose of giving information referred to in sub-section (1), the
+p30 | labour himself or herself may stop such a work.
+p30 | (4) Where the work is stopped pursuant to sub-section (3), the labour
+p30 | who so stops the work shall immediately give information thereof to the employer
+p30 | or responsible person through the fastest means.
+p30 | (5) The employer or responsible person shall, upon receipt of the
+p30 | information referred to in sub-section (4), immediately inquire into the matter and
+p30 | prevent or mitigate the risks resulted therefrom.
+p31 | (6) Where there arises any dispute between the labour and the employer
+p31 | as to whether or not there has arisen any risk necessitating the stoppage of the
+p31 | work and the provision made for the prevention or mitigation of the risk is
+p31 | adequate, any party may make an application to the Office for the settlement of
+p31 | such a dispute.
+p31 | (7) On receipt of the application pursuant to sub-section (6), the Office
+p31 | shall settle such a dispute upon examining the matter and hearing both the parties,
+p31 | and also examining the evidence if so required.
+p31 | (8) A decision made for the settlement of such a dispute shall be final
+p31 | and both the employer and the labour shall abide by such a decision.
+p31 | (9) Notwithstanding anything contained elsewhere in this Section, no
+p31 | work shall be stopped with the intention of causing loss or damage, trouble to or
+p31 | satisfy enmity with the employer.
+p31 | (10) During the time when the work remains stopped pursuant to this
+p31 | Section, the employer may engage a labour in another work subject to the
+p31 | conditions of his or her service.
+p31 | 77. Direction to stop the work: (1) Where it appears from the inspection or any other
+p31 | source that there exists a ground that an immediate danger has arisen or is likely
+p31 | to arise in the safety and health of the labour or other person in the workplace of
+p31 | any enterprise, the Office may give direction to the employer to immediately stop
+p31 | the work in such a workplace.
+p31 | (2) A direction to be issued pursuant to sub-section (1) shall set out,
+p31 | inter alia, the reason and ground why such danger has so arisen.
+p31 | (3) While issuing the direction pursuant to sub-section (1), the Office
+p31 | may, if it appears that it is not appropriate to operate or use any equipment in the
+p31 | workplace, issue an order forbidding the use of such equipment, and while so
+p31 | issuing the order, it may also affix a seal or Tancha on such equipment or any part
+p31 | of it.
+p31 | (4) If the Office gives direction to stop a work pursuant to sub-section
+p31 | (1), the employer shall immediately stop the work.
+p31 | (5) The employer who is not satisfied with a direction given by the
+p31 | Office pursuant to this Section may make an application to the Department within
+p31 | seven days of the receipt of such a direction.
+p32 | (6) The Department shall settle the application made under sub-section
+p32 | (5) within fifteen days.
+p32 | (7) It is not allowed to do the work during the period referred to in sub-
+p32 | section (6).
+p32 | Provided that if the Office gives information during that period that any
+p32 | immediate threat has not arisen to the safety and health of persons, the work may
+p32 | be resumed.
+p32 | 78. Special provisions relating to occupational safety and health: (1) The safety
+p32 | and health standards to be followed by the enterprise engaged in the work related
+p32 | to the following matters shall be as prescribed:
+p32 | (a) Provisions relating to protection of eyes,
+p32 | (b) Provisions relating to protection from chemical substance,
+p32 | (c) Provisions relating to operation of pressure plants,
+p32 | (d) Provisions relating to safeguard of machines,
+p32 | (e) Provisions relating to lifting of load,
+p32 | (f) Other necessary provisions.
+p32 | (2) Provisions relating to the inspection of pressure plants and boilers
+p32 | shall be as prescribed.
+p32 | (3) Provisions relating to information about the establishment of any
+p32 | enterprise and other provisions relating to occupational safety and health shall be
+p32 | as prescribed.
+p32 | 79. To give information: Where any accident occurs or any person is injured or dies
+p32 | in an accident or suffers from any occupational disease in the workplace, the
+p32 | employer shall give information thereof to the Office immediately.
+p32 | 80. Arrangements for control of infectious diseases to be made: (1) The employer
+p32 | shall make necessary arrangements for the prevention and control of infectious
+p32 | diseases in the workplace.
+p32 | (2) If any labour suffering from any infectious disease needs to undergo
+p32 | treatment, he or she may be prevented from attending the work during the period
+p32 | of treatment.
+p32 | (3) Where the sick leave of such a labour is not sufficient for treatment
+p32 | pursuant to sub-section (2), the employer may give direction to that labour to make
+p32 | adjustment with any other leave or take the special unpaid leave.
+p33 | (4) It shall be the duty of the concerned labour to abide by the direction
+p33 | given pursuant to sub-section (3).
+p33 | 81. To engage in easier work: (1) Where any female labour is pregnant, she shall
+p33 | give information thereof, accompanied also by a proof showing her health check-
+p33 | up, to the employer.
+p33 | (2) If the information referred to in sub-section (1) is received, the
+p33 | employer shall generally so engage such a female labour in work that it does not
+p33 | cause any adverse effect on her health.
+p33 | 82. Special provisions relating to treatment of occupational disease: (1) Where any
+p33 | labour suffers from any such occupational disease as prescribed while doing work
+p33 | of any enterprise, the enterprise shall provide the labour with such treatment
+p33 | expense as prescribed for the treatment of such a disease and such amount of
+p33 | compensation as prescribed, if such a disease is incurable.
+p33 | (2) Notwithstanding anything contained in sub-section (1), the
+p33 | enterprise shall not be required to provide the amount of treatment expense or
+p33 | compensation referred to in sub-section (1) if the labour is entitled to the amount
+p33 | of expense for the treatment of the occupational disease or compensation from the
+p33 | Social Security Fund.
+p33 | 83. Direction may be issued: (1) The Office may make a sudden or periodic
+p33 | inspection as to whether or not the employer has made safety and health related
+p33 | arrangements.
+p33 | (2) If, while making inspection pursuant to sub-section (1), it is not
+p33 | found that the employer has made the arrangement on safety and health in the
+p33 | workplace as referred to in this Act or the prevailing law, the Office shall give a
+p33 | direction to the concerned employer specifying the period for making arrangement
+p33 | thereof.
+p33 | Provided that if it appears that failure to make such arrangement
+p33 | immediately will cause danger to the safety and health of labours or other persons
+p33 | or adverse effect on the environment, it shall give direction indicating the matter
+p33 | to make such arrangement immediately.
+p33 | (3) The Office may give direction to the employer to provide necessary
+p33 | information and details regarding any accident occurred in the workplace,
+p33 | occupational disease or safety and health of labours and other persons.
+p34 | (4) It shall be the duty of the concerned employer to abide by or cause
+p34 | to be abided by the direction given pursuant to sub-section (2) or (3).
+p34 | Chapter-13
+p34 | Provisions Relating to Industry or Service of Special Nature
+p34 | 84. Provisions relating to tea-estate labours: (1) The obligations of the employers
+p34 | towards the tea-estate labours shall be as follows:
+p34 | (a) To make arrangement for suitable quarters within the tea-estate for
+p34 | the labours who do not have their own settlement near the tea-state
+p34 | and their dependent family members,
+p34 | (b) To make arrangement for free first-aid-service for the treatment of
+p34 | minor injuries sustained by the labours and their dependent family
+p34 | members and for trained medical staff, medical items for that
+p34 | purpose,
+p34 | (c) To make arrangement for the easy availability of the daily
+p34 | consumable goods if there is no market facility near the tea-estate,
+p34 | (d) To make proper arrangement for sports and entertainment for
+p34 | physical and mental development of the tea-estate labours and their
+p34 | dependent family members.
+p34 | Explanation: For the purpose of this Section, -
+p34 | (1) "Tea estate" means a tea-estate registered pursuant to the
+p34 | prevailing law, and this term also includes a factory, other
+p34 | physical infrastructures established within the tea-estate and
+p34 | its premises.
+p34 | (2) "Tea-estate labour" means a labour who does the work of
+p34 | digging, ploughing, levelling, cutting, plucking, scattering,
+p34 | sowing, collecting, uprooting or similar other work in the
+p34 | land of a tea estate, and this term also includes a labour who
+p34 | is engaged in tea processing and any other work of the tea
+p34 | estate.
+p34 | (3) "Dependent family" means his or her family member who
+p34 | lives with a tea-estate labour and whom he or she has to
+p34 | maintain.
+p35 | (2) This Section shall not be deemed to bar the making of an agreement
+p35 | between the labour working in a tea-estate and the employer in relation to any
+p35 | work of the tea-estate to be performed.
+p35 | 85. Special provisions relating to construction labours: (1) The obligations of the
+p35 | employers towards the construction labours shall be as follows:
+p35 | (a) To provide such tools, equipment and material in a sufficient
+p35 | quantity as may be required for construction,
+p35 | (b) To make arrangement for temporary quarters to the labours who do
+p35 | not have settlement near the construction workplace, clean drinking
+p35 | water and supply of necessary food items,
+p35 | (c) To make appropriate safety arrangement in the construction
+p35 | workplace.
+p35 | Explanation: For the purpose of this Section, -
+p35 | (1) "Construction work" means the construction of a building,
+p35 | road, bridge, canal, tunnel, internal or inter-state waterway,
+p35 | railway, construction work or construction of a power
+p35 | station,
+p35 | telecommunication,
+p35 | telephone
+p35 | or
+p35 | telegraphic
+p35 | structure and similar other structure, and this term also
+p35 | includes installation of any machine, tool or equipment in
+p35 | that structure.
+p35 | (2) "Construction labour" means a labour who is engaged in the
+p35 | construction work.
+p35 | (3) Any person or organization who takes responsibility or contract for
+p35 | the construction work shall be deemed to be the employer for the purpose of this
+p35 | Act.
+p35 | (4) When fixing the rate of remuneration and other benefits for the
+p35 | construction labours, representation of the trade union of the concerned level and
+p35 | of the construction entrepreneurs’ association shall be compulsory.
+p35 | (5) Other provisions relating to the construction labours shall be as
+p35 | prescribed.
+p35 | 86. Provisions relating to transport labours: (1) The obligations of the employers
+p35 | towards the transport labours shall be as follows:
+p36 | (a) To make compulsory provision for at least two drivers to
+p36 | rotationally drive any motor vehicle transporting passengers in a
+p36 | long route,
+p36 | (b) To make arrangement for taking rest by drivers of any motor vehicle
+p36 | operating in a long route in different places before reaching the final
+p36 | destination,
+p36 | (c) To provide a transport labour who is employed to work for more
+p36 | than eight hours a day with remuneration at the rate of 1.5 times of
+p36 | the remuneration receivable by the transport labour,
+p36 | Provided that if a trip allowance, food allowance or similar
+p36 | other allowance is to be provided to the transport labour, he or she
+p36 | shall be entitled to only one of such allowance and 1.5 times amount
+p36 | that he or she chooses.
+p36 | (d) If the motor vehicle breaks down before reaching the final
+p36 | destination or is required to be stopped in one place for any reason,
+p36 | the labour is to be provided with fifty percent of the allowance
+p36 | receivable by him or her at the time when the motor vehicle is in
+p36 | running condition,
+p36 | (e) To keep in the motor vehicle such medicines and medical treatment
+p36 | items as may be necessary for first-aid treatment.
+p36 | Explanation: For the purpose of this Section, -
+p36 | (1) "Long route" means a long route determined pursuant to the
+p36 | law.
+p36 | (2) “Transportation
+p36 | work”
+p36 | means
+p36 | the
+p36 | transportation
+p36 | by
+p36 | mechanical means of passengers, animals or goods from one
+p36 | place to another.
+p36 | (3) "Transport labour" means any labour engaged in the
+p36 | transportation work.
+p36 | (2) No transport labour who drives a motor vehicle shall consume
+p36 | alcoholic substance at least twelve hours before driving the vehicle until the final
+p36 | destination is reached.
+p36 | (3) A labour who acts contrary to sub-section (2) shall be deemed to
+p36 | have committed a misconduct, and the concerned employer may remove him or
+p36 | her from the service.
+p37 | Provided that an opportunity to submit explanation shall be provided to
+p37 | such a labour before so removing him or her from the service.
+p37 | (4) If the employer wishes to remove any labour working in a motor
+p37 | vehicle in his or her ownership because of a change in ownership effected from
+p37 | the sale of the vehicle or otherwise, the employer may terminate employment
+p37 | relation by providing him or her with such benefits as payable for retirement.
+p37 | Provided that this provision shall not apply to an enterprise that operates
+p37 | motor vehicles.
+p37 | 87. Special provisions relating to tourism labours: (1) The obligations of the
+p37 | employers towards the tourism labours shall be as follows:
+p37 | (a) To provide sufficient quantity of medicines and medical treatment
+p37 | items for first aid when sending labours to the workplace,
+p37 | (b) To rescue, or cause to be rescued, without delay any labour who gets
+p37 | in an accident or serious health problem.
+p37 | (2) When sending a labour to the workplace as mentioned in sub-section
+p37 | (1), the employer shall provide the labour with any one of such facility out of a
+p37 | field allowance, food allowance or similar other allowance or 1.5 times
+p37 | remuneration for overtime work that he or she chooses.
+p37 | (3) The employer operating any hotel, motel, restaurant, jungle safari
+p37 | or other business shall distribute, as prescribed, the service fees collected pursuant
+p37 | to the collective agreement.
+p37 | 88. Provisions relating to domestic labours: (1) The Government of Nepal may fix
+p37 | separate minimum remuneration for domestic labours.
+p37 | (2) Notwithstanding anything contained elsewhere in this Act,
+p37 | provisions relating to public leave, weekly leave of domestic labours and other
+p37 | provisions related thereto shall be as prescribed.
+p37 | (3) Where the employer has arranged for food and shelter of a domestic
+p37 | labour in his or her house or assisted in his or her study, the labour may deduct the
+p37 | amount for such purpose from the remuneration of the labour.
+p37 | (4) The employer shall allow a domestic labour to celebrate festivals as
+p37 | per his or her culture, religion or tradition.
+p37 | 89. Provisions relating to seasonal enterprises: (1) If any seasonal enterprise is
+p37 | closed during the off-season, the labours working in such an enterprise shall be
+p37 | kept in reserve during the period of its closure.
+p38 | Explanation: For the purpose of this Section, the term “seasonal
+p38 | enterprise” means an enterprise which can be operated in a particular season only,
+p38 | and this term also includes an enterprise which cannot be operated for more than
+p38 | one hundred eighty days in a year.
+p38 | (2) Notwithstanding anything contained elsewhere in this Act, the
+p38 | employer shall provide a labour who is in regular employment with an amount
+p38 | equal to twenty-five percent of the remuneration to which he or she is entitled
+p38 | during the period of off-season when the seasonal enterprise remains closed.
+p38 | (3) If there arises a question of whether or not any enterprise is a
+p38 | seasonal enterprise, it shall be as decided by the Office.
+p38 | 90. Provisions relating to enterprise which is incorporated in foreign country and
+p38 | operates business in Nepal: If any foreign enterprise involved in the promotion
+p38 | of any business or sale of any goods or any other activity in Nepal violates the
+p38 | employment contract entered into with its representative or labour in Nepal, such
+p38 | a representative or labour may file a complaint to the Office or Labour Court in
+p38 | accordance with this Act.
+p38 | Chapter-14
+p38 | Provisions Relating to Fair Labour Practice
+p38 | 91. To observe fair labour practice: The employer, enterprise and trade union shall
+p38 | observe fair labour practice in their conduct with each other in the course of their
+p38 | respective activity.
+p38 | 92. Deemed to be unfair labour practice: (1) The employer and trade union shall not
+p38 | commit, or cause to commit, any unfair labour practice referred to in sub-section
+p38 | (2) or (3).
+p38 | (2) If any employer does any of the following acts, the employer shall
+p38 | be deemed to have committed the unfair labour practice:
+p38 | (a) Not to comply with the labour law or cause such non-compliance,
+p38 | (b) To restrict the exercise of any right conferred by the labour law,
+p38 | (c) To create knowingly a false evidence with intent to take action
+p38 | against any labour,
+p38 | (d) To commit any act with the sole intention to trouble or harass a
+p38 | labour knowingly,
+p39 | (e) To interfere or cause interference in the formation, operation and
+p39 | administrative functions of the trade union,
+p39 | (f) To continue the lock-out declared unlawful,
+p39 | (g) To assault or manhandle any labour,
+p39 | (h) To provoke or incite any labour with an intent to create enmity or
+p39 | animosity among the labours.
+p39 | (3) If the trade union commits any of the following acts, it shall be
+p39 | deemed to have committed the unfair labour practice:
+p39 | (a) To pressurize or threaten any labour to or not to become a member
+p39 | of any union,
+p39 | (b) To collect donation or assistance forcibly,
+p39 | (c) To picket or surround the employer’s private residence or other
+p39 | enterprise except the workplace or causing such picketing or
+p39 | surrounding,
+p39 | (d) To assault the employer or his or her representative or any labour or
+p39 | do any other illegal activity in order to have their demand fulfilled
+p39 | or causing such assault or activity,
+p39 | (e) To commit any act of damaging the employer’s property
+p39 | intentionally.
+p39 | Chapter-15
+p39 | Provisions Relating to Inspection
+p39 | 93. Provisions relating to Office and inspectors: (1) The Government of Nepal may,
+p39 | for the implementation of this Act and prevailing Nepal law on labour, establish
+p39 | such Labour Offices as may be required.
+p39 | (2) The districts which fall within the jurisdiction of the Labour Offices
+p39 | established pursuant to sub-section (1) shall be as specified by the Ministry.
+p39 | (3) The Government of Nepal may, by a notification in the Nepal
+p39 | Gazette, appoint one inspector or more than one inspectors for any area according
+p39 | to the need.
+p39 | 94. Powers, functions and duties of the Office: (1) The powers, functions and duties
+p39 | of the Office shall be as follows:
+p39 | (a) To carry out monitoring as to whether or not the minimum
+p39 | remuneration, allowance fixed pursuant to this Act or benefits
+p40 | receivable pursuant to the collective agreement and the rights
+p40 | conferred by the prevailing Nepal law to the labours and employers
+p40 | have been implemented,
+p40 | (b) To carry out regular monitoring as to whether or not there has been
+p40 | effective implementation of this Act and the rules framed under this
+p40 | Act, and give necessary direction to the concerned party for their
+p40 | implementation,
+p40 | (c) To give trainings on the standards and codes of conduct made
+p40 | pursuant to this Act and other prevailing labour laws, and carry out
+p40 | regular monitoring as to whether or not such standards or codes of
+p40 | conduct have been implemented,
+p40 | (d) To provide necessary technical assistance to labours and employers
+p40 | if such assistance is sought for conducting necessary trainings,
+p40 | (e) To give direction to the employer to provide the occupational safety
+p40 | and health standards or employee bye-laws rules or other relevant
+p40 | documents,
+p40 | (f) To implement the collective agreement entered into between the
+p40 | employer and labours and arbitral awards,
+p40 | (g) To inspect as to whether or not children have been employed, and
+p40 | immediately rescue them if found employed and take action against
+p40 | such an employer,
+p40 | (h) To make inspection as to whether or not the employer has
+p40 | implemented the provisions relating to occupational safety and
+p40 | health provisions referred to in Chapter-12 in the enterprise and
+p40 | workplace,
+p40 | (i) To observe or inspect the machine, tool, equipment, goods or
+p40 | material installed in the workplace, and examine whether or not such
+p40 | machine, tool, equipment, goods or material are of prescribed
+p40 | standards, and collect samples thereof if the same needs to be tested,
+p40 | (j) To make, or cause to be made, periodic or casual inspection of the
+p40 | enterprise or workplace,
+p40 | (k) To order the concerned enterprise or its office-bearers to provide
+p40 | any register, deed and document including the electronic record
+p40 | maintained in the enterprise or workplace, and take control of the
+p41 | original register, deed or document or a copy thereof upon entering
+p41 | such an or workplace in the event of failure to so provide,
+p41 | (l) To obtain information or notice on necessary matters from the
+p41 | employer, managerial level labour or other labour of the enterprise,
+p41 | (m) If it appears so necessary, to summon the employer, managerial
+p41 | level labour or other labour of the enterprise to appear in the Office
+p41 | and take his or her statement,
+p41 | (n) If such information is received during the inspection of the
+p41 | workplace or enterprise or from any other source that the employer
+p41 | or labour or trade union has acted contrary to this Act and the rules
+p41 | framed under this Act, to give necessary direction to immediately
+p41 | rectify such an act,
+p41 | (o) To maintain records of the applications or documents received in
+p41 | the Office or information received from any other sources, give
+p41 | evidence of the registration of such applications or documents or
+p41 | maintain records of the decisions, orders and deeds of mediation or
+p41 | provide a certified copy of any document to one who requests for
+p41 | the same,
+p41 | (p) To perform such other functions as specified by this Act and
+p41 | prevailing Nepal law to be performed by the Office, or
+p41 | (q) To perform such other functions as may be prescribed.
+p41 | (2) The Office may, if it appears necessary to obtain assistance of the
+p41 | local administration, police or any other body in exercising the power referred to
+p41 | in this Section, request the local administration, police or concerned body to render
+p41 | such assistance.
+p41 | (3) It shall be the duty of the local administration, police and concerned
+p41 | body to render such assistance to the Office if so requested pursuant to sub-section
+p41 | (2).
+p41 | 95. Powers, functions and duties of inspector: (1) Performance of such functions
+p41 | and duties and exercise of such powers as to be performed and exercised by the
+p41 | Office shall be made by the inspector and subordinate employee as prescribed.
+p41 | (2) Notwithstanding anything contained in sub-section (1), if this Act
+p41 | or other law so mentions any function as to be performed by the occupational
+p41 | safety and health inspector himself or herself, the occupational safety and health
+p42 | inspector shall have the power to perform for and on behalf of the Office such
+p42 | function or inspection of the machineries and tools of the factor, occupational
+p42 | safety and health related function and other technical function.
+p42 | Provided that nothing contained in this sub-section shall be deemed to bar
+p42 | any Office from engaging any occupational safety and health inspector serving in
+p42 | another office or a technician having knowledge in the concerned subject in the
+p42 | function of inspection and the labour inspector from performing the function
+p42 | accordingly, for and on its behalf, if the Office has no occupational safety and
+p42 | health inspector.
+p42 | 96. Obligations of inspector or employee: (1) The obligations of the inspector or
+p42 | employee deputed to inspect any enterprise or workplace pursuant to Section 95
+p42 | shall be as follows:
+p42 | (a) To enter any enterprise or workplace only after showing his or her
+p42 | identity card,
+p42 | (b) To give a written receipt thereof while taking custody of any
+p42 | register, document, record or goods,
+p42 | (c) To keep the identity of any complainant confidential if he or she
+p42 | requests to do so,
+p42 | (d) To perform the duties of his or her office without causing hinderance
+p42 | in the work of the enterprise or workplace,
+p42 | (e) To keep such notice, information or data as received during
+p42 | inspection confidential except as required to be disclosed in
+p42 | accordance with the law.
+p42 | (2) Where the inspector or any employee who is deputed to inspect any
+p42 | enterprise or workplace fails to perform the duties referred to in sub-section (1),
+p42 | does any act that is disrespectful or contrary to the duties of his or her office or
+p42 | causes any loss or damage by doing any act with mala fide intention, the concerned
+p42 | person shall give information thereof to the competent authority through the
+p42 | Office.
+p42 | (3) If the inspector or employee is found guilty upon making necessary
+p42 | inquiry pursuant to sub-section (2), the competent authority may take departmental
+p42 | action pursuant to the prevailing law.
+p43 | 97. To render necessary assistance: It shall be the duty of the concerned employer,
+p43 | labour and trade union to render necessary assistance to the inspector or employee
+p43 | deputed to inspect the enterprise or workplace in the function of inspection.
+p43 | 98. Report to be submitted: The inspector or employee shall submit a report setting
+p43 | out such particulars as prescribed to the Office within fifteen days from the date
+p43 | of completion of the inspection of the enterprise or workplace made pursuant to
+p43 | this Chapter, except as otherwise directed.
+p43 | 99. Power of the Office to give direction: (1) On receipt of the report pursuant to
+p43 | Section 98, the Office may, upon studying it as required, give direction
+p43 | immediately to make the improvement, if any, required to be made in relation to
+p43 | any work, working procedure or other matter of the enterprise or workplace or
+p43 | labour or trade union and stop any act, if any, being committed contrary to law.
+p43 | (2) A party who is not satisfied with the direction referred to in sub-
+p43 | section (1) may make an appeal to the Labour Court within thirty-five days.
+p43 | (3) The decision made by the Labour Court on the appeal made pursuant
+p43 | to sub-section (2) shall be final.
+p43 | 100. Labour audit to be made: (1) Each enterprise shall make a labour audit as
+p43 | prescribed as to whether or not acts and actions are being performed by the
+p43 | enterprise in accordance with this Act, Regulation and prevailing law and prepare
+p43 | a report thereof.
+p43 | (2) The report referred to in sub-section (1) shall be provided to the
+p43 | Office or inspector during inspection made pursuant to this Chapter or as and when
+p43 | so demanded by the Office or inspector.
+p43 | 101. Making application in convenient Office: A labour of any enterprise with its
+p43 | branch or workplace in an area where there are more than one Office may make
+p43 | an application to the Office which is convenient to him or her, and the concerned
+p43 | Office shall, on receipt of such an application, conduct hearing on the application.
+p43 | Chapter-16
+p43 | Provisions Relating to Council and Committee
+p43 | 102. Formation of Central Labour Advisory Council: (1) There shall be formed a
+p43 | Central Labour Advisory Council as follows for giving advice on labour matters
+p43 | to the Government of Nepal:
+p44 | (a) Minister or Minister of State for Labour and
+p44 | Employment
+p44 | - Chairperson
+p44 | (b) Secretary, Ministry of Finance
+p44 | -Member
+p44 | (c) Secretary, Ministry of Labour and Employment
+p44 | -Member
+p44 | (d) Secretary, Ministry of Physical Infrastructure and
+p44 | Transport
+p44 | -Member
+p44 | (e) Secretary, Ministry of Agricultural Development
+p44 | -Member
+p44 | (f) Secretary, Ministry of Industry
+p44 | -Member
+p44 | (g) Secretary, Ministry of Health
+p44 | -Member
+p44 | (h) Director General, Department of Labour
+p44 | -Member
+p44 | (i) Executive Director, Social Security Fund
+p44 | -Member
+p44 | (j) Executive Director, Vocational Skill Development
+p44 | Training Centre
+p44 | -Member
+p44 | (k) Five persons including at least two women
+p44 | nominated as prescribed by the Ministry from
+p44 | amongst the employers
+p44 | -Member
+p44 | (l) Five persons including at least two women
+p44 | nominated as prescribed by the Ministry from
+p44 | amongst the trade union federations
+p44 | -Member
+p44 | (m) Joint Secretary (Responsible for the concerned
+p44 | Division), Ministry of Labour and Employment
+p44 | -Member-
+p44 | Secretary
+p44 | (2) The tenure of the members referred to in clauses (k) and (l) of sub-
+p44 | section (1) shall be three years, and they may be re-nominated.
+p44 | (3) While nominating the members pursuant to clauses (k) and (l) of
+p44 | sub-section (1), the Ministry shall make nomination on the recommendation of the
+p44 | employers’ association, in case of employers, and of the Joint Trade Union
+p44 | Coordination Centre, in case of trade union federations.
+p44 | (4) The members referred to in clauses (k) and (l) of sub-section (1)
+p44 | may nominate their alternative members to take part, in their absence, in the
+p44 | meetings of the Council.
+p44 | 103. Functions, duties and powers of the Council: (1) The functions, duties and
+p44 | powers of the Council shall be as follows:
+p45 | (a) To give advice and suggestions to the Government of Nepal on
+p45 | labour policies,
+p45 | (b) To give necessary advice and suggestions to the Government of
+p45 | Nepal for making timely reforms in the labour laws,
+p45 | (c) To give suggestions to the Government of Nepal in relation to the
+p45 | ratification and implementation of any labour related international
+p45 | convention to which Nepal is a party,
+p45 | (d) To give advice and suggestions to the Government of Nepal in
+p45 | relation to the report to be submitted by the Government of Nepal
+p45 | under any labour related international convention to which Nepal is
+p45 | a party,
+p45 | (e) To prepare occupational safety and health standards and
+p45 | recommend the same to the Government of Nepal,
+p45 | (f) To prepare codes of conduct on fair labour practice and recommend
+p45 | the same to the Government of Nepal,
+p45 | (g) To give advice and suggestions to the Government of Nepal for the
+p45 | formulation of policies concerning vocational training and skill
+p45 | development (apprentice) training,
+p45 | (h) To make necessary coordination with the Government of Nepal,
+p45 | employers and trade unions for maintaining industrial peace, sound
+p45 | industrial relation and minimizing labour disputes,
+p45 | (i) To make necessary coordination with the Government of Nepal,
+p45 | employers and trade unions for enhancing employment and
+p45 | productivity,
+p45 | (j) To frame and issue directives on collective bargaining as required,
+p45 | and
+p45 | (k) To perform such other functions as prescribed.
+p45 | (2) The Council may form any committee or taskforce, as required, for
+p45 | the performance of its functions.
+p45 | (3) The functions, duties and powers of the committee or taskforce
+p45 | formed pursuant to sub-section (2) shall be as specified by the Council at the time
+p45 | of formation of such a committee.
+p45 | (4) The secretariat of the Council shall be located in the Ministry.
+p46 | 104. Office of member of the Council to be vacant: (1) The office of any member of
+p46 | the Council referred to in clause (k) or (l) of sub-section (1) of Section 102 shall
+p46 | become vacant in the following circumstance:
+p46 | (a) If the member submits resignation in writing to the Ministry through
+p46 | the chairperson,
+p46 | (b) If the member remains absent from three consecutive meetings of
+p46 | the Council without giving any notice,
+p46 | Provided that this provision shall not apply if the alternative
+p46 | member attends the meeting.
+p46 | (c) If his or her tenure expires, or
+p46 | (d) If he or she dies.
+p46 | (2) Before removing any member of the Council from his or her office
+p46 | pursuant to clause (b) of sub-section (1), he or she shall be provided with an
+p46 | opportunity to defend.
+p46 | (3) Where the office of any member falls vacant pursuant to sub-section
+p46 | (1), nomination of another person shall be made for the remainder of tenure from
+p46 | the same sector where that member was nominated from and by following the same
+p46 | procedure.
+p46 | 105. Provisions relating to meetings of the Council: (1) Meetings of the Council shall
+p46 | be held as required at the date, place and time specified by the chairperson of the
+p46 | Council.
+p46 | Provided that the interval between the two meetings shall not be more than
+p46 | four months.
+p46 | (2) The chairperson shall call a meeting within fifteen days if one fourth
+p46 | of the total number of members of the Council makes a written request for calling
+p46 | a meeting.
+p46 | (3) The member-secretary of the Council shall give a notice along with
+p46 | the agenda of the meeting to all the members at least twenty-four hours in advance
+p46 | of the time when such meeting is scheduled.
+p46 | (4) The presence of more than at least fifty percent of the total number
+p46 | of members, representing the Government of Nepal, employers and trade unions,
+p46 | shall constitute a quorum for the meeting of the Council.
+p47 | (5) The chairperson of the Council shall preside over the meeting of the
+p47 | Council, and in his or her absence, the secretary of the Ministry shall preside it
+p47 | over.
+p47 | (6) A labour expert may be invited at the meeting of the Council.
+p47 | (7) Any decision of the Council shall be taken on the basis of consensus.
+p47 | (8) If consensus is not reached pursuant to sub-section (7), a decision
+p47 | shall be taken on the basis of majority of the members representing the
+p47 | Government of Nepal, employers and unions.
+p47 | (9) There shall be maintained a separate minute book for recording the
+p47 | decisions of the meetings of the Council, and such decisions shall be authenticated
+p47 | by the member-secretary of the Council.
+p47 | (10) Other procedures relating to the meeting of the Council shall be as
+p47 | determined by the Council itself.
+p47 | (11) Members of the Council shall get such meeting allowance as
+p47 | specified by the Government of Nepal.
+p47 | 106. Fixation of minimum remuneration: (1) The Ministry shall, on recommendation
+p47 | of the Minimum Remuneration Fixation Committee referred to in Section 107, fix
+p47 | the minimum remuneration of labours in every two years.
+p47 | (2) Notwithstanding anything contained in sub-section (1), the Ministry
+p47 | may fix the minimum remuneration in the event of failure of the Minimum Wage
+p47 | Fixation Committee referred to in Section 107 to recommend the minimum
+p47 | remuneration due to absence of consensus.
+p47 | (3) The Ministry shall publish the minimum remuneration fixed
+p47 | pursuant to this Section in the Nepal Gazette.
+p47 | (4) The minimum remuneration fixed pursuant to sub-section (3) shall
+p47 | come into force on the first day of the new financial year.
+p47 | Provided that if it is otherwise agreed between the trade union and the
+p47 | employer concerning the date of coming into force of the minimum remuneration,
+p47 | it shall come into force accordingly.
+p47 | (5) When fixing the minimum remuneration in accordance with other
+p47 | prevailing law, such remuneration shall not be so fixed as to be less than the
+p47 | remuneration fixed pursuant to this Act.
+p47 | 107. Minimum remuneration fixation committee: (1) The Ministry shall form a
+p47 | permanent minimum remuneration fixation committee as prescribed, consisting of
+p48 | representatives from the Government of Nepal, trade unions and employers'
+p48 | associations for the purpose of recommending the minimum remuneration of
+p48 | labours.
+p48 | (2) The committee formed pursuant to sub-section (1) may, while
+p48 | recommending the minimum remuneration of labours, recommend the minimum
+p48 | remuneration of labours applicable for the whole of Nepal or for enterprises or
+p48 | industries of any specific sector or nature or specific sector of employment.
+p48 | (3) The grounds for recommendation of the minimum remuneration
+p48 | shall be determined by the minimum remuneration fixation committee itself
+p48 | referred to in sub-section (1).
+p48 | (4) The minimum remuneration fixation committee referred to in sub-
+p48 | section (1) shall commence the process of reviewing the minimum remuneration
+p48 | from the month of Baishak (mid April) in every two years.
+p48 | (5) Procedures and other provisions relating to the meetings of the
+p48 | committee referred to in sub-section (1) shall be as prescribed.
+p48 | Chapter-17
+p48 | Provisions Relating to Internal Management of Enterprise
+p48 | 108. Internal management may be made: (1) Every enterprise may, for the purpose
+p48 | of its internal management, make a bye-law as required.
+p48 | (2) Any enterprise, when making a bye-law on service, conditions and
+p48 | benefits of labours, or any competent body to approve the bye-law made by any
+p48 | enterprise, when approving such a bye-law, shall do so make or approve as not to
+p48 | be contrary to the minimum standards set forth in this Act and the collective
+p48 | agreement.
+p48 | (3) The Ministry may, for the purpose of sub-section (1), make a model
+p48 | bye-law as required.
+p48 | Provided that it shall not be deemed to bar the Nepal Rastra Bank, in the
+p48 | case of banks and financial institutions, and the regulatory authority, in the case
+p48 | of other enterprises, from making bye-laws.
+p48 | (4) One copy of the bye-law made by an enterprise shall be registered
+p48 | in the Office, such a bye-law shall be made available to any labour if he or she
+p48 | wishes to look at.
+p49 | (5) The enterprise shall, when making or amending the bye-law, consult
+p49 | the authorised trade union, if any, in the enterprise and an active trade union if
+p49 | there is no such authorized trade union.
+p49 | (6) Where any provision of the bye-law made by the enterprise
+p49 | contradicts with this Act, prevailing laws or collective agreement, the court may
+p49 | void such a provision of the bye-law or give other appropriate order.
+p49 | 109. Transfer may be made: (1) The enterprise may transfer a labour from one office,
+p49 | branch or unit of the enterprise to another office, branch or unit without causing
+p49 | any adverse effect on the conditions of service and benefits of him or her and
+p49 | without making difference in the nature and level of his or her work.
+p49 | (2) Provided that transfer may be made in a manner to make difference
+p49 | in the nature and level of work in the following circumstance:
+p49 | (a) With the consent of the concerned labour,
+p49 | (b) Where the labour is promoted and placed,
+p49 | (c) As mentioned in the collective agreement, or
+p49 | (d) To transfer the labour to other work related to the training or skill
+p49 | or educational qualification acquired by him or her.
+p49 | (2) Any labour employed in any one enterprise may, with his or her
+p49 | consent, be transferred to another enterprise.
+p49 | (3) When making transfer pursuant to sub-section (2), an agreement
+p49 | shall be made as prescribed between the enterprise making transfer and the
+p49 | enterprise where the labour is transferred to on the matter that the service period
+p49 | of the employee to be so transferred shall be added and the enterprise where the
+p49 | labour is transferred to shall bear all benefits to the receivable on the basis of the
+p49 | service period and on other conditions of service.
+p49 | (4) When transferring any labour from the workplace located in the
+p49 | place of his or her permanent residence or to any other place from the existing
+p49 | workplace, the employer shall provide benefits as prescribed.
+p49 | 110. To be deputed as representative: (1) Any enterprise may depute its labour to
+p49 | another enterprise to work in the capacity of its representative.
+p49 | (2) Except as otherwise agreed when making deputation pursuant to
+p49 | sub-section (1), the obligations relating to the service and benefits of such a labour
+p49 | shall be vested in the enterprise making such deputation.
+p50 | 111. Formation of labour relation committee: (1) The employer of an enterprise
+p50 | where ten or more than ten labours work shall form a labour relation committee as
+p50 | prescribed.
+p50 | (2) The functions, duties and powers of the committee formed pursuant
+p50 | to sub-section (1) shall be as follows:
+p50 | (a) To hold discussion as required for productivity increment
+p50 | and improvement in the operating system,
+p50 | (b) To make an effort to settle any grievance in discussion with
+p50 | the concerned party if the labour has or is likely to have such
+p50 | a grievance,
+p50 | (c) To improve the working environment of the workplace,
+p50 | (d) To function in the capacity of occupational safety and health
+p50 | committee until it is formed, and
+p50 | (e) To perform such other functions as prescribed.
+p50 | (3) The labour relation committee referred to in sub-section (1) shall
+p50 | meet as required without adversely affecting the working hours of the enterprise.
+p50 | (4) Provisions relating to the formation, procedure and meeting of the
+p50 | committee shall be as prescribed.
+p50 | 112. Performance evaluation of labours by enterprise: (1) An enterprise may have
+p50 | performance evaluation of its labours generally once in a year.
+p50 | (2) The basis and procedure for the performance evaluation referred to
+p50 | in sub-section (1) shall be determined in a just and reasonable manner.
+p50 | (3) The basis and procedure referred to in sub-section (2) shall be
+p50 | notified to the labours before the period for the performance evaluation
+p50 | commences.
+p50 | (4) Upon completion of the performance evaluation pursuant to sub-
+p50 | section (1), the employer or the person designated by him or her shall discuss with
+p50 | the concerned labour about his or her strengths and weaknesses and give a
+p50 | reasonable opportunity to improve the weaknesses.
+p50 | (5) Where the concerned labour disagrees with the evaluation made
+p50 | pursuant to sub-section (4), such a labour shall be required to sign the evaluation
+p50 | form after providing him or her with an opportunity to note down disagreement.
+p50 | (6) Where a labour notes down disagreement pursuant to sub-section
+p50 | (5), the enterprise shall make a provision for its review.
+p51 | (7) Other provisions relating to the performance evaluation of the
+p51 | labours shall be as prescribed.
+p51 | Chapter-18
+p51 | Settlement of Individual Disputes
+p51 | 113. Submission of individual claims: (1) If any labour has an individual claim on any
+p51 | matter related to the right conferred by this Act, Regulation, prevailing laws or
+p51 | collective agreement, such a labour may make an application in writing to the
+p51 | employer.
+p51 | (2) In the event of receipt of the application referred to in sub-section
+p51 | (1), the employer shall receive the application and give its receipt to the labour.
+p51 | (3) In the event of receipt of the application referred to in sub-section
+p51 | (1), the employer shall settle the dispute relating to such a claim within fifteen
+p51 | days upon holding discussion with the concerned labour.
+p51 | (4) Notwithstanding anything contained in sub-section (3), the period
+p51 | for the settlement of dispute may be extended through consent between the
+p51 | employer and the labour.
+p51 | 114. Application may be made to the Office: (1) The concerned party may, in the
+p51 | following circumstance, make an application to the Office for the settlement by
+p51 | mediation of the individual claim referred to in Section 113:
+p51 | (a) If the employer does not give a notice for discussion within seven
+p51 | days from the date on which the application was made pursuant to
+p51 | sub-section (1) of Section 113, or
+p51 | (b) Failing an agreement upon discussion held pursuant to sub-section
+p51 | (3) of Section 113, after fifteen days from the date on which the
+p51 | original application was made to the employer.
+p51 | (2) In the event of receipt of the application pursuant to sub-section (1),
+p51 | the Office shall give the concerned employer and the labour a notice specifying
+p51 | the date and time for discussion.
+p51 | (3) The Office shall settle the dispute relating to the claim within
+p51 | twenty-one days from the date of receipt of the application pursuant to sub section
+p51 | (1), by holding negotiations as required between the employer and the labour.
+p52 | (4) Notwithstanding anything contained in sub-section (3), the period
+p52 | for the settlement of dispute may be extended through consent between the Office,
+p52 | employer and labour.
+p52 | (5) If an agreement is reached between the concerned employer and the
+p52 | labour upon the negotiations referred to in sub-section (3), such a dispute relating
+p52 | to the claim shall be deemed to have been settled.
+p52 | (6) The agreement reached pursuant to sub-section (5) shall be binding
+p52 | on the concerned party.
+p52 | 115. Decision to be made by the Office: Where the problem could not be solved
+p52 | pursuant to Section 114, the Office shall, on the basis of the available evidence,
+p52 | make a decision within fifteen days.
+p52 | Chapter-19
+p52 | Settlement of Collective Disputes
+p52 | 116. Collective claim may be submitted: (1) Any enterprise employing ten or more
+p52 | than ten labours shall have a collective bargaining committee as follows:
+p52 | (a) A team of negotiating representatives designated on behalf of the
+p52 | elected authorized trade union of the enterprise,
+p52 | (b) In cases where election to the authorised trade union referred to in
+p52 | clause (a) could not be held or where election has been held but its
+p52 | term has expired, a team of negotiating representatives nominated
+p52 | through mutual agreement of all the unions in the enterprise,
+p52 | (c) In cases where there is no authorised trade union referred to in
+p52 | clause (a) or team referred to in clause (b), a team of representatives
+p52 | supported with the signatures of more than sixty percent of the
+p52 | labours working in the enterprise.
+p52 | (2) The collective bargaining committee may submit collective claims
+p52 | or demands in writing to the employer on issues relating to the interest of the
+p52 | labours.
+p52 | (3) Notwithstanding anything contained in sub-section (2), no
+p52 | collective claims or demands may be submitted on the following matters:
+p52 | (a) A matter which is contrary to the Constitution of Nepal,
+p52 | (b) A matter which contains an allegation with no evidence or basis and
+p52 | is thus contrary to the interest of any one,
+p53 | (c) A matter which affects the personal conduct of any employer or
+p53 | labour,
+p53 | (d) A matter which is not related to the enterprise,
+p53 | (e) Until the period specified in this Act lapses in cases where the
+p53 | collective agreement has been made,
+p53 | (f) A matter relating to the rate of contribution and benefits specified
+p53 | for the social security scheme.
+p53 | (4) The collective bargaining committee may consist of a maximum of
+p53 | three to eleven members as prescribed, on the basis of the number of labours.
+p53 | (5) The collective bargaining committee formed pursuant to this
+p53 | Section shall have the powers including that to submit collective claims or
+p53 | demands, enter into agreement, file a case against any person or defend a case.
+p53 | 117. To hold negotiations on collective claims, demands: (1) In the event of
+p53 | submission of collective claims, demands pursuant to Section 116, the concerned
+p53 | employer shall, not later than seven days of the date of submission of such claims
+p53 | or demands, give a notice in writing to the collective bargaining committee, stating
+p53 | inter alia the venue and time for negotiation.
+p53 | (2) Where a notice is given pursuant to sub-section (1), the members of
+p53 | the collective bargaining committee shall be present for negotiations at the venue
+p53 | and time stated in the notice.
+p53 | (3) If, while conducting negotiations, any understanding or agreement
+p53 | is reached between both the parties, the disputes relating to the collective claims,
+p53 | demands shall be settled.
+p53 | (4) The understanding or agreement made pursuant to sub-section (3)
+p53 | shall be binding for the concerned parties.
+p53 | 118. Settlement through mediation: (1) The concerned party may, in the following
+p53 | circumstance, make an application to the Office for the settlement of collective
+p53 | claims, demands through mediation:
+p53 | (a) Where the employer fails to give a notice to the collective
+p53 | bargaining committee for negotiations within the period referred to
+p53 | in sub-section (1) of Section 117, or
+p53 | (b) Where an agreement could not be reached upon negotiation held
+p53 | pursuant to sub-section (3) of Section 117 not later than twenty-one
+p53 | days from the date of submission of claims, demands.
+p54 | Provided that nothing shall be deemed to bar the extending
+p54 | of the said period with the consent of the parties in cases where the
+p54 | negotiation is going on.
+p54 | (2) In the event of receipt of an application pursuant to sub-section (1),
+p54 | the Office shall summon the presence of the concerned parties and settle the
+p54 | dispute through mediation.
+p54 | (3) The mediation proceeding referred to in sub-section (2) shall be
+p54 | completed not later than thirty days from the date of receipt by the Office of the
+p54 | application.
+p54 | Provided that nothing shall be deemed to bar the extending of the said
+p54 | period with the consent of the parties in cases where the negotiation is going on.
+p54 | (4) The dispute relating to the collective claims, demands shall be
+p54 | settled if an agreement is reached between both the parties upon the negotiation
+p54 | held in presence of the Office pursuant to sub-section (3).
+p54 | (5) The agreement made pursuant to sub-section (4) shall be binding for
+p54 | the concerned parties.
+p54 | 119. Settlement of dispute through arbitration: (1) Where mediation does not
+p54 | succeed pursuant to Section 118, the dispute relating to the collective claims,
+p54 | demands shall, in the following circumstance, be settled through arbitration:
+p54 | (a) If the collective bargaining committee and the employer agree to
+p54 | settle the dispute relating to collective claims, demands through
+p54 | arbitration,
+p54 | (b) If a collective dispute arises in an enterprise providing essential
+p54 | services,
+p54 | (c) If a collective dispute arises in an enterprise within the special
+p54 | economic zone, or
+p54 | (d) If the strike is prohibited by imposition of a state of emergency in
+p54 | accordance with the Constitution.
+p54 | Explanation: For the purpose of this Chapter, the term “essential
+p54 | service” means any service which may, if interrupted, have an
+p54 | adverse impact on the life, health and safety of the people across the
+p54 | country or the people living in any part of the country.
+p54 | (2) Where the Ministry has a ground to believe that a financial crisis
+p54 | may arise in the country as a result of ongoing or possible strike or lockout or that
+p55 | the dispute needs to be settled by arbitration, the Ministry may give an order for
+p55 | the settlement of any collective dispute through arbitration irrespective of the stage
+p55 | of such a dispute.
+p55 | (3) For the purpose of sub-sections (1) and (2), the Ministry may form
+p55 | an arbitration panel comprising representations from the labour, employer and
+p55 | Government of Nepal.
+p55 | (4) Expenses of the arbitration panel to be formed pursuant to sub-
+p55 | section (3) shall be borne by the Government of Nepal as prescribed.
+p55 | (5) Any party wishing to have the dispute settled through arbitration
+p55 | shall submit claims in writing to the arbitrator as prescribed.
+p55 | (6) On receipt of the claims referred to in sub-section (5), the arbitrator
+p55 | shall send a copy of such claims to the other party and provide an opportunity to
+p55 | such party to submit counter-claims in that respect.
+p55 | (7) In conducting the proceeding referred to in this Section, the
+p55 | arbitrator may consult or discuss with any expert.
+p55 | (8) Hearing shall be conducted at such date, time and place specified by
+p55 | the arbitrator, and the arbitration proceeding shall not sojourn for the sole reason
+p55 | that any party has remained absent or counter-claim has not been submitted.
+p55 | (9) The arbitrator shall make award not later than thirty days from the
+p55 | date of completion of the hearing pursuant to sub-section (8).
+p55 | (10) The arbitrator may exercise such powers as the court has under the
+p55 | prevailing laws in relation to the matters including examining the evidence, taking
+p55 | depositions of witnesses, making on-site inspections, in connection with the
+p55 | proceeding.
+p55 | (11) Except as otherwise provided for in the agreement by the parties,
+p55 | other provisions relating to the arbitral proceeding shall be as determined by the
+p55 | arbitrator.
+p55 | 120. Power to form labour arbitration tribunal: (1) The Government of Nepal may
+p55 | form an independent labour arbitration tribunal for having mediation and
+p55 | arbitration with regard to the collective dispute.
+p55 | (2) Where a labour arbitration tribunal is formed pursuant to sub-
+p55 | section (1), the labour arbitration tribunal shall conduct the mediation and
+p55 | arbitration proceedings referred to in this Chapter.
+p56 | (3) Other provisions relating to the labour arbitration tribunal shall be
+p56 | as prescribed.
+p56 | 121. Right to strike for settlement of collective disputes: (1) The collective
+p56 | bargaining committee may, if any of the following circumstances exists, organize
+p56 | a strike for the settlement of any collective dispute:
+p56 | (a) If there exists no circumstance requiring compulsory arbitration
+p56 | pursuant to sub-section (1) of Section 119,
+p56 | (b) If the arbitrator fails to perform the arbitral functions,
+p56 | (c) If an arbitration panel could not be formed within twenty-one days
+p56 | from the date of application to the Ministry or decision is not made
+p56 | requiring arbitration,
+p56 | (d) If award is not given by the arbitrator within the prescribed time,
+p56 | (e) If the employer refuses to enforce the arbitral award or challenges
+p56 | such an award on legal grounds,
+p56 | (f) If, except where compulsory arbitration is to be made, any party
+p56 | disagrees with the arbitral award pursuant to sub-section (2) of
+p56 | Section 122.
+p56 | (2) In order to make a strike pursuant to sub-section (1), a written notice
+p56 | along with the claims, demands, and also specifying the date from which the strike
+p56 | is to commence shall be submitted to the employer in advance of thirty days, and
+p56 | information thereof shall also be given to the local administration and the
+p56 | concerned Labour Office.
+p56 | (3) Notwithstanding anything contained elsewhere in this Act, if the
+p56 | Ministry gives an order for the settlement of the dispute through arbitration
+p56 | pursuant to sub-section (2) of Section 119 after the notice on strike is given or the
+p56 | strike is commenced pursuant to sub-section (2), they shall postpone such a strike
+p56 | and participate in the arbitral process.
+p56 | (4) Notwithstanding anything contained elsewhere in this Act, the
+p56 | labours deputed as sentries and guards for the security of the enterprise shall not
+p56 | be allowed to participate in the strike and do any act referred to in Section 125
+p56 | during the time when they are assigned on duty.
+p56 | 122. Arbitral award and collective agreement to be binding: (1) If any collective
+p56 | dispute is settled through compulsory arbitration pursuant to sub-section (1) of
+p56 | Section 119, the arbitral award shall be binding on the concerned parties.
+p57 | (2) If any party to any dispute referred to arbitration in pursuance of the
+p57 | order by the Ministry pursuant to sub-section (2) of Section 119 who is not
+p57 | satisfied with the arbitral award on the dispute fails to node down disagreement in
+p57 | writing to the arbitrator not later than five working days from the date of the award,
+p57 | such an award shall also ipso facto be binding on the concerned party after the
+p57 | expiration of that period.
+p57 | (3) The collective agreement and arbitral award need to be registered in
+p57 | the Office for record and enforcement thereof.
+p57 | (4) The collective agreement shall remain valid for two years from the
+p57 | date of its entry into force, if any, specified in the agreement itself and, failing the
+p57 | specification of such a date, from the date of signing of the agreement and from
+p57 | the date of the arbitral award, if any, made, and shall be valid as of law.
+p57 | (5) Notwithstanding anything contained in sub-section (4), the
+p57 | provisions in the collective agreement or arbitral award shall continue to apply
+p57 | unless and until it is amended or repealed by another collective agreement or
+p57 | arbitral award.
+p57 | 123. Special provisions relating to the submission of collective claims, demands:
+p57 | (1) Trade union associations which are active in the tea estate, carpet sector,
+p57 | construction business, labour provider, transportation sector or any other group of
+p57 | manufacturers producing similar nature of goods or service providers providing
+p57 | similar nature of service or business as prescribed may form a collective
+p57 | bargaining committee as prescribed and submit collective bargaining claims,
+p57 | demands to the employers' association of the concerned group of industries.
+p57 | (2) The manner of submitting claims, demands referred to in sub-
+p57 | section (1), procedure relating to collective bargaining and provisions relating to
+p57 | the agreement shall be as prescribed.
+p57 | (3) In the case of the enterprise to which the collective agreement
+p57 | referred to in this Section is applicable, no collective claims, demands and
+p57 | agreement may be submitted and made pursuant to this Chapter.
+p57 | (4) Notwithstanding anything contained in sub-section (4) of Section
+p57 | 122, the Ministry may issue an order that collective claims, demands and
+p57 | negotiations should be submitted and held within a specified time. In the event of
+p57 | issuance of such an order, it may happen earlier or later than the time specified in
+p57 | the same sub-section of the same Section.
+p58 | 124. Right to lock-outs: (1) Where a strike is organized or continued without giving a
+p58 | notice pursuant to this Act or the collective dispute could not be settled through
+p58 | the procedure referred to in this Act, the management may, by giving justifiable
+p58 | grounds, lock out the enterprise by obtaining approval of the Department.
+p58 | (2) Before making a lock-out pursuant to sub-section (1), the manager
+p58 | shall issue a notice in advance of at least seven days, also specifying the date of
+p58 | lock-out, for information to the labours that if the strike is not ended the lock-out
+p58 | will be made.
+p58 | (3) Notwithstanding anything contained in sub-sections (1) and (2),
+p58 | where there is a possibility of causing loss to the enterprise because of gherao,
+p58 | riot, physical unrest etc. by the labours during the period of strike, the management
+p58 | may lock out the enterprise. If the lock-out is so made, information along with the
+p58 | justification for making such lock-out shall be given to the Office or Department
+p58 | and the local administration not later than three days.
+p58 | (4) On receipt of the notice pursuant to sub-section (3), the local
+p58 | administration shall immediately make necessary security arrangement in such a
+p58 | workplace.
+p58 | (5) The Department may at any time declare the lock-out of any
+p58 | enterprise illegal in case it appears to be unjustifiable or it is likely to disturb the
+p58 | peace and security of the country or it is contrary to the economic interest of the
+p58 | country.
+p58 | (6) Notwithstanding anything contained elsewhere in this Section, no
+p58 | lock-out may be made in an enterprise that operates any essential service.
+p58 | 125. Picketing or assembly may be made: (1) With the objective of exerting pressure
+p58 | to have fulfilled the demands when the strike or lock-out is continuing, the labours
+p58 | may picket or assemble at the main entrance of the workplace or enterprise
+p58 | peacefully.
+p58 | (2) In any circumstance other than the circumstance where strike or
+p58 | lockout, they may picket or assemble before or after the working hours or during
+p58 | the rest time without disturbing the work of the workplace or enterprise.
+p58 | (3) Even in cases where picketing or assembly is made pursuant to sub-
+p58 | section (1), the labours may not do any act and action such as prohibiting others
+p58 | from entering or leaving the workplace or enterprise or causing any loss or damage
+p58 | to the workplace.
+p59 | 126. Employment contract not to be violated: No labour shall be deemed to have
+p59 | violated the employment contract by the reason that he or she has made a strike,
+p59 | lock-out or picketing or made a complaint in accordance with the law, and during
+p59 | that period, the employment contract shall be deemed to continue to be effective.
+p59 | 127. Remuneration for strike or lock-out period: (1) Any labour who makes a strike
+p59 | in a manner to be contrary to the prevailing law shall not be entitled to any
+p59 | remuneration for the period of such a strike.
+p59 | (2) Labours shall be entitled to full remuneration for the period of lock-
+p59 | out if such lock-out is made by the employer in a manner to be contrary to the
+p59 | prevailing law.
+p59 | (3) If the collective agreement contains any agreement in relation to the
+p59 | remuneration, the matter shall be governed accordingly; and failing such
+p59 | agreement to that effect, the labour shall get half the remuneration for the period
+p59 | of strike or lock-out made in fulfilment of the procedure of this Act.
+p59 | (4) If there arises any dispute as to whether any strike or lockout made
+p59 | in an enterprise is contrary to law or not, the Department shall conduct necessary
+p59 | inquiry and make decision not later than thirty-five days.
+p59 | 128. Prohibition on filing of case against loss: (1) Where any financial loss is caused
+p59 | to the employer or labour because of a strike, picketing or lock-out made in
+p59 | fulfilment of the procedures referred to in this Act, no case may be filed in any
+p59 | court against any labour, collective bargaining committee, trade union or employer
+p59 | involved in such a strike, picketing or lock-out in relation to such a loss.
+p59 | (2) Notwithstanding anything contained in sub-section (1), if any
+p59 | person or group makes destruction or arson in the workplace or destruction of any
+p59 | property in any other manner or causes physical damage, the amount equivalent to
+p59 | the loss, damage may be recovered from such a person or group.
+p59 | 129. Collective bargaining or agreement to be made in good faith: (1) The trade
+p59 | union or collective bargaining committee or employer shall, in making a collective
+p59 | bargaining or collective agreement, do so in good faith.
+p59 | (2) Other provisions relating to the collective bargaining or agreement
+p59 | shall be as prescribed.
+p60 | Chapter-20
+p60 | Provisions Relating to Conduct and Punishment
+p60 | 130. Observance of discipline and duties: It shall be the duty of each labour to
+p60 | observe discipline and fulfil duties referred to in this Act or the rules framed under
+p60 | this Act or the by-law.
+p60 | 131. Misconduct and punishment: (1) If a labour commits the following misconduct,
+p60 | he or she may be reprimanded:
+p60 | (a) To remain absent from the work without having a leave sanctioned,
+p60 | (b) To leave the workplace without obtaining permission of the
+p60 | management,
+p60 | (c) To appear late in work frequently without obtaining permission,
+p60 | (d) To disobey any order given in relation to the work by the employer
+p60 | or any employee superior in level to him or her,
+p60 | (e) To commit such other misconduct as specified in the bye-law.
+p60 | (2) In the event of commission of any of the following misconducts,
+p60 | remuneration equal to a maximum of one day may be deducted:
+p60 | (a) To refuse to receive any letter or notice given by the employer or
+p60 | sentencing authority,
+p60 | (b) To take part in an illegal strike or force others to do so or make delay
+p60 | or slow in work collectively,
+p60 | (c) To cause loss or damage to the enterprise by decreasing the
+p60 | production or service recklessly or negligently,
+p60 | (d) To make attempt to take benefits by submitting false documents,
+p60 | (e) To not use the equipment provided by the employer if he or she is a
+p60 | labour responsible for using such equipment,
+p60 | (f) To commit such other misconduct of similar nature as specified in
+p60 | the bye-law.
+p60 | (3) In the event of commission of any of the following misconducts,
+p60 | annual salary increment of one year may be withheld or promotion withheld for
+p60 | one year:
+p60 | (a) To take any property outside the enterprise without the permission
+p60 | of the competent person and use it or allow it to be used by any
+p60 | unauthorized person,
+p61 | (b) To make attempt to make embezzlement in the employer’s
+p61 | transaction,
+p61 | (c) To damage the employer’s property recklessly or negligently,
+p61 | (d) To stop the supply of food, water, telephone, electricity service or
+p61 | prevent movement within the workplace,
+p61 | (e) To intentionally misuse, or cause loss or damage to any goods kept
+p61 | or provisions made for the benefit, safety or health of the labours,
+p61 | (f) To commit such other misconduct of similar nature as specified in
+p61 | the by-law.
+p61 | (4) A labour may be dismissed from the service if he or she commits
+p61 | any of the following misconducts:
+p61 | (a) To batter or cause bodily injury to, or take hostage the employer,
+p61 | any labour, customer or any person concerned with the workplace
+p61 | with or without the use of arms or weapon, or cause unrest or
+p61 | destruction in the area of the enterprise,
+p61 | (b) To take or give a bribe,
+p61 | (c) To steal any one’s property in the workplace,
+p61 | (d) To make financial misappropriation in the enterprise,
+p61 | (e) To intentionally cause damage to any property that belongs to or is
+p61 | in the custody or use of the employer,
+p61 | (f) To remain absent from the work for more than thirty consecutive
+p61 | days without having a leave sanctioned,
+p61 | (g) To do any act of divulging secrecy of any production technology
+p61 | related formula or confidential information of the enterprise or
+p61 | workplace where he or she is working with the intention of causing
+p61 | loss or damage to such an enterprise,
+p61 | (h) To act in collaboration with a competitive employer in the similar
+p61 | nature of business of the enterprise or carry on any competitive
+p61 | business on his or her own or provide any secret information of the
+p61 | enterprise where he or she is employed to any competitive employer,
+p61 | (i) To get convicted by the court of any criminal offense involving
+p61 | moral turpitude during the period of employment,
+p61 | (j) To make and submit any fake educational certificate and other
+p61 | certificate for the purpose of appointment,
+p62 | (k) To consume narcotic substance or liquor during the working hours
+p62 | or come to the workplace upon consuming the same,
+p62 | (l) To get punished for more than two times for the misconduct
+p62 | pursuant to sub-sections (1), (2) and (3) within a period of three
+p62 | years,
+p62 | (m) To commit any misconduct if the prevailing law provides for the
+p62 | dismissal from service in the case of commission of such
+p62 | misconduct.
+p62 | 132. Prohibition of sexual harassment: (1) No person shall commit, or cause to be
+p62 | committed, any such act, with the exertion of undue influence, as considered to be
+p62 | sexual harassment under the law in the workplace or in the course of work.
+p62 | (2) The employer may, depending on the condition and gravity of the
+p62 | act, impose punishment to the extent of even dismissal from the service on the
+p62 | labour who commits sexual harassment.
+p62 | (3) Where the employer or chief executive of any enterprise commits
+p62 | sexual harassment, the trade union, victim or any member of his or her family may
+p62 | file a complaint in accordance with the law.
+p62 | 133. Provisions relating to misconduct may be made in the bye-law: (1) Where
+p62 | specific punishment for specific type of misconduct has been prescribed by the
+p62 | respective regulatory bodies regulating banks or financial institutions, schools,
+p62 | telecom service providers, hospitals, air services, insurance services or enterprises
+p62 | of specific nature, provisions may be made in the bye-laws accordingly.
+p62 | (2) Provisions may be made in the bye-law of an enterprise for dismissal
+p62 | from the service as per the collective agreement or with the approval of the
+p62 | Department in the event of commission of misconduct of a serious nature.
+p62 | 134. Power to suspend: (1) Where any labour is detained in accordance with law, such
+p62 | a labour shall ipso facto be suspended during that period and shall not be entitled
+p62 | to remuneration for that period.
+p62 | Provided that if a labour who is detained upon a complaint filed by the
+p62 | employer himself or herself is proved to be innocent, he or she shall be entitled to
+p62 | the full remuneration for that period.
+p62 | (2) Except in the cases referred to in sub-section (1), if it does not
+p62 | appear appropriate to keep on engaging in work a labour for whom the punishment
+p62 | referred to in sub-section (4) of Section 131 has been proposed or if there is a
+p63 | possibility that he or she may destroy the evidence relating to the charge made
+p63 | against him or her or obstruct the investigation, the employer may suspend such a
+p63 | labour.
+p63 | (3) While suspending any labour pursuant to sub-section (2), he or she
+p63 | may not be suspended generally for more than three months.
+p63 | Provided that the period of suspension may be extended by a maximum of
+p63 | one month if the investigation is not completed.
+p63 | (4) The labour shall be entitled to half the remuneration during the
+p63 | period of suspension referred to in sub-section (2).
+p63 | (5) Where a labour who has been suspended pursuant to sub-section (2)
+p63 | is acquitted of the allegation made against him or her, he or she shall be entitled
+p63 | to all such remuneration, and increment in salary if any, receivable by him or her
+p63 | that remains after deducting the amount of remuneration which he or she has
+p63 | received during the period of suspension.
+p63 | (6) Except where any labour is held in detention upon first information
+p63 | report or complaint by the employer himself or herself, the employer may
+p63 | terminate the service of such a labour if the period of suspension referred to in
+p63 | sub-section (1) exceeds ninety days. The opportunity hearing need not be given to
+p63 | the concerned labour while so terminating the service.
+p63 | 135. Opportunity to be given to submit clarification: Prior to imposing  punishment
+p63 | on any labour for misconduct, the authority imposing punishment shall provide
+p63 | such a labour with a notice giving opportunity to submit clarification within a
+p63 | period of seven days, and such a notice shall clearly state also the facts of
+p63 | commission of the misconduct and possible punishment imposable if it is proved.
+p63 | 136. Authority imposing punishment: (1) The power to impose punishment for
+p63 | misconduct shall be vested in its chief executive in the case of an enterprise.
+p63 | (2) Notwithstanding anything contained in sub-section (1), if the bye-
+p63 | law empowers any managerial level labour to take final decision concerning the
+p63 | punishment imposable for any misconduct, such an authority shall have power to
+p63 | investigate and impose punishment.
+p63 | 137. Period for taking decision: (1) Where any labour is found to have committed
+p63 | misconduct, it is necessary to commence action within two months from the date
+p63 | of knowledge of the commission of such misconduct.
+p64 | (2) A decision shall be taken within three months from the date of
+p64 | commencement of the action pursuant to sub-section (1).
+p64 | 138. Punishment may be remitted: (1) Nothing contained in this Chapter shall be
+p64 | deemed to bar the imposing of lesser punishment on any labour by proposing
+p64 | higher punishment.
+p64 | (2) Where any enterprise has made a bye-law providing for lesser
+p64 | punishment than that imposable under this Chapter, the provision of the bye-law
+p64 | shall apply to the labours of such an enterprise.
+p64 | Chapter-21
+p64 | Provisions Relating to Termination of Employment
+p64 | 139. Security of employment: (1) Employment of any labour shall not be terminated
+p64 | in any condition except in accordance with this Act and the rules or bye-law
+p64 | framed under this Act.
+p64 | (2) Proper and sufficient reason shall be given when terminating the
+p64 | employment.
+p64 | 140. Termination of time-based and work-based employment: Employment of a
+p64 | labour engaged in a time-based or work-based employment shall be terminated in
+p64 | the following circumstance:
+p64 | (a) After the expiry of the time specified in the employment contract,
+p64 | in the case of the labour engaged in the time-based employment,
+p64 | Provided that if the labour is in project-based employment
+p64 | and the period is extended or the period for the completion of such
+p64 | a work is extended on the basis of the nature of the work, the
+p64 | employment shall not terminate until that period.
+p64 | (b) After the completion of the work specified in the employment
+p64 | contract in the case of a labour who is in work-based employment,
+p64 | or
+p64 | Provided that if the labour is in project-based employment
+p64 | and the work is added or the period for the completion of such a
+p64 | work is extended on the basis of the nature of the work, the
+p64 | employment shall not terminate until that work remains.
+p64 | (c) In the case of a labour in casual employment, at the will of the
+p64 | employer or labour.
+p65 | 141. Employment may be terminated voluntarily: (1) Any labour may, by submitting
+p65 | resignation in writing to the employer, terminate the employment.
+p65 | (2) The employer shall accept the resignation submitted pursuant to
+p65 | sub-section (1) within fifteen days and give information thereof to the labour.
+p65 | (3) Where the employer does not accept the resignation within the time-
+p65 | limit referred to in sub-section (2), such resignation shall be deemed to have been
+p65 | accepted ipso facto from the day following the day on which the time-limit expires.
+p65 | (4) Notwithstanding anything contained elsewhere in this Section, the
+p65 | resignation submitted by a labour may be cancelled through mutual consent
+p65 | between the employer and the labour.
+p65 | (5) If the labour continues working in the same enterprise even after the
+p65 | day on which his or her resignation is accepted and becomes effective, his or her
+p65 | resignation shall be deemed to have been cancelled.
+p65 | 142. Employment may be terminated on the ground of incompetence: (1) If, while
+p65 | evaluating the work performance of any labour pursuant to the provisions set forth
+p65 | in this Act or the rules and bye-law framed under this Act, the work performance
+p65 | of such a labour is found unsatisfactory or poor for three or more than three
+p65 | consecutive years, the employer may terminate the employment of such a labour.
+p65 | (2) Prior to terminating the employment pursuant to sub-section (1), the
+p65 | work performance evaluation must have been made as set forth in this Act or the
+p65 | rules and bye-law framed under this Act.
+p65 | (3) Prior to terminating the employment of any labour pursuant to this
+p65 | Section, the employer of any enterprise employing ten or more labours shall give
+p65 | a period of at least seven days to the concerned labour for clarification.
+p65 | 143. Employment may be terminated on the ground of health: (1) Where any labour
+p65 | becomes incapable of working as a result of physical or mental incapacitation or
+p65 | grievous hurt or injury or it affects the work because of a long time required for
+p65 | medical treatment, the employer may, on the basis of recommendation by a
+p65 | medical doctor, terminate the employment of such a labour.
+p65 | (2) Notwithstanding anything contained in sub-section (1), the
+p65 | employment of any labour may not be terminated during the period he or she is
+p65 | undergoing treatment in a hospital because of any accident or occupational disease
+p65 | while performing the work specified by the employer or until one year from the
+p65 | date of commencement of his or her treatment at home if he or she is undergoing
+p66 | treatment at home, and the employer shall provide full remuneration during such
+p66 | a period.
+p66 | Provided that the employer shall not be required to provide remuneration
+p66 | if the labour is entitled to receive the remuneration facility from the Social
+p66 | Security Fund for the period of treatment.
+p66 | (3) In the case of a labour who is not able to attend the work of the
+p66 | enterprise on the ground of medical treatment in the circumstance other than that
+p66 | set forth in sub-section (2), the employment of such a labour may not be terminated
+p66 | until six months.
+p66 | Provided that this sub-section shall not be deemed to bar the removal from
+p66 | the service prior to that period if there is a clear recommendation by a medical
+p66 | doctor to the effect that the labour cannot return to the work.
+p66 | (4) Notwithstanding anything contained in sub-section (1), in cases
+p66 | where the labour who is physically incapacitated or has sustained grievous hurt or
+p66 | injury can be engaged in any work suitable to the condition of his or her health,
+p66 | the employer shall engage such a labour in work.
+p66 | 144. Notice to be given: (1) Prior to terminating the employment relation in any
+p66 | circumstance except when employment is terminated upon action taken for
+p66 | misconduct, the employer or labour shall give a notice as follows to each other:
+p66 | (a) Prior to at least one day, in the case of employment for a maximum
+p66 | of four weeks,
+p66 | (b) Prior to at least seven days, in the case of employment for a period
+p66 | of four weeks to one year, and
+p66 | (c) Prior to at least thirty days, in the case of employment for a period
+p66 | of more than one year.
+p66 | (2) Where the employer terminates employment without giving the
+p66 | notice referred to in sub-section (1), the employer shall pay the amount equal to
+p66 | the remuneration for the period requiring the notice to be given to the concerned
+p66 | labour.
+p66 | (3) Where the labour terminates employment without giving a notice to
+p66 | the employer pursuant to sub-section (1), the employer may deduct the amount
+p66 | equal to the remuneration for the period requiring the notice to be so given from
+p66 | the remuneration payable to the concerned labour.
+p67 | 145. Retrenchment may be made: (1) Where an enterprise faces financial problems
+p67 | in its operation or the labours become redundant because of the merger of more
+p67 | than one enterprises or the enterprise needs to be closed down partially or
+p67 | completely because of any other reason, the employer may retrench the number of
+p67 | labours.
+p67 | (2) When retrenching the labours pursuant to sub-section (1), the
+p67 | employer shall, in advance of at least thirty days before the date for retrenchment,
+p67 | give a notice, setting out the reason requiring retrenchment, possible date for
+p67 | retrenchment and probable number of labours to be retrenched to the Office and
+p67 | the authorised trade union, if any, of the enterprise or in the absence of such a
+p67 | union, to any trade union which is active in the enterprise or the labour relation
+p67 | committee.
+p67 | (3) After giving the notice pursuant to sub Section (1), the employer
+p67 | shall hold discussion with the concerned trade union or the labour relation
+p67 | committee on the matters concerning the alternatives to the retrenchment of
+p67 | labours and the grounds and conditions for the selection of the labours for
+p67 | retrenchment, and the labours may be retrenched as per the agreement reached
+p67 | upon the discussion.
+p67 | (4) Where the trade union or the labour relation committee does not
+p67 | want to hold discussion pursuant to sub-section (3) or no agreement is reached
+p67 | upon the discussion, the employer may, by giving information of that matter to the
+p67 | Office, retrench the labours.
+p67 | (5) While retrenching the labours pursuant to this Section, retrenchment
+p67 | shall be made generally in the following order:
+p67 | (a) foreign labours,
+p67 | (b) those labours who have been awarded more punishments
+p67 | comparatively for misconduct,
+p67 | (c) labours whose standard of work performance is rather weak,
+p67 | (d) labours who have been appointed at the last out of the labours
+p67 | engaged in the same type of work.
+p67 | Provided that if it is necessary to retrench the labours
+p67 | who were appointed earlier, instead of making retrenchment
+p67 | in the order so specified as to retrench those who have been
+p68 | appointed at the last, retrenchment may be made by setting
+p68 | out the reason for the same.
+p68 | (6) Notwithstanding anything contained in sub-section (5), except as
+p68 | otherwise agreed with the trade union, the office-bearers of the collective
+p68 | bargaining committee or the authorized trade union shall be retrenched last in the
+p68 | order of priority.
+p68 | (7) While retrenching the number of labours, the employer shall pay a
+p68 | lump sum amount to be set by calculating at the rate of one month’s basic
+p68 | remuneration for each year of his or her service as compensation to a labour who
+p68 | has completed the service period of at least one year.
+p68 | Provided that if the service period is less than one year, he or she shall get
+p68 | the compensation proportionately.
+p68 | (8) Notwithstanding anything contained in sub-section (7), the labour
+p68 | who is entitled to the unemployment allowance under the social security laws shall
+p68 | not receive the compensation pursuant to sub-section (7).
+p68 | (9) Where any enterprise is required to close down the whole or any
+p68 | part of the enterprise in pursuance of the order of the Government of Nepal or
+p68 | Labour Court in accordance with law or any enterprise in the special economic
+p68 | zone is required to retrench its labours, the provisions of sub-sections (1), (2), (3)
+p68 | and (4) shall not be applicable.
+p68 | (10) Notwithstanding anything contained elsewhere in this Section, the
+p68 | provision contained in this Section shall not be applicable to any employer who
+p68 | employs ten or less than ten labours and makes retrenchment of labours.
+p68 | 146. Resumption of operation: (1) Where, for any reason, the retrenchment of its
+p68 | labours has been made but the enterprise resumes its operation within two years
+p68 | or needs to supply additional labours, the preference for employment shall be
+p68 | given to the labours retrenched pursuant to Section 145.
+p68 | (2) Notwithstanding anything contained in sub-section (1), any other
+p68 | persons may be employed if the labour who has been retrenched fail to appear in
+p68 | spite of the notice given to him or her as prescribed.
+p68 | (3) Where the employer does not give notice or does not employ, the
+p68 | concerned labour may, not later than thirty-five days, make an application to the
+p68 | Labour Court.
+p68 | (4) Other provisions relating to this matter shall be as prescribed.
+p69 | 147. Compulsory retirement: Any labour who is in regular employment shall get
+p69 | compulsory retirement after completing the age of fifty-eight years.
+p69 | Provided that if there is a need to make compulsory retirement at an age
+p69 | below the age of fifty-eight years for the work of a particular nature, provision to
+p69 | that effect may be made in the bye-law by obtaining approval from the Council as
+p69 | prescribed.
+p69 | 148. Payment of benefits: (1) In the case of an employee of which employment is
+p69 | terminated because of misconduct or in any other manner whatsoever, the
+p69 | employer shall pay all amounts including the remuneration, benefits receivable by
+p69 | him or her at the time of such termination to the labour, not later than fifteen days
+p69 | of the termination of employment.
+p69 | (2) The employer shall extend necessary assistance in the provision of
+p69 | such amount or benefits that is receivable by the labour from the Social Security
+p69 | Fund, insurance or other body.
+p69 | (3) In the case of failure to pay such remuneration or benefits that is
+p69 | receivable by the labour within the period referred to in sub-section (1) or to
+p69 | extend assistance pursuant to sub-section (2),  remuneration shall be paid to such
+p69 | a labour until the amount is paid as if he or she were in the service.
+p69 | (4) Where the labour does not appear to receive the remuneration or
+p69 | benefits, the employer may make payment to the labour’s account or deposit the
+p69 | same with the Office, directly.
+p69 | (5) Other provisions relating to the deposit and payment of the amount
+p69 | referred to in sub-section (4) shall be as prescribed.
+p69 | 149. Labours to get first priority: Notwithstanding anything contained in other
+p69 | prevailing law, in case of closure or liquidation of any enterprise, the remuneration
+p69 | or other benefits due and payable to the labours shall be paid with first priority.
+p69 | Provided that where the insolvency law is applicable, it shall be dealt with
+p69 | accordingly.
+p69 | 150. To issue the certificate of experience: Where the labour whose employment has
+p69 | been terminated requests for the certificate of experience, the employer shall give
+p69 | the certificate of work experience, stating, inter alia, the period of service and post
+p69 | of such a labour.
+p70 | Chapter-22
+p70 | Provisions Relating to Labour Court
+p70 | 151. Formation of Labour Court: (1) The Government of Nepal shall, by a
+p70 | notification in the Nepal Gazette, form a required number of labour courts.
+p70 | (2) The jurisdiction and seat of the Labour Court to be formed pursuant
+p70 | to sub-section (1) shall be as specified in the same notice.
+p70 | (3) The Labour Court shall consist of one chairperson and two
+p70 | members.
+p70 | (4) Any sitting judge of the High Court or any person having the
+p70 | qualification of becoming a Judge of the High Court shall be qualified to be the
+p70 | chairperson or member of the Labour Court.
+p70 | (5) Except when a sitting judge of the High Court is appointed, the
+p70 | tenure of the chairperson and members of the Labour Court shall be four years.
+p70 | (6) The conditions of service and facilities of the chairperson and
+p70 | members of the Labour Court shall be the same as that of the Judges of the High
+p70 | Court.
+p70 | 152. Majority decision to prevail: (1) The chairperson and members shall collectively
+p70 | exercise the jurisdiction of the Labour Court.
+p70 | Provided that where the chairperson or any one member is absent, even the
+p70 | bench of two members may try and adjudicate cases.
+p70 | (2) A decision of majority of members shall be deemed to be a decision
+p70 | of the Labour Court.
+p70 | (3) If the two members constituting the bench hold different opinions,
+p70 | such opinions shall be submitted to the third member, and the opinion concurred
+p70 | by the third member shall be deemed to be a decision of the Labour Court. If the
+p70 | chairperson and member hold different opinions, the opinion of the chairperson
+p70 | shall be deemed to be a decision of the Labour Court.
+p70 | 153. Powers of Labour Court: The Labour Court may, in the course of deciding a
+p70 | case, exercise the following powers, in addition to the powers set forth in this Act
+p70 | or the rules framed under this Act:
+p70 | (a) To examine witness, evidence,
+p70 | (b) To take the defendant’s statement equal to the note of defence, as
+p70 | per necessity,
+p71 | (c) To order any party who is not made party or opponent in the case,
+p71 | on the basis of application by such party or of the nature of the case,
+p71 | to appear in the course of hearing, and set as a party to the case if
+p71 | so required,
+p71 | (d) To inspect any place or workplace related to the dispute,
+p71 | (e) If the application made by any party to the case submitting that it is
+p71 | necessary to defer the case until any case sub-judice in the Labour
+p71 | Court is finally settled or to continue the same appears to be
+p71 | reasonable, notwithstanding the state of the case, to issue an
+p71 | interlocutory order to any party to the case to stop any act for a
+p71 | certain time or give continuity to any act being carried out, with or
+p71 | without fixing a period,
+p71 | (f) To uphold, withhold or alter any direction, decision or order given
+p71 | by the Office or the employer,
+p71 | (g) The Labour Court shall, in holding the proceeding of and
+p71 | adjudicating the case, have the powers as mentioned in the case of
+p71 | the matters set forth in this Act or the rules framed under this Act,
+p71 | and the same powers as the District Court may exercise, in the case
+p71 | of the other matters..
+p71 | 154. Proceeding against contempt of court: (1) The Labour Court may institute
+p71 | proceeding for its contempt.
+p71 | (2) Where an act of contempt is established in the proceeding instituted
+p71 | pursuant to sub Section (1), the Labour Court may impose punishment of a fine
+p71 | not exceeding ten thousand rupees or imprisonment for a term not exceeding six
+p71 | months or both on the offender.
+p71 | Provided that if the offender begs pardon to the satisfaction of the Labour
+p71 | Court, the Labour Court may forgive him or her or absolve him or her of the
+p71 | punishment if already determined or reduce such punishment or order not to
+p71 | execute the punishment subject to the compliance with such conditions as
+p71 | specified by the Labour Court, after deferring the punishment on such conditions.
+p71 | 155. Power to demand bank guarantee or deposit: If there is a possibility that one
+p71 | party will be entitled to receive any amount from the other party when the case
+p71 | running under this Act is adjudged and there is a likelihood of non-payment of
+p71 | such amount by such a party, the Labour Court may, for the execution of the
+p72 | decision, require such a party to deposit the amount equivalent to that amount or
+p72 | furnish a bank guarantee covering that amount.
+p72 | 156. Power to order payment of interest: (1) Where judgment is made holding any
+p72 | party to the case liable to pay compensation or any other cash to the other party,
+p72 | payment of such compensation or cash shall be made not later than two months of
+p72 | the date of receipt of notice of the judgment or decision.
+p72 | (2) In the event of failure to pay such compensation or cash within the
+p72 | period referred to in sub-section (1), an interest on such compensation or cash to
+p72 | be set by fifteen percent thereof shall be paid or recovered with effect from the
+p72 | date of judgment in the case.
+p72 | 157. Case may be compromised: (1) Notwithstanding the state of the proceeding of a
+p72 | case running in the Labour Court under this Act, the Labour Court may, on the
+p72 | basis of the application made by the concerned party, give permission to
+p72 | compromise or defer or withdraw such a case.
+p72 | (2) When compromising or deferring or withdrawing the case pursuant
+p72 | to sub-section (1), no fine, royalty or fee of any kind shall be charged.
+p72 | 158. High Court to perform functions of Labour Court: (1) Notwithstanding
+p72 | anything contained elsewhere in this Chapter, the Government of Nepal may, by a
+p72 | notification in the Nepal Gazette, assign the functions of the Labour Court to any
+p72 | High Court upon specifying its jurisdiction.
+p72 | (2) The High Court assigned pursuant to sub-section (1) may exercise
+p72 | all such powers as may be exercisable by the Labour Court pursuant to this Chapter
+p72 | while trying and adjudicating the case.
+p72 | 159. To forward the matter to the body having jurisdiction: In making a decision
+p72 | on a case filed in the Labour Court or the Office pursuant to this Act or the
+p72 | prevailing law that it has no jurisdiction, the Labour Court or Office shall appoint
+p72 | the date for appearance and send the parties, along with its case-file, to the
+p72 | concerned competent body for a decision.
+p72 | 160. Procedures of the cases: Other provisions relating to the procedures of the cases
+p72 | to be filed in the Labour Court shall be as prescribed.
+p72 | 161. Appeal to the Supreme Court: (1) Any party who is dissatisfied with the order
+p72 | or judgment made by the Labour Court in a case originally tried and adjudicated
+p72 | by the Labour Court may make an appeal to the Supreme Court within thirty-five
+p72 | days of the date of knowledge of such an order or judgment.
+p73 | (2) Any decision made on appeal by the Labour Court shall be final.
+p73 | Chapter-23
+p73 | Provisions Relating to Complaint, Punishment and Appeal
+p73 | 162. Right to make complaint: Where any person, employer, labour or office-bearer
+p73 | acts in violation of this Act or the rules framed under this Act, the party who is
+p73 | aggrieved by such act or the concerned trade union with the written consent of the
+p73 | aggrieved party may make a complaint to the authority competent to make a
+p73 | decision pursuant to Section 163 or 164, not later than six months from the date
+p73 | of commission of such act.
+p73 | 163. Power of the Department or Office to decide: (1) The Department may conduct
+p73 | necessary inquiry into a complaint made on any of the following matters and do
+p73 | as follows:
+p73 | (a) To issue necessary order subject to this Act and impose a fine not
+p73 | exceeding two hundred thousand rupees on any person that supplies
+p73 | labours without obtaining any license pursuant to this Act and any
+p73 | person that hires and employs labours through such a labour
+p73 | supplier,
+p73 | (b) To impose, on the basis of the number of such labours, a fine not
+p73 | exceeding two hundred thousand rupees on any person who employs
+p73 | a foreigner without obtaining the labour permit pursuant to this Act,
+p73 | and an additional fine at the rate of five thousand rupees  per person
+p73 | per month in case such a person continues to employ such a
+p73 | foreigner in spite of the punishment so imposed,
+p73 | (c) To issue an order to maintain equality by imposing a fine not
+p73 | exceeding one hundred thousand rupees on any person who
+p73 | discriminates labours at the time of employing or during
+p73 | employment contrary to Chapter 2,
+p73 | (d) To order a person who employs a labour without giving an
+p73 | appointment letter or without entering into an employment contract,
+p73 | to give an appoint letter or to enter into an employment contract
+p73 | upon imposing on such a person a fine not exceeding five hundred
+p73 | thousand rupees at the rate of ten thousand rupees per labour,
+p74 | (e) To take departmental action pursuant to the prevailing law against
+p74 | any inspector who causes loss or damage by committing any act
+p74 | recklessly or with ulterior motive pursuant to Chapter 15,
+p74 | (f) To give necessary order in case any person exercises any unfair
+p74 | labour practice or makes transfer contrary to this Act to the
+p74 | detriment of the labour or performs any act, action relating to
+p74 | promotion contrary to the bye-law of the enterprise,
+p74 | (g) To give necessary direction to the concerned Office in case it does
+p74 | not perform any act, action required to be performed by it within a
+p74 | certain period, pursuant to this Act and the rules framed under this
+p74 | Act, even within thirty days of the expiry of that period,
+p74 | (h) To do necessary work for the settlement of a dispute, if any, arising
+p74 | between a labour supplier and a main employer as to the
+p74 | remuneration and benefits to be provided to labours.
+p74 | (2) The Office may make necessary inquiry into an application made on
+p74 | any of the following matters and do as follows:
+p74 | (a) To require the employer who employs a labour by paying
+p74 | remuneration below the minimum remuneration or deducts
+p74 | remuneration or benefits contrary to this Act or the rules framed
+p74 | under this Act to pay the deducted amount and a compensation not
+p74 | exceeding two times of such amount to the concerned labour,
+p74 | (b) To impose a fine not exceeding twenty thousand rupees  on any
+p74 | employer, labour or other person who hinders a government
+p74 | employee in the course of performance of his or her duties or submit
+p74 | false description or makes false statement or exerts or attempts to
+p74 | exert undue influence in any way,
+p74 | (c) To impose a fine at the rate of ten thousand rupees per apprentice or
+p74 | trainee on an employer who engages any person as an apprentice or
+p74 | trainee contrary to this Act, issue an order to employ such an
+p74 | apprentice or trainee on regular employment and to pay the
+p74 | remuneration and benefits accordingly,
+p74 | (d) To order recovering such compensation and damages that is two
+p74 | times higher than the compensation from the employer who does not
+p74 | deposit such amount of gratuity and of provident fund or contribute
+p75 | such amount to the social security fund as may be receivable by the
+p75 | labour pursuant to this Act or the rules framed under this Act or pay
+p75 | medical expenses or make insurance for compensation,
+p75 | (e) To give direction to the employer who makes retrenchment contrary
+p75 | to this Act or in a discriminatory manner to refrain from doing so,
+p75 | (f) To give necessary direction to the employer who terminates the
+p75 | employment or prevents any labour from attending the work
+p75 | contrary to this Act or the rules or bye-law framed under this Act.
+p75 | (3) Notwithstanding anything contained elsewhere in this Act, nothing
+p75 | shall be deemed to bar the making of an application by any labour to the employee
+p75 | to pursue the personal dispute settlement process and settle the dispute
+p75 | accordingly.
+p75 | (4) Any complaint made to the Department or the Office shall be
+p75 | proceeded with and settled as prescribed.
+p75 | 164. Decision may be made by the Labour Court: (1) If any person engages any one
+p75 | in forced labour, the Labour Court may punish such a person with imprisonment
+p75 | for a term not exceeding two years or a fine not exceeding five hundred thousand
+p75 | rupees or both and require such person to pay remuneration, allowance and
+p75 | benefits including damages that is two times of such amount to the labour.
+p75 | Provided that if any person takes another person outside Nepal and engages
+p75 | him or her in forced labour, it shall also order the recovery of expenses incurred
+p75 | in bringing that other person into Nepal.
+p75 | (2) If any person dies or suffers grievous hurt as a result of violation,
+p75 | knowingly or recklessly, of any provision relating to occupational safety and
+p75 | health set forth in this Act or the rules framed under this Act or any person dies as
+p75 | or gets any of his or her bodily organ disabled or his or her physical or mental
+p75 | state becomes adversely affected a result of infection of occupational disease
+p75 | caused as a result of performance or non-performance of any act or any part of the
+p75 | body becomes disabled or physical or mental state, the person who commits such
+p75 | act shall be liable to the punishment, if any, provided for in the prevailing law and,
+p75 | failing such provision, to the punishment of imprisonment for a term not exceeding
+p75 | two years, and the Labour Court may require such person to pay appropriate
+p75 | compensation to the aggrieved person.
+p76 | (3) Where a body corporate commits any offence punishable under this
+p76 | Act, such body shall be punished with the fine, and if imprisonment is also
+p76 | imposable for such offence, the chief executive of such body shall be imprisoned
+p76 | accordingly.
+p76 | 165. Appeal: (1) Any person who is not satisfied with any order or decision made by
+p76 | the Department or Office in accordance with this Act or the rules framed under
+p76 | this Act may make an appeal to the Labour Court within thirty-five days.
+p76 | (2) Any labour who is not satisfied with any decision made by the
+p76 | employer to terminate employment or with punishment imposed with respect to
+p76 | misconduct may make an appeal to the Labour Court within thirty-five days of the
+p76 | date of receipt of a notice of that decision or punishment.
+p76 | (3) Notwithstanding anything contained in sub-section (2), nothing
+p76 | shall be deemed to bar the making of appeal accordingly if the bye-law of any
+p76 | enterprise provides for internal appeal.
+p76 | (4) The aggrieved party may make an appeal to the Labour Court within
+p76 | thirty-five days of the date of receipt of a notice of the decision made by the appeal
+p76 | hearing body or of the date of sixty days of the date on which appeal was made if
+p76 | such party does not receive a notice about the decision on appeal within that
+p76 | period.
+p76 | 166. Decisions to be executed: (1) After a decision or judgment made by the Labour
+p76 | Court pursuant to this Act has become final or the limitation for making appeal
+p76 | has expired, the concerned party shall execute such decision or judgment.
+p76 | (2) The concerned party shall execute, in good faith, any agreement
+p76 | reached in respect of an individual or collective claim between a labour or trade
+p76 | union and the employer bilaterally or before the Office or any other body or
+p76 | authority or any arbitral award.
+p76 | (3) Where the concerned party fails to execute the agreement or
+p76 | decision pursuant to sub-section (1) or (2), the other party may on his or her own
+p76 | or through the trade union or employers’ association make an application to the
+p76 | Office for that purpose.
+p76 | (4) On receipt of the application pursuant to sub-section (3), the Office
+p76 | shall write to the concerned employer or labour for the execution of such
+p76 | agreement, decision or judgment.
+p77 | (5) If so asked pursuant to sub-section (4), the concerned employer or
+p77 | labour shall execute such an agreement, decision or judgment within fifteen days
+p77 | from the date of receipt of such direction.
+p77 | 167. Power of the Office to have execution of decisions: (1) Where the decision,
+p77 | judgment or agreement is not executed pursuant to Section 166, the concerned
+p77 | party may make an application to the Office.
+p77 | (2) On receipt of the application pursuant to sub-section (1), the Office
+p77 | may cause such a decision, judgment or agreement to be executed by adopting any
+p77 | or all of the following measures vis-à-vis the employer, enterprise or labour who
+p77 | has to execute such decision, judgment or agreement:
+p77 | (a) To send a request to the concerned body or authority to withhold
+p77 | any immovable property or auction the property,
+p77 | (b) To send a request to freeze a bank account,
+p77 | (c) To send a request for the suspension or withholding of such
+p77 | concessions or facilities as may be enjoyable pursuant to the
+p77 | prevailing law,
+p77 | (d) To suspend the labour permit or license of the concerned party,
+p77 | (e) To make any other appropriate order.
+p77 | (3) If so requested by the Office to do any act referred to in sub-section
+p77 | (2), the concerned body shall do accordingly.
+p77 | (4) If the decision or judgment is not executed within three months from
+p77 | the date when the application was made pursuant to sub-section (1) or within
+p77 | fifteen days of the completion of the process referred to in sub-sections (2) and (3)
+p77 | or such a decision or judgment is challenged legally, a complaint may be made in
+p77 | the Labour Court for punishment pursuant to Section 168.
+p77 | 168. Power to impose punishment in the event of non-execution of judgment,
+p77 | compromise or agreement: (1) The Labour Court shall give a notice prescribing
+p77 | the time limit to the concerned party for the execution of any judgment on labour
+p77 | related matters made by the Labour Court or the Supreme Court.
+p77 | (2) The Labour Court may impose the punishment with a fine not
+p77 | exceeding one hundred thousand rupees or with imprisonment for a term not
+p77 | exceeding one year on any employer or labour who fails to execute or delays or
+p77 | lingers the implementation of the order given by the Office for the execution of
+p77 | the order, judgment made by the Labour Court or arbitral award or understanding
+p78 | or agreement entered into between the employer and the labour pursuant to this
+p78 | Act.
+p78 | Provided that if the order, judgment, compromise, agreement or
+p78 | understanding is executed within the period prescribed by the Labour Court, the
+p78 | Labour Court may annul such punishment or give partial or full exemption from
+p78 | the enforcement of such punishment if already sentenced.
+p78 | Chapter-24
+p78 | Miscellaneous
+p78 | 169. Procedure relating to service of notice: (1) A process or notice sent by the
+p78 | employer to the labour or vice versa shall immediately be acknowledged and a
+p78 | receipt of such acknowledgment, provided.
+p78 | (2) Where a process or notice could not be served in accordance with
+p78 | sub-section (1), such a process or notice shall be deemed to have been received by
+p78 | the concerned party if it is sent by registered courier or post to his or her address,
+p78 | with one copy thereof being posted at the workplace, and a memorandum being
+p78 | executed in witness of three persons, and information thereof is given to the
+p78 | Office.
+p78 | Provided that in the case of the application or notice given by the labour, it
+p78 | is not required to post it at the workplace.
+p78 | (3) Where any one refuses to accept such a process or notice, it may be
+p78 | sent through fax or email or other electronic means of communication to him or
+p78 | her. If so sent, such a process or notice shall be deemed to have been served except
+p78 | as otherwise proved.
+p78 | (4) Where, in the case of any matter required to be informed by the
+p78 | employer collectively, such information shall be deemed to have been received by
+p78 | all the labours if the notice thereof is posted on the notice board of the workplace
+p78 | and written information thereof is given to the trade unions active in the enterprise.
+p78 | 170. Fixation of basic remuneration: (1) The basic remuneration of the labour on
+p78 | task-based employment shall be determined as prescribed.
+p78 | Provided that if not so determined, the minimum remuneration fixed for the
+p78 | labours shall be regarded as the basic remuneration.
+p79 | (2) In the case of labours on piece rate work, the rate of wage per piece
+p79 | shall be determined as prescribed on the basis of the minimum remuneration fixed
+p79 | pursuant to this Act.
+p79 | 171. Special provisions relating to managers and managerial level labours: (1)
+p79 | Notwithstanding anything contained elsewhere in this Act, nothing contained in
+p79 | this Act shall be deemed to bar the hiring of a managerial level labour working in
+p79 | the capacity of chief executive on time based employment, fixing of terms and
+p79 | benefits of service and termination of his or her service.
+p79 | (2) The managers and managerial level labours are not allowed to
+p79 | submit collective demands or take part in collective bargaining or in a strike, on
+p79 | behalf of any trade union.
+p79 | 172. Entitlement to remuneration and other benefits: (1) Where a labour who is
+p79 | terminated from the employment is reinstated in employment by an order or
+p79 | decision of the Office or Department or Labour Court, such labour shall be entitled
+p79 | to receive the remuneration and other benefits from the employer for the period
+p79 | from the date of termination to the date of reinstatement.
+p79 | (2) Nothing contained in this Act shall be deemed to bar the making of
+p79 | judgment enabling the labour to receive a reasonable amount as compensation in
+p79 | addition to the amount referred to in sub-section (1) from the employer, instead of
+p79 | reinstating such labour on the basis of the merits of the case.
+p79 | 173. Increment of insurance amount: On recommendation of the Council, the
+p79 | Government of Nepal may, by a notification in the Nepal Gazette, periodically
+p79 | increase the medical insurance and accidental insurance amount specified in this
+p79 | Act.
+p79 | 174. Delegation of authority: The Ministry or Department or Office may so delegate
+p79 | any or all of the powers conferred on it by this Act that such power is exercisable
+p79 | by any office or officer. If such delegation is made, a notice thereof shall be
+p79 | published in the Nepal Gazette.
+p79 | 175. Saving of acts done in good faith: No action shall be instituted against any labour
+p79 | inspector, occupational safety and health inspector or any officer or employer or
+p79 | labour deputed in inspection for the loss or damage, if any, caused to any person
+p79 | as a result of any act done or attempted to be done in good faith in the course of
+p79 | performing his or her duties.
+p80 | Provided that such person shall be personally liable with respect to any act
+p80 | done knowingly or with bad intention.
+p80 | 176. Special powers of the Ministry: If information is received that the party is
+p80 | compelled to suffer harassment because of failure to decide any application made
+p80 | to the Office or Department for a long time, except for the matter which is sub
+p80 | judice in the Labour Court under this Act or if it seems appropriate that such
+p80 | application is to be proceeded with by the Ministry because of the subject matter
+p80 | contained in the application being complex, nothing contained elsewhere in this
+p80 | Act shall be deemed to bar the Ministry form examining and deciding such
+p80 | application. The decision so made shall be deemed to be a decision made by the
+p80 | body of first instance, and the party who is not satisfied with such decision may
+p80 | make an appeal to the Labour Court.
+p80 | 177. Labour coordination committee: (1) There shall be a central level labour
+p80 | coordination committee consisting of such members as prescribed, under the
+p80 | chairpersonship of the Director General of the Department.
+p80 | (2) The functions, duties and powers of the committee shall be as
+p80 | prescribed
+p80 | 178. Transitional provisions: (1) The labours engaged in permanent service at the time
+p80 | of commencement of this Act shall ipso facto be deemed to be the labours in
+p80 | regular employment pursuant to this Act.
+p80 | (2) The labours employed on contract, daily wage basis or otherwise at
+p80 | the time of commencement of this Act shall be required to make the employment
+p80 | contract pursuant to Chapter 3. Nothing contained in this Act shall be deemed to
+p80 | bar the making of adjustment of the remuneration and benefits receivable at the
+p80 | time of making such employment contract to the provident fund amount and other
+p80 | benefits payable pursuant to this Act not later than three months of the
+p80 | commencement of this Act.
+p80 | (3) Nothing contained in this Act shall be deemed to be prejudicial to
+p80 | the conditions of service and benefits of any labour who is receiving the benefits
+p80 | in excess of that set forth in the Act under the prevailing law or collective
+p80 | agreement at the time of the commencement of this Act.
+p80 | (4) For the purpose of sub-section (3), the benefits that remain after
+p80 | paying the benefits specified in the Act to the prescribed body shall be provided
+p80 | by adjusting the same in other headings.
+p81 | (5) Where any judgment made by the Office, Labour Court or other
+p81 | court under the Labour Act, 1992 (2048) and Trade Union Act, 1992 (2049) before
+p81 | the commencement of this Act has not been executed and an application is made
+p81 | within one year of the date of the commencement of this Act, such a judgment,
+p81 | decision or order shall be executed or caused to be executed as if it were made in
+p81 | accordance with this Act.
+p81 | (6) The welfare fund established under Section 37 of the Labour Act,
+p81 | 1992 (2048) and Section 13 of the Bonus Act, 1974 (2030) shall continue its
+p81 | operation until a separate law relating to social security is made.
+p81 | (7) The Court in existence at the time of the commencement of this Act
+p81 | shall exist until the formation of the court pursuant to this Act.
+p81 | 179. This Act to prevail: The matters contained in this Act and the rules framed under
+p81 | this Act shall be governed by this Act and Regulation and the other matters, by the
+p81 | prevailing laws.
+p81 | 180. This Act not to apply: (1) The following matters shall be governed as follows:
+p81 | (a) This Act shall not apply to the Nepal army, Nepal Police, Armed
+p81 | Police Force and National Investigation.
+p81 | (b) The prevailing law relating to civil service shall apply in the case of
+p81 | the civil service.
+p81 | (2) Where the prevailing law provides for the conditions and benefits
+p81 | of service in relation to the service established under a special law and the special
+p81 | economic zone, such service shall be governed accordingly.
+p81 | (3) Where the prevailing law has no provision in relation to the
+p81 | remuneration, conditions and benefits of service of any labour, the provisions of
+p81 | this Act shall ipso facto apply in the case of the remuneration, conditions and
+p81 | benefits of service of such labour.
+p81 | (4) When making any decision, order or judgment that this Act will not
+p81 | apply to any labour, such decision, order or judgment shall be made setting out,
+p81 | inter alia, which law provides for the rights and benefits conferred by this Act in
+p81 | the case of such labour.
+p81 | (5) Where the employer of an enterprise to which the Working
+p81 | Journalists Act, 2051 applies executes the employment contract pursuant to this
+p81 | Act or any agreement thereby making applicable the provisions of this Act
+p82 | between the employer and the labour of such enterprise, this Act shall also apply
+p82 | to such labour.
+p82 | 181. To frame and implement directives and procedures: (1) The Ministry may, for
+p82 | the purpose of implementation of this Act or the rules framed under this Act, frame
+p82 | and implement necessary directives and procedures.
+p82 | (2) Employers' commodities associations or federations and trade union
+p82 | associations or federations may frame and implement codes of good labour
+p82 | practice on policy matters relating to the labour.
+p82 | 182. Powers to frame rules: (1) The Government of Nepal may frame necessary rules
+p82 | for the implementation of this Act.
+p82 | (2) When framing rules pursuant to sub-section (1), separate rules may
+p82 | be framed in the case of businesses, services and industries of special nature or of
+p82 | the informal sector.
+p82 | 183. Repeal and saving: (1) The following Acts have been repealed:
+p82 | (a) The Labour Act, 1992 (2048),
+p82 | (b) The Industrial Apprenticeship and Training Act, 1983 (2039),
+p82 | (c) The Retirement Fund Act, 1986 (2042).
+p82 | (2) The cases filed and sub judice under the Acts set forth in sub-section
+p82 | (1) shall be transferred to the Labour Court.
+p82 | (3) Any acts and actions performed under the Acts set forth in sub-
+p82 | section (1) shall be deemed to have been performed under this Act.

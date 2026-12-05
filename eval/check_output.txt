@@ -1,0 +1,191 @@
+--- ROW 29: minimum remuneration ---
+1216:p37 | separate minimum remuneration for domestic labours.
+1551:p47 | 106. Fixation of minimum remuneration: (1) The Ministry shall, on recommendation
+1552:p47 | of the Minimum Remuneration Fixation Committee referred to in Section 107, fix
+1553:p47 | the minimum remuneration of labours in every two years.
+1555:p47 | may fix the minimum remuneration in the event of failure of the Minimum Wage
+1558:p47 | (3) The Ministry shall publish the minimum remuneration fixed
+1560:p47 | (4) The minimum remuneration fixed pursuant to sub-section (3) shall
+1563:p47 | employer concerning the date of coming into force of the minimum remuneration,
+--- ROW 30: strike ---
+106:p4 | (z) "Strike" means a situation where labours collectively refuse to
+112:p4 | a strike.
+1793:p54 | (d) If the strike is prohibited by imposition of a state of emergency in
+1800:p54 | may arise in the country as a result of ongoing or possible strike or lockout or that
+1836:p56 | 121. Right to strike for settlement of collective disputes: (1) The collective
+1838:p56 | a strike for the settlement of any collective dispute:
+1851:p56 | (2) In order to make a strike pursuant to sub-section (1), a written notice
+1852:p56 | along with the claims, demands, and also specifying the date from which the strike
+1858:p56 | pursuant to sub-section (2) of Section 119 after the notice on strike is given or the
+1859:p56 | strike is commenced pursuant to sub-section (2), they shall postpone such a strike
+1863:p56 | be allowed to participate in the strike and do any act referred to in Section 125
+1902:p58 | 124. Right to lock-outs: (1) Where a strike is organized or continued without giving a
+1908:p58 | lock-out, for information to the labours that if the strike is not ended the lock-out
+1912:p58 | riot, physical unrest etc. by the labours during the period of strike, the management
+1926:p58 | to have fulfilled the demands when the strike or lock-out is continuing, the labours
+1929:p58 | (2) In any circumstance other than the circumstance where strike or
+1937:p59 | violated the employment contract by the reason that he or she has made a strike,
+1940:p59 | 127. Remuneration for strike or lock-out period: (1) Any labour who makes a strike
+1942:p59 | remuneration for the period of such a strike.
+1949:p59 | of strike or lock-out made in fulfilment of the procedure of this Act.
+1950:p59 | (4) If there arises any dispute as to whether any strike or lockout made
+1954:p59 | to the employer or labour because of a strike, picketing or lock-out made in
+1957:p59 | involved in such a strike, picketing or lock-out in relation to such a loss.
+1985:p60 | (b) To take part in an illegal strike or force others to do so or make delay
+2607:p79 | submit collective demands or take part in collective bargaining or in a strike, on
+--- ROW 31: paternity, wife ---
+553:p17 | birth of her child, the labour whose wife has so died may take paid leave for the
+554:p17 | remaining period for the care of the child from the employer for whom he is
+556:p17 | (7) If a male labour’s wife is going to deliver a baby, he shall get paid
+567:p18 | his or her religion or because her husband or his wife dies or a married female
+--- ROWS 32, 33, 37: Section 131 misconduct ---
+chunk_id     : labour_act_2074_s131
+chapter      : Chapter-20: Provisions Relating to Conduct and Punishment
+section_no   : 131
+section_title: Misconduct and punishment
+pages        : 60 to 62
+
+131. Misconduct and punishment: (1) If a labour commits the following misconduct,
+he or she may be reprimanded:
+(a) To remain absent from the work without having a leave sanctioned,
+(b) To leave the workplace without obtaining permission of the
+management,
+(c) To appear late in work frequently without obtaining permission,
+(d) To disobey any order given in relation to the work by the employer
+or any employee superior in level to him or her,
+(e) To commit such other misconduct as specified in the bye-law.
+(2) In the event of commission of any of the following misconducts,
+remuneration equal to a maximum of one day may be deducted:
+(a) To refuse to receive any letter or notice given by the employer or
+sentencing authority,
+(b) To take part in an illegal strike or force others to do so or make delay
+or slow in work collectively,
+(c) To cause loss or damage to the enterprise by decreasing the
+production or service recklessly or negligently,
+(d) To make attempt to take benefits by submitting false documents,
+(e) To not use the equipment provided by the employer if he or she is a
+labour responsible for using such equipment,
+(f) To commit such other misconduct of similar nature as specified in
+the bye-law.
+(3) In the event of commission of any of the following misconducts,
+annual salary increment of one year may be withheld or promotion withheld for
+one year:
+(a) To take any property outside the enterprise without the permission
+of the competent person and use it or allow it to be used by any
+unauthorized person,
+(b) To make attempt to make embezzlement in the employer’s
+transaction,
+(c) To damage the employer’s property recklessly or negligently,
+(d) To stop the supply of food, water, telephone, electricity service or
+prevent movement within the workplace,
+(e) To intentionally misuse, or cause loss or damage to any goods kept
+or provisions made for the benefit, safety or health of the labours,
+(f) To commit such other misconduct of similar nature as specified in
+the by-law.
+(4) A labour may be dismissed from the service if he or she commits
+any of the following misconducts:
+(a) To batter or cause bodily injury to, or take hostage the employer,
+any labour, customer or any person concerned with the workplace
+with or without the use of arms or weapon, or cause unrest or
+destruction in the area of the enterprise,
+(b) To take or give a bribe,
+(c) To steal any one’s property in the workplace,
+(d) To make financial misappropriation in the enterprise,
+(e) To intentionally cause damage to any property that belongs to or is
+in the custody or use of the employer,
+(f) To remain absent from the work for more than thirty consecutive
+days without having a leave sanctioned,
+(g) To do any act of divulging secrecy of any production technology
+related formula or confidential information of the enterprise or
+workplace where he or she is working with the intention of causing
+loss or damage to such an enterprise,
+(h) To act in collaboration with a competitive employer in the similar
+nature of business of the enterprise or carry on any competitive
+business on his or her own or provide any secret information of the
+enterprise where he or she is employed to any competitive employer,
+(i) To get convicted by the court of any criminal offense involving
+moral turpitude during the period of employment,
+(j) To make and submit any fake educational certificate and other
+certificate for the purpose of appointment,
+(k) To consume narcotic substance or liquor during the working hours
+or come to the workplace upon consuming the same,
+(l) To get punished for more than two times for the misconduct
+pursuant to sub-sections (1), (2) and (3) within a period of three
+years,
+(m) To commit any misconduct if the prevailing law provides for the
+dismissal from service in the case of commission of such
+misconduct.
+--- ROW 34: experience, qualification ---
+1618:p49 | or educational qualification acquired by him or her.
+2296:p69 | 150. To issue the certificate of experience: Where the labour whose employment has
+2297:p69 | been terminated requests for the certificate of experience, the employer shall give
+2298:p69 | the certificate of work experience, stating, inter alia, the period of service and post
+2309:p70 | qualification of becoming a Judge of the High Court shall be qualified to be the
+--- ROW 38: pension ---
+652:p20 | (7) Any labour who is entitled to pension shall not get the gratuity
+743:p23 | 62. Revocation, suspension of license or fine: (1) The Department or Office issuing
+2073:p63 | Provided that the period of suspension may be extended by a maximum of
+2076:p63 | period of suspension referred to in sub-section (2).
+2081:p63 | received during the period of suspension.
+--- ROW 38: Section 52 ---
+chunk_id     : labour_act_2074_s52
+chapter      : Chapter-10: Provisions Relating to Provident Fund, Gratuity and Insurance
+section_no   : 52
+section_title: Contribution for provident fund
+pages        : 19 to 20
+
+52. Contribution for provident fund: (1) The employer shall deduct ten percent of
+the basic remuneration of each labour, add cent percent to that amount and deposit
+the total amount for the purpose of provident fund.
+(2) The employer shall deposit the amount referred to in sub-section (1)
+in the Social Security Fund in the name of the concerned labour, with effect from
+the date on which he or she started to work.
+(3) Notwithstanding anything contained in the sub-section (2), the
+employer shall, in the following circumstance, deposit such provident fund amount
+as prescribed:
+(a) Until the Social Security Fund is established and comes into
+operation, or
+(b) Until the law relating to the Social Security Fund becomes
+applicable to the concerned employer.
+(4) In the case of a labour for whom the amount for provident fund was
+not contributed before the commencement of this Act, the employer shall
+contribute the amount for provident fund from the date of the commencement of
+this Act.
+(5) The amount for the provident fund deposited in the retirement fund
+or any other similar fund established under the laws in force at the time of the
+commencement of this Act or held in the custody of the employer shall be
+transferred to the Social Security Fund as prescribed after the commencement of
+this Act.
+(6) Notwithstanding anything contained elsewhere in this Section, the
+employer shall make payment of an additional amount equivalent to ten percent of
+--- ROW 38: Section 53 ---
+chunk_id     : labour_act_2074_s53
+chapter      : Chapter-10: Provisions Relating to Provident Fund, Gratuity and Insurance
+section_no   : 53
+section_title: To receive gratuity
+pages        : 20 to 20
+
+53. To receive gratuity: (1) The employer shall deduct an amount equivalent to eight
+point three and three (8.33) percent of the basic remuneration of each labour each
+month and deposit it for the purpose of gratuity.
+(2) The amount referred to in sub-section (1) shall be deposited in the
+Social Security Fund in the name of the concerned labour with effect from the date
+on which such a labour begins to work.
+(3) Notwithstanding anything contained in sub-section (2), the
+employer shall, in the following circumstance, deposit such amount of gratuity as
+prescribed:
+(a) Until the Social Security Fund is established and comes into
+operation, or
+(b) Until the law relating to the Social Security Fund is applicable to
+the concerned employer.
+(4) The employer shall provide the gratuity referred to in sub-section
+(1) from the date of the commencement of this Act in the case of a labour whom
+the gratuity is not required to be paid to before the commencement of this Act.
+(5) The amount for gratuity deposited in the retirement fund or any
+other similar fund established under the laws in force at the time of the
+commencement of this Act or held in the custody of the employer shall be
+transferred to the Social Security Fund as prescribed after the commencement of
+this Act.
+(6) Notwithstanding anything contained elsewhere in this Section, the
+employer shall pay to a labour an additional amount equivalent to eight point three
+and three (8.33) percent of the basic remuneration of such a labour if the amount

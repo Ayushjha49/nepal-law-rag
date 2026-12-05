@@ -1,0 +1,782 @@
+{
+  "1": {
+    "question": "How much extra pay do I get for overtime?",
+    "type": "single",
+    "gold": "31",
+    "retrieved": [
+      "31",
+      "30",
+      "31",
+      "19",
+      "145"
+    ],
+    "answer": "For overtime work, an employer must pay remuneration at a rate of 1.5 times the basic remuneration receivable during regular hours [Section 31]. For part-time workers, the overtime pay is 1.5 times the remuneration they are entitled to for their regular work [Section 19]. \n\nNote that for managerial level employees, a collective agreement or employment contract may provide other benefits in lieu of this additional remuneration [Section 31].\n\nThis is information, not legal advice."
+  },
+  "2": {
+    "question": "How much notice is needed before ending a job of more than one year?",
+    "type": "single",
+    "gold": "144",
+    "retrieved": [
+      "144",
+      "142",
+      "146",
+      "145",
+      "144"
+    ],
+    "answer": "For employment of more than one year, the employer or labour must give notice at least thirty days in advance [Section 144].\n\nThis is information, not legal advice."
+  },
+  "3": {
+    "question": "Can my employer make me work overtime, and if so how much extra will I be paid?",
+    "type": "multi",
+    "gold": "29;31",
+    "retrieved": [
+      "31",
+      "30",
+      "29",
+      "30",
+      "87"
+    ],
+    "answer": "Your employer may have you work overtime, but it must not exceed four hours a day or twenty-four hours a week [Section 30]. You are not to be compelled to work beyond the regular working hours [Section 29]. When working overtime, the employer must pay you 1.5 times your basic hourly remuneration [Section 31].\n\nThis is information, not legal advice."
+  },
+  "4": {
+    "question": "Do part-time workers get paid differently for overtime?",
+    "type": "single",
+    "gold": "19",
+    "retrieved": [
+      "19",
+      "31",
+      "10",
+      "19",
+      "31"
+    ],
+    "answer": "Yes, part-time workers are entitled to overtime pay at a rate of 1.5 times their regular remuneration [Section 19(4)].\n\nThis is information, not legal advice."
+  },
+  "5": {
+    "question": "Can my employer move me from a full-time job to part-time work without asking me?",
+    "type": "single",
+    "gold": "19",
+    "retrieved": [
+      "19",
+      "10",
+      "20",
+      "109",
+      "86"
+    ],
+    "answer": "No, your employer cannot move you from a full-time job to part-time work without your consent [Section 19].\n\nThis is information, not legal advice."
+  },
+  "6": {
+    "question": "What does an employer owe me if he ends my job without the required notice?",
+    "type": "single",
+    "gold": "144",
+    "retrieved": [
+      "144",
+      "144",
+      "144",
+      "146",
+      "141"
+    ],
+    "answer": "If an employer terminates your employment without providing the required notice, they must pay you an amount equal to your remuneration for the period that the notice should have covered [Section 144(2)].\n\nThis is information, not legal advice."
+  },
+  "7": {
+    "question": "Which earlier laws were cancelled when the Labour Act 2074 came in?",
+    "type": "single",
+    "gold": "183",
+    "retrieved": [
+      "1",
+      "146",
+      "141",
+      "142",
+      "183"
+    ],
+    "answer": "The Labour Act, 2017 (2074) repealed the following Acts:\n(a) The Labour Act, 1992 (2048),\n(b) The Industrial Apprenticeship and Training Act, 1983 (2039),\n(c) The Retirement Fund Act, 1986 (2042). [Section 183]\n\nThis is information, not legal advice."
+  },
+  "8": {
+    "question": "Who counts as a labour under this law?",
+    "type": "single",
+    "gold": "2",
+    "retrieved": [
+      "74",
+      "8",
+      "85",
+      "6",
+      "2"
+    ],
+    "answer": "A labour is defined as a worker, employee, or any person employed with a job title who performs physical or intellectual work for an employer [Section 2]. For the purpose of forming a safety and health committee, labourers employed through a labour supplier are also counted [Section 74].\n\nThis is information, not legal advice."
+  },
+  "9": {
+    "question": "Who decides if there is a dispute about whether I was actually employed?",
+    "type": "single",
+    "gold": "12",
+    "retrieved": [
+      "12",
+      "114",
+      "12",
+      "12",
+      "115"
+    ],
+    "answer": "If there is a dispute regarding an employment relationship, it shall be settled by the Office [Section 12(2)]. If the issue is already being heard in the Department or a Court, the Department or Court will settle it [Section 12(3)].\n\nThis is information, not legal advice."
+  },
+  "10": {
+    "question": "What is the minimum age for a child to work?",
+    "type": "not_in_act",
+    "gold": "",
+    "retrieved": [
+      "147",
+      "5",
+      "45",
+      "28",
+      "45"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question. Section 5 discusses the prohibition on the employment of children.\n\nThis is information, not legal advice."
+  },
+  "11": {
+    "question": "My workplace is closed during the off-season. Do I still get any pay during that time?",
+    "type": "single",
+    "gold": "89",
+    "retrieved": [
+      "89",
+      "89",
+      "143",
+      "149",
+      "43"
+    ],
+    "answer": "Yes, if you are in regular employment at a seasonal enterprise, your employer must pay you twenty-five percent of your entitled remuneration during the off-season closure [Section 89].\n\nThis is information, not legal advice."
+  },
+  "12": {
+    "question": "Our union wants to go on strike. How much notice do we have to give, and who must be told?",
+    "type": "single",
+    "gold": "121",
+    "retrieved": [
+      "121",
+      "124",
+      "144",
+      "117",
+      "117"
+    ],
+    "answer": "You must provide a written notice at least thirty days before the strike commences. This notice must include your claims, demands, and the starting date. You must submit this to the employer, and provide information regarding it to the local administration and the concerned Labour Office [Section 121].\n\nThis is information, not legal advice."
+  },
+  "13": {
+    "question": "My employer fired me and I think it was unfair. How long do I have to challenge the decision?",
+    "type": "single",
+    "gold": "165",
+    "retrieved": [
+      "165",
+      "167",
+      "142",
+      "166",
+      "141"
+    ],
+    "answer": "You may file an appeal with the Labour Court within thirty-five days of receiving the notice of the decision to terminate your employment. [Section 165]\n\nThis is information, not legal advice."
+  },
+  "14": {
+    "question": "I am a foreign worker in Nepal. Can I send my salary back to my home country?",
+    "type": "single",
+    "gold": "26",
+    "retrieved": [
+      "26",
+      "90",
+      "23",
+      "23",
+      "22"
+    ],
+    "answer": "Yes, if you have obtained a work permit, you are allowed to repatriate your earned remuneration to your home country in convertible foreign currency [Section 26].\n\nThis is information, not legal advice."
+  },
+  "15": {
+    "question": "My employer never deposited my provident fund and gratuity. Who can I complain to and what can they make him do?",
+    "type": "single",
+    "gold": "163",
+    "retrieved": [
+      "53",
+      "52",
+      "52",
+      "52",
+      "53"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nThe nearest sections deal with the employer's obligation to deposit provident fund and gratuity amounts and additional payment requirements for failed deposits.\n\nThis is information, not legal advice."
+  },
+  "16": {
+    "question": "Our company sells chemicals to factories. What paperwork must we give the factory owner about them?",
+    "type": "single",
+    "gold": "72",
+    "retrieved": [
+      "72",
+      "70",
+      "72",
+      "96",
+      "61"
+    ],
+    "answer": "When you supply chemical materials to be used in a workplace, you must provide the employer with the chemical safety data sheet and any other prescribed details regarding the material [Section 72].\n\nThis is information, not legal advice."
+  },
+  "17": {
+    "question": "My complaint to the labour office could not be settled. How long does the office have to give a decision?",
+    "type": "single",
+    "gold": "115",
+    "retrieved": [
+      "115",
+      "114",
+      "167",
+      "165",
+      "165"
+    ],
+    "answer": "The Office has fifteen days to make a decision when a problem cannot be solved through negotiations. [Section 115]\n\nThis is information, not legal advice."
+  },
+  "18": {
+    "question": "An inspector ordered our workshop to stop work because of danger. We think that is wrong. What can we do, and how fast must it be decided?",
+    "type": "single",
+    "gold": "77",
+    "retrieved": [
+      "76",
+      "76",
+      "76",
+      "76",
+      "76"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nThese sections concern a labourer stopping work due to immediate danger and the employer's subsequent duties, but they do not mention inspectors or dispute resolution processes regarding official work-stop orders.\n\nThis is information, not legal advice."
+  },
+  "19": {
+    "question": "The agency that found me this job is asking me to pay them a commission. Is that allowed?",
+    "type": "single",
+    "gold": "67",
+    "retrieved": [
+      "163",
+      "67",
+      "131",
+      "131",
+      "167"
+    ],
+    "answer": "No, it is not allowed. A labour supplier is prohibited from collecting any kind of fee or commission from any labour they have supplied. [Section 67]\n\nThis is information, not legal advice."
+  },
+  "20": {
+    "question": "A government office thinks one of our machines is dangerous. Can it ban us from using it?",
+    "type": "single",
+    "gold": "77",
+    "retrieved": [
+      "77",
+      "176",
+      "131",
+      "95",
+      "124"
+    ],
+    "answer": "Yes, the Office may issue an order forbidding the use of any equipment in the workplace if it appears inappropriate to operate or use it. The Office may also affix a seal or \"Tancha\" on the equipment or any part of it [Section 77].\n\nThis is information, not legal advice."
+  },
+  "21": {
+    "question": "My employer told me to stay home until work restarts. Do I still get paid while I wait?",
+    "type": "single",
+    "gold": "39",
+    "retrieved": [
+      "43",
+      "149",
+      "148",
+      "148",
+      "143"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nThe nearest sections deal with home leave, payment of benefits upon termination, and payment during medical treatment.\n\nThis is information, not legal advice."
+  },
+  "22": {
+    "question": "We are a small company with 12 workers. Do we have to set up any committee for staff matters?",
+    "type": "single",
+    "gold": "111",
+    "retrieved": [
+      "116",
+      "107",
+      "111",
+      "107",
+      "116"
+    ],
+    "answer": "Yes. You are required to form a labour relation committee because you employ ten or more workers [Section 111]. Additionally, you must have a collective bargaining committee for collective claims, which consists of 3 to 11 members [Section 116].\n\nThis is information, not legal advice."
+  },
+  "23": {
+    "question": "I got injured at work and I am in hospital. Can my employer fire me while I am being treated, and do I still get paid?",
+    "type": "single",
+    "gold": "143",
+    "retrieved": [
+      "143",
+      "55",
+      "143",
+      "148",
+      "149"
+    ],
+    "answer": "Your employer cannot terminate your employment while you are in the hospital undergoing treatment for an accident or occupational disease sustained while performing work for them [Section 143(2)].\n\nDuring this period, your employer must provide full remuneration, unless you are entitled to receive that payment from the Social Security Fund [Section 143(2)].\n\nThis is information, not legal advice."
+  },
+  "24": {
+    "question": "I have been away from work for medical treatment, but it was not caused by a workplace accident. How long is my job protected?",
+    "type": "single",
+    "gold": "143",
+    "retrieved": [
+      "77",
+      "143",
+      "76",
+      "76",
+      "143"
+    ],
+    "answer": "Your employment cannot be terminated for six months while you are absent for medical treatment, unless a medical doctor clearly recommends that you cannot return to work. [Section 143]\n\nThis is information, not legal advice."
+  },
+  "25": {
+    "question": "I worked as a casual labourer for one day. When must I be paid?",
+    "type": "single",
+    "gold": "35",
+    "retrieved": [
+      "10",
+      "35",
+      "31",
+      "41",
+      "43"
+    ],
+    "answer": "You must be paid immediately after the completion of the work [Section 35].\n\nThis is information, not legal advice."
+  },
+  "26": {
+    "question": "Can my employer make me wait two months between salary payments?",
+    "type": "single",
+    "gold": "35",
+    "retrieved": [
+      "35",
+      "145",
+      "38",
+      "178",
+      "45"
+    ],
+    "answer": "No. The interval between dates for the payment of remuneration cannot be more than one month [Section 35].\n\nThis is information, not legal advice."
+  },
+  "27": {
+    "question": "How often does the government look again at the minimum wage?",
+    "type": "single",
+    "gold": "107",
+    "retrieved": [
+      "106",
+      "107",
+      "106",
+      "170",
+      "163"
+    ],
+    "answer": "The government reviews and fixes the minimum remuneration every two years [Section 106]. The process for this review begins in the month of Baishak (mid-April) every two years [Section 107].\n\nThis is information, not legal advice."
+  },
+  "28": {
+    "question": "Can my company transfer me to a different company, and what happens to my years of service?",
+    "type": "single",
+    "gold": "109",
+    "retrieved": [
+      "109",
+      "109",
+      "109",
+      "86",
+      "109"
+    ],
+    "answer": "Yes, your company can transfer you to another enterprise if you provide your consent [Section 109(2)]. When this transfer occurs, an agreement must be made between the two enterprises to ensure your previous service period is added to your new term, and the new employer must bear all benefits related to your total service period and other conditions of service [Section 109(3)].\n\nThis is information, not legal advice."
+  },
+  "29": {
+    "question": "What is the minimum monthly salary in rupees?",
+    "type": "not_in_act",
+    "gold": "",
+    "retrieved": [
+      "145",
+      "54",
+      "26",
+      "163",
+      "62"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nThe nearest section relates to the power of the Office to address cases where an employer pays below the minimum remuneration [Section 163].\n\nThis is information, not legal advice."
+  },
+  "30": {
+    "question": "Do employees get paid during protest, i mean if they protest for a week and don't work in that period, do they get paid or not?",
+    "type": "single",
+    "gold": "127",
+    "retrieved": [
+      "39",
+      "125",
+      "35",
+      "127",
+      "148"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nThe nearest sections cover remuneration during reserve periods, lock-outs, and employment termination.\n\nThis is information, not legal advice."
+  },
+  "31": {
+    "question": "How many days of paternity leave is available?",
+    "type": "single",
+    "gold": "45",
+    "retrieved": [
+      "49",
+      "45",
+      "42",
+      "41",
+      "45"
+    ],
+    "answer": "A male labour is entitled to fifteen days of paid paternity leave if his wife is going to deliver a baby [Section 45].\n\nThis is information, not legal advice."
+  },
+  "32": {
+    "question": "What happens to a worker who stays away from work without getting leave approved?",
+    "type": "single",
+    "gold": "131",
+    "retrieved": [
+      "131",
+      "146",
+      "77",
+      "22",
+      "143"
+    ],
+    "answer": "A labourer who is absent from work for more than thirty consecutive days without sanctioned leave may be dismissed from service [Section 131].\n\nThis is information, not legal advice."
+  },
+  "33": {
+    "question": "is smoking cigarettes allowed during break in the workplace?",
+    "type": "not_in_act",
+    "gold": "",
+    "retrieved": [
+      "77",
+      "76",
+      "20",
+      "76",
+      "143"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nThe nearest sections deal with stopping work due to safety dangers, restrictions on part-time workers, and termination of employment based on health.\n\nThis is information, not legal advice."
+  },
+  "34": {
+    "question": "Does a company need to show any work experience to get a license to supply workers?",
+    "type": "not_in_act",
+    "gold": "",
+    "retrieved": [
+      "59",
+      "59",
+      "59",
+      "59",
+      "60"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nSection 59 relates to the requirement, application process, and limitations for obtaining a labor supply license.\n\nThis is information, not legal advice."
+  },
+  "35": {
+    "question": "Can I ask to be moved to a different manager because we do not get along?",
+    "type": "not_in_act",
+    "gold": "",
+    "retrieved": [
+      "171",
+      "20",
+      "108",
+      "99",
+      "109"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nThe nearest sections relate to the transfer of labour between jobs or enterprises.\n\nThis is information, not legal advice."
+  },
+  "36": {
+    "question": "is there provision of any notice period while leaving a company or is that decided by company's own constitution",
+    "type": "single",
+    "gold": "144",
+    "retrieved": [
+      "144",
+      "41",
+      "51",
+      "146",
+      "145"
+    ],
+    "answer": "Yes, the Labour Act provides specific notice periods for terminating employment relations:\n*   At least one day for employment of up to four weeks [Section 144].\n*   At least seven days for employment between four weeks and one year [Section 144].\n*   At least thirty days for employment of more than one year [Section 144].\n\nThese requirements apply to both the employer and the labour, except when employment is terminated due to misconduct [Section 144].\n\nThis is information, not legal advice."
+  },
+  "37": {
+    "question": "If I carelessly damage a machine at work, what can happen to me?",
+    "type": "single",
+    "gold": "131",
+    "retrieved": [
+      "76",
+      "164",
+      "70",
+      "131",
+      "29"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nThe nearest sections relate to misconduct involving intentional damage to property and the dismissal of a labourer.\n\nThis is information, not legal advice."
+  },
+  "38": {
+    "question": "How much money does my employer have to put into my provident fund and gratuity?",
+    "type": "multi",
+    "gold": "52;53",
+    "retrieved": [
+      "52",
+      "53",
+      "52",
+      "52",
+      "53"
+    ],
+    "answer": "For your provident fund, your employer must deduct 10% of your basic remuneration and add an equal amount (10%) to be deposited [Section 52(1)].\n\nFor your gratuity, your employer must deduct 8.33% of your basic remuneration each month and deposit it [Section 53(1)].\n\nThis is information, not legal advice."
+  },
+  "39": {
+    "question": "Our workers went on a legal strike and our company lost money. Can we take them or their union to court for the loss?",
+    "type": "single",
+    "gold": "128",
+    "retrieved": [
+      "128",
+      "128",
+      "124",
+      "127",
+      "116"
+    ],
+    "answer": "No, if the strike followed the procedures referred to in the Act, no case may be filed against the labour or trade union for financial loss [Section 128 (1)]. However, if any person or group causes destruction, arson, or physical damage to the property, the loss may be recovered from them [Section 128 (2)].\n\nThis is information, not legal advice."
+  },
+  "40": {
+    "question": "My job contract says I get less pay and benefits than the labour law says. Is that contract still valid?",
+    "type": "single",
+    "gold": "3",
+    "retrieved": [
+      "3",
+      "27",
+      "178",
+      "126",
+      "11"
+    ],
+    "answer": "No, that part of your employment contract is void because it is contrary to the Act [Section 3].\n\nThis is information, not legal advice."
+  },
+  "41": {
+    "question": "I work in a job that can never stop, and I had to work on my weekly day off. What do I get in return?",
+    "type": "single",
+    "gold": "42",
+    "retrieved": [
+      "40",
+      "28",
+      "43",
+      "77",
+      "131"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nThe nearest sections are Section 40 regarding weekly leave and Section 28 regarding continuous work.\n\nThis is information, not legal advice."
+  },
+  "42": {
+    "question": "We want to start a company that sends workers to other businesses. Do we need a license, and for how many kinds of work can we supply workers?",
+    "type": "single",
+    "gold": "59",
+    "retrieved": [
+      "59",
+      "59",
+      "59",
+      "64",
+      "59"
+    ],
+    "answer": "Yes, you must obtain a license to supply labourers [Section 59, part 1]. You are not allowed to supply labourers for more than two different works or services [Section 59, part 4].\n\nThis is information, not legal advice."
+  },
+  "43": {
+    "question": "Can the Labour Court change a decision made by the labour office?",
+    "type": "single",
+    "gold": "153",
+    "retrieved": [
+      "164",
+      "152",
+      "153",
+      "161",
+      "167"
+    ],
+    "answer": "Yes, the Labour Court has the power to uphold, withhold, or alter any direction, decision, or order given by the Office. [Section 153]\n\nThis is information, not legal advice."
+  },
+  "44": {
+    "question": "After I quit my job, can my old employer stop me from working for a competitor?",
+    "type": "not_in_act",
+    "gold": "",
+    "retrieved": [
+      "86",
+      "141",
+      "142",
+      "77",
+      "131"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nThe nearest section is 131, which discusses misconduct related to working with a competitor while still employed.\n\nThis is information, not legal advice."
+  },
+  "45": {
+    "question": "Can I run my own business that competes with my employer while I still work for them?",
+    "type": "single",
+    "gold": "131",
+    "retrieved": [
+      "14",
+      "86",
+      "180",
+      "14",
+      "64"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nThe nearest sections deal with the continuity of employment during ownership changes, obligations regarding labour supply, and the application of the Act to journalists.\n\nThis is information, not legal advice."
+  },
+  "46": {
+    "question": "My spouse died. How many days of mourning leave do I get, and is it paid?",
+    "type": "single",
+    "gold": "48",
+    "retrieved": [
+      "48",
+      "45",
+      "38",
+      "43",
+      "45"
+    ],
+    "answer": "You are entitled to thirteen days of mourning leave upon the death of your spouse [Section 48]. The provided sections do not specify whether this leave is paid.\n\nThis is information, not legal advice."
+  },
+  "47": {
+    "question": "Do I get any extra money from my employer for festivals like Dashain?",
+    "type": "single",
+    "gold": "37",
+    "retrieved": [
+      "37",
+      "37",
+      "37",
+      "26",
+      "87"
+    ],
+    "answer": "Yes, you are entitled to an amount equal to your basic remuneration for one month each year for a festival you celebrate according to your religion, culture, or tradition [Section 37 (1)].\n\nIf you do not request to receive this money for a different specific festival, it will be provided to you at the time of the Dashain festival each year [Section 37 (2)]. If you have worked for less than one year, you will receive this expense in proportion to the time you have served [Section 37 (3)].\n\nThis is information, not legal advice."
+  },
+  "48": {
+    "question": "Does my employer have to arrange insurance for me, and for how much?",
+    "type": "multi",
+    "gold": "54;55",
+    "retrieved": [
+      "56",
+      "55",
+      "54",
+      "148",
+      "54"
+    ],
+    "answer": "Yes, your employer must procure an annual medical insurance policy for you of at least one hundred thousand rupees [Section 54]. Additionally, the employer is required to provide accidental insurance [Section 55].\n\nThis is information, not legal advice."
+  },
+  "49": {
+    "question": "What can an employer do to a worker who sexually harasses a colleague?",
+    "type": "single",
+    "gold": "132",
+    "retrieved": [
+      "132",
+      "132",
+      "132",
+      "131",
+      "131"
+    ],
+    "answer": "An employer may impose punishment on a labour who commits sexual harassment, ranging up to and including dismissal from service, depending on the gravity of the act [Section 132(2)].\n\nThis is information, not legal advice."
+  },
+  "50": {
+    "question": "I gave my resignation in writing and my employer ignored it. Am I still employed after that?",
+    "type": "single",
+    "gold": "141",
+    "retrieved": [
+      "141",
+      "141",
+      "141",
+      "141",
+      "141"
+    ],
+    "answer": "No, you are no longer employed. If the employer does not accept your resignation within fifteen days, it is deemed to have been accepted automatically starting from the day after the time limit expires [Section 141 (2) and (3)].\n\nThis is information, not legal advice."
+  },
+  "51": {
+    "question": "Do I get a rest break during a long shift?",
+    "type": "single",
+    "gold": "28",
+    "retrieved": [
+      "28",
+      "28",
+      "28",
+      "86",
+      "40"
+    ],
+    "answer": "Yes, you are entitled to half an hour of rest after five hours of continuous work [Section 28]. For work that must continue without stopping, laborers must be provided with rest time on a rotational basis [Section 28]. Additionally, transport laborers on long routes must be provided with arrangements to take rest at different places before reaching their destination [Section 86].\n\nThis is information, not legal advice."
+  },
+  "52": {
+    "question": "Do I get a pay raise every year?",
+    "type": "single",
+    "gold": "36",
+    "retrieved": [
+      "145",
+      "36",
+      "131",
+      "31",
+      "64"
+    ],
+    "answer": "Yes, any labour who has completed one year of service is entitled to an annual increment in remuneration (grade) each year equal to at least half a day's basic remuneration [Section 36].\n\nThis is information, not legal advice."
+  },
+  "53": {
+    "question": "At what age must I retire?",
+    "type": "single",
+    "gold": "147",
+    "retrieved": [
+      "147",
+      "183",
+      "57",
+      "86",
+      "53"
+    ],
+    "answer": "You must take compulsory retirement after completing the age of fifty-eight years. [Section 147]\n\nThis is information, not legal advice."
+  },
+  "54": {
+    "question": "After I left my job, can I ask my employer for a letter showing how long I worked there?",
+    "type": "single",
+    "gold": "150",
+    "retrieved": [
+      "146",
+      "141",
+      "144",
+      "140",
+      "77"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nThese sections concern notice periods, termination of employment, resignation, and legal applications.\n\nThis is information, not legal advice."
+  },
+  "55": {
+    "question": "Can my employer put cameras to watch me while I work?",
+    "type": "not_in_act",
+    "gold": "",
+    "retrieved": [
+      "77",
+      "68",
+      "70",
+      "76",
+      "96"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nThe nearest sections relate to health and safety policies, danger in the workplace, and the obligations of labour inspectors.\n\nThis is information, not legal advice."
+  },
+  "56": {
+    "question": "Does my company have to provide a daycare or creche for workers' children?",
+    "type": "not_in_act",
+    "gold": "",
+    "retrieved": [
+      "64",
+      "64",
+      "47",
+      "31",
+      "18"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nThe nearest sections deal with remuneration, trainee benefits, and obligations of the main employer regarding labour suppliers.\n\nThis is information, not legal advice."
+  },
+  "57": {
+    "question": "Can my employer make me work from home permanently?",
+    "type": "not_in_act",
+    "gold": "",
+    "retrieved": [
+      "43",
+      "109",
+      "86",
+      "88",
+      "143"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nThese sections concern home leave, transfer benefits, transport labour termination, domestic labour remuneration, and termination based on health.\n\nThis is information, not legal advice."
+  },
+  "58": {
+    "question": "Can my employer make me wear a uniform and pay for it myself?",
+    "type": "not_in_act",
+    "gold": "",
+    "retrieved": [
+      "56",
+      "86",
+      "37",
+      "26",
+      "52"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nThe nearest sections relate to remuneration, insurance, provident fund, and termination of transport workers.\n\nThis is information, not legal advice."
+  },
+  "59": {
+    "question": "Can a nursing mother get breaks at work to feed her baby?",
+    "type": "not_in_act",
+    "gold": "",
+    "retrieved": [
+      "45",
+      "45",
+      "45",
+      "45",
+      "45"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nThe provided sections are about maternity leave, miscarriage, and paternity leave.\n\nThis is information, not legal advice."
+  },
+  "60": {
+    "question": "Can my employer ban me from using my phone or social media at work?",
+    "type": "not_in_act",
+    "gold": "",
+    "retrieved": [
+      "76",
+      "131",
+      "134",
+      "77",
+      "76"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nThe nearest sections deal with stopping work due to danger, misconduct, and the power to suspend employees.\n\nThis is information, not legal advice."
+  }
+}

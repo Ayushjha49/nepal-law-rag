@@ -1,0 +1,227 @@
+import csv
+import json
+import os
+import re
+import sys
+import time
+import numpy as np
+from dotenv import load_dotenv
+from google import genai
+from google.genai import types
+from sentence_transformers import SentenceTransformer
+
+if len(sys.argv) < 2:
+    print("Please give the number of pieces, for example: python src/eval_answers.py 5")
+    sys.exit()
+
+top_k = int(sys.argv[1])
+
+# ---------- Settings ----------
+golden_path = "eval/golden_set_draft.csv"
+pieces_path = "data/clean/labour_act_2074_pieces.json"
+vectors_path = "data/index/labour_act_pieces_embeddings.npy"
+embed_model_name = "BAAI/bge-small-en-v1.5"
+query_instruction = "Represent this sentence for searching relevant passages: "
+llm_model_name = "gemini-3.5-flash"
+if len(sys.argv) > 2:
+    llm_model_name = sys.argv[2]
+pause_seconds = 5
+results_path = "eval/answers_" + llm_model_name + "_top" + str(top_k) + ".json"
+
+rules = """You answer questions about the Labour Act of Nepal (2017 / 2074).
+
+Follow these rules:
+1. Use ONLY the sections given under SECTIONS. Do not use your own knowledge of Nepali law or any other law.
+2. After each fact, name the section it came from, like [Section 12].
+3. If the sections do not contain the answer, reply with exactly this sentence: "The provided sections of the Labour Act do not answer this question." After that sentence you may say in one line what the nearest sections are about.
+4. Keep the answer short and in plain English.
+5. End with this line: "This is information, not legal advice."
+"""
+
+# ---------- Load everything ----------
+load_dotenv()
+api_key = os.getenv("GEMINI_API_KEY")
+if api_key is None:
+    print("No key found. Check your .env file.")
+    sys.exit()
+
+client = genai.Client(api_key=api_key)
+
+with open(pieces_path, "r", encoding="utf-8") as f:
+    pieces = json.load(f)
+vectors = np.load(vectors_path)
+embed_model = SentenceTransformer(embed_model_name)
+
+questions = []
+with open(golden_path, "r", encoding="utf-8", newline="") as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        questions.append(row)
+
+# Load answers saved by an earlier run, so we do not repeat them
+results = {}
+if os.path.exists(results_path):
+    with open(results_path, "r", encoding="utf-8") as f:
+        results = json.load(f)
+
+
+# ---------- The three parts of the system ----------
+def find_pieces(question):
+    question_vector = embed_model.encode(query_instruction + question, normalize_embeddings=True)
+    scores = vectors @ question_vector
+    best_positions = np.argsort(scores)[::-1][:top_k]
+    found = []
+    for position in best_positions:
+        found.append((pieces[position], float(scores[position])))
+    return found
+
+
+def build_prompt(question, found):
+    text = "SECTIONS:\n\n"
+    for piece, score in found:
+        text = text + "[Section " + piece["section_no"] + ": " + piece["section_title"]
+        text = text + ", part " + str(piece["piece_no"]) + " of " + str(piece["pieces_in_section"]) + "]\n"
+        text = text + piece["text"] + "\n\n"
+    text = text + "QUESTION: " + question + "\n"
+    return text
+
+
+def ask_llm(prompt):
+    last_error = None
+    for attempt in range(4):
+        try:
+            response = client.models.generate_content(
+                model=llm_model_name,
+                contents=prompt,
+                config=types.GenerateContentConfig(system_instruction=rules),
+            )
+            return response.text
+        except Exception as error:
+            last_error = error
+            if "503" in str(error) or "UNAVAILABLE" in str(error):
+                print("   server busy, waiting 30 seconds, then trying again")
+                time.sleep(30)
+            else:
+                raise error
+    raise last_error
+
+
+# ---------- Run the questions ----------
+print("Using top_k =", top_k, "| already done:", len(results), "of", len(questions))
+
+for row in questions:
+    qid = row["id"]
+    if qid in results:
+        continue
+
+    found = find_pieces(row["question"])
+    retrieved = []
+    for piece, score in found:
+        retrieved.append(piece["section_no"])
+
+    prompt = build_prompt(row["question"], found)
+
+    try:
+        answer = ask_llm(prompt)
+    except Exception as error:
+        print("")
+        print("Stopped at question", qid, "because the LLM call failed:")
+        print(error)
+        print("Run the same command again later, and it will continue from here.")
+        break
+
+    if answer is None:
+        answer = ""
+
+    results[qid] = {
+        "question": row["question"],
+        "type": row["type"],
+        "gold": row["gold_sections"],
+        "retrieved": retrieved,
+        "answer": answer,
+    }
+    with open(results_path, "w", encoding="utf-8") as f:
+        json.dump(results, f, ensure_ascii=False, indent=2)
+
+    print("done question", qid)
+    time.sleep(pause_seconds)
+
+
+# ---------- Mark the answers ----------
+def is_refusal(answer):
+    return "do not answer this question" in answer.lower()
+
+
+def cited_sections(answer):
+    numbers = re.findall(r"Sections?\s+(\d+)", answer)
+    return set(numbers)
+
+
+def average(numbers):
+    if len(numbers) == 0:
+        return 0.0
+    return sum(numbers) / len(numbers)
+
+
+print("")
+print("id | type       | gold in pile | gold cited | refused")
+print("-" * 60)
+
+pile_scores = []
+cited_scores = []
+wrong_refusals = []
+no_answer_total = 0
+no_answer_refused = 0
+no_answer_answered = []
+
+for row in questions:
+    qid = row["id"]
+    if qid not in results:
+        continue
+
+    item = results[qid]
+    refused = is_refusal(item["answer"])
+    cited = cited_sections(item["answer"])
+
+    if item["type"] == "not_in_act":
+        no_answer_total = no_answer_total + 1
+        if refused:
+            no_answer_refused = no_answer_refused + 1
+        else:
+            no_answer_answered.append(qid)
+        print(qid.ljust(2), "|", item["type"].ljust(10), "|      -       |     -      |", refused)
+        continue
+
+    gold_list = item["gold"].split(";")
+    in_pile = 0
+    in_cited = 0
+    for gold in gold_list:
+        gold = gold.strip()
+        if gold in item["retrieved"]:
+            in_pile = in_pile + 1
+        if gold in cited:
+            in_cited = in_cited + 1
+
+    pile_fraction = in_pile / len(gold_list)
+    cited_fraction = in_cited / len(gold_list)
+    pile_scores.append(pile_fraction)
+    cited_scores.append(cited_fraction)
+    if refused:
+        wrong_refusals.append(qid)
+
+    print(
+        qid.ljust(2), "|", item["type"].ljust(10), "|",
+        str(round(pile_fraction, 2)).ljust(12), "|",
+        str(round(cited_fraction, 2)).ljust(10), "|", refused
+    )
+
+print("")
+print("=" * 60)
+print("SUMMARY with top_k =", top_k)
+print("Questions that have an answer in the Act:", len(pile_scores))
+print("   Right section was in the pile :", round(average(pile_scores), 3))
+print("   Right section was cited       :", round(average(cited_scores), 3))
+print("   Wrongly refused               :", len(wrong_refusals), wrong_refusals)
+print("Questions with NO answer in the Act:", no_answer_total)
+print("   Refused correctly             :", no_answer_refused, "of", no_answer_total)
+print("   Answered anyway (check these) :", no_answer_answered)
