@@ -1,12 +1,26 @@
+import csv
 import json
 import random
 import sys
 
 chunks_path = "data/clean/labour_act_2074_chunks.json"
+golden_path = "eval/golden_set_draft.csv"
 
-# Sections we have already used or rejected
-used = ["2", "5", "12", "19", "26", "29", "31", "72", "89", "91",
-        "115", "121", "144", "163", "165", "183"]
+# Sections we looked at earlier but did not use (from the old hand-typed list)
+rejected = ["5", "91"]
+
+# Sections already used: read them from the golden set, so this list is never out of date
+used = []
+with open(golden_path, "r", encoding="utf-8", newline="") as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        for gold in row["gold_sections"].split(";"):
+            gold = gold.strip()
+            if gold != "" and gold not in used:
+                used.append(gold)
+for section_no in rejected:
+    if section_no not in used:
+        used.append(section_no)
 
 how_many = 3
 if len(sys.argv) > 1:
@@ -23,6 +37,9 @@ for c in chunks:
     if len(c["text"].split()) < 40:
         continue
     candidates.append(c)
+
+print("Sections used or rejected so far:", len(used), "| sections left to choose from:", len(candidates))
+print("")
 
 chosen = random.sample(candidates, how_many)
 
