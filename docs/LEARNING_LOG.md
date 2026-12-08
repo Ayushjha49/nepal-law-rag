@@ -124,3 +124,49 @@ Full prompt length (measured for the first time): 2,163 words on average, 3,312 
 **Interview version:**
 I found that my retrieval metric and my end-to-end evaluation were using slightly different retrieval logic, so I aligned them. Then I removed duplicate sections from the top 10, which raised end-to-end recall from 0.958 to 0.979 and fixed one more wrong refusal, at about 40% more prompt text.
 Because I tuned on the same questions I measured on, I treat these as development numbers, and the final numbers will come from a separate blind test set.
+
+---
+
+## Step 4: Grow the golden set from 60 to 100 questions (6 Dec 2026)
+
+**What we did:** added 40 questions (rows 61 to 100), each about a section not used before:
+- 16 normal single questions
+- 6 "needle in a list" questions (the answer is one item in a long list or definition): rows 71, 78, 83, 89, 92, 97
+- 5 multi questions
+- 13 not_in_act questions
+
+8 of them are written very casually, the way people really type: rows 61, 63, 69, 71, 82, 85, 89, 97.
+
+New totals: 67 single, 8 multi, 25 not_in_act.
+
+Also: `random_section.py` now reads the "already used" sections straight from the golden set, instead of from a hand-typed list (which was out of date: 16 sections listed, 42 really used).
+
+**Why:** after Step 3, only one failure was left. The old 60 questions were also the ones we had looked at while tuning, so they flattered the system. We needed new, harder questions to find new weaknesses.
+
+**How the labels were checked:** read each section and wrote the reference answer only from its text. Searched the whole Act for each question's key words, to make sure no other section also answers it (this turned the pregnancy question into a multi, 6;81). For not_in_act questions, searched for all likely words and found no real answer.
+
+**Results (one slot per section, whole sections, gemini-3.1-flash-lite, top 10):**
+
+| Questions | Recall@10 | MRR | Wrongly refused | No-answer refused correctly |
+|---|---|---|---|---|
+| Old 60 (48 answerable) | 0.979 | 0.733 | 1 (15) | 12 of 12 |
+| New 40 (27 answerable) | 0.889 | 0.646 | 2 (83, 94) | 13 of 13 |
+| All 100 (75 answerable) | 0.947 | 0.702 | 3 (15, 83, 94) | 25 of 25 |
+
+Average prompt length: 2,211 words.
+
+**The new failures and why:**
+- Row 83 (threat to call the police unless I keep working unpaid; Section 4, forced labour): the question describes a situation, the law names the idea. The search followed the word "stole" to Section 131.
+- Row 94 (manpower agency without a licence; Section 66): seven license sections from the same chapter filled the list. Same pattern as row 15.
+- Row 86 (complaint to the boss; Sections 113 and 114): found 114, missed 113. "Unpaid benefits" pulled in Section 148 first.
+- Row 75 (pregnant, lighter work, pay cut; Sections 81 and 6): found 81, missed 6, because the pay rule hides in a section about discrimination. Gemini answered half and honestly said the rest was not in the given sections.
+
+**Two failure patterns:** (1) the general topic crowds out the specific rule (rows 15, 94, 86), and (2) the user describes a situation while the law uses a legal name for it (rows 83, 75).
+
+**Problem:** I wrote these 40 questions after reading the law, so they may still be easier than real users' questions.
+
+**Fix:** the final blind test set will be written by other people.
+
+**Interview version:**
+When my development set got close to perfect, I grew it from 60 to 100 questions with harder cases. Recall@10 on the new questions was 0.889 versus 0.979 on the old ones, which showed the old set was flattering the system.
+Reading the failures showed two patterns: general topics crowding out the specific rule, and users describing a situation while the law uses a legal term. That told me which retrieval fix to try next.
