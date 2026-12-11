@@ -1,0 +1,268 @@
+{
+  "1": {
+    "question": "How much extra pay do I get for overtime?",
+    "type": "single",
+    "gold": "31",
+    "retrieved": [
+      "31",
+      "30",
+      "19",
+      "87",
+      "53",
+      "145",
+      "29",
+      "49",
+      "52",
+      "36"
+    ],
+    "answer": "For overtime work, an employer must pay remuneration at a rate of 1.5 times the basic remuneration receivable during regular working hours [Section 31].\n\nFor part-time employees, the overtime pay is 1.5 times the remuneration they are entitled to under their part-time employment contract [Section 19].\n\nThis is information, not legal advice.",
+    "prompt_words": 1936
+  },
+  "2": {
+    "question": "How much notice is needed before ending a job of more than one year?",
+    "type": "single",
+    "gold": "144",
+    "retrieved": [
+      "144",
+      "146",
+      "142",
+      "145",
+      "18",
+      "124",
+      "134",
+      "143",
+      "114",
+      "141"
+    ],
+    "answer": "To terminate an employment relation of more than one year, a notice of at least thirty days must be given [Section 144].\n\nThis is information, not legal advice.",
+    "prompt_words": 2552
+  },
+  "3": {
+    "question": "Can my employer make me work overtime, and if so how much extra will I be paid?",
+    "type": "multi",
+    "gold": "29;31",
+    "retrieved": [
+      "31",
+      "30",
+      "29",
+      "87",
+      "19",
+      "28",
+      "53",
+      "52",
+      "145",
+      "10"
+    ],
+    "answer": "An employer may cause a labour to work overtime if non-performance of the work is likely to cause an adverse effect on the life, safety, or health of any person, or result in serious loss or damage to the employer [Section 29]. Overtime work cannot exceed four hours a day and twenty-four hours a week [Section 30].\n\nFor overtime work, the employer must pay remuneration at a rate of 1.5 times the basic remuneration receivable during regular hours of work [Section 31]. \n\nThis is information, not legal advice.",
+    "prompt_words": 2092
+  },
+  "4": {
+    "question": "Do part-time workers get paid differently for overtime?",
+    "type": "single",
+    "gold": "19",
+    "retrieved": [
+      "19",
+      "31",
+      "30",
+      "21",
+      "29",
+      "10",
+      "87",
+      "35",
+      "20",
+      "145"
+    ],
+    "answer": "Yes. If a part-time worker performs overtime work, they must be paid 1.5 times the remuneration rate they are entitled to for their regular part-time work [Section 19].\n\nThis is information, not legal advice.",
+    "prompt_words": 1628
+  },
+  "5": {
+    "question": "Can my employer move me from a full-time job to part-time work without asking me?",
+    "type": "single",
+    "gold": "19",
+    "retrieved": [
+      "19",
+      "20",
+      "10",
+      "109",
+      "29",
+      "141",
+      "21",
+      "144",
+      "51",
+      "11"
+    ],
+    "answer": "No, an employer may not employ a full-time worker in part-time work without his or her consent [Section 19].\n\nThis is information, not legal advice.",
+    "prompt_words": 1370
+  },
+  "6": {
+    "question": "What does an employer owe me if he ends my job without the required notice?",
+    "type": "single",
+    "gold": "144",
+    "retrieved": [
+      "144",
+      "146",
+      "148",
+      "169",
+      "134",
+      "76",
+      "141",
+      "51",
+      "145",
+      "38"
+    ],
+    "answer": "If the employer terminates employment without giving the required notice, they must pay you an amount equal to the remuneration for the period for which the notice was required [Section 144].\n\nThis is information, not legal advice.",
+    "prompt_words": 2708
+  },
+  "7": {
+    "question": "Which earlier laws were cancelled when the Labour Act 2074 came in?",
+    "type": "single",
+    "gold": "183",
+    "retrieved": [
+      "1",
+      "141",
+      "183",
+      "178",
+      "139",
+      "142",
+      "131",
+      "146",
+      "180",
+      "140"
+    ],
+    "answer": "The Labour Act, 2017 (2074) repealed the following Acts:\n(a) The Labour Act, 1992 (2048),\n(b) The Industrial Apprenticeship and Training Act, 1983 (2039),\n(c) The Retirement Fund Act, 1986 (2042).\n[Section 183]\n\nThis is information, not legal advice.",
+    "prompt_words": 2031
+  },
+  "8": {
+    "question": "Who counts as a labour under this law?",
+    "type": "single",
+    "gold": "2",
+    "retrieved": [
+      "74",
+      "85",
+      "8",
+      "151",
+      "16",
+      "178",
+      "6",
+      "28",
+      "110",
+      "64"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\n\nThe nearest sections discuss who is deemed to be a labour in specific contexts, such as trainees [Section 16] or those in construction work [Section 85], and the transition of existing employees [Section 178].\n\nThis is information, not legal advice.",
+    "prompt_words": 1765
+  },
+  "9": {
+    "question": "Who decides if there is a dispute about whether I was actually employed?",
+    "type": "single",
+    "gold": "12",
+    "retrieved": [
+      "12",
+      "76",
+      "115",
+      "114",
+      "163",
+      "127",
+      "119",
+      "113",
+      "166",
+      "167"
+    ],
+    "answer": "If there is a dispute as to whether an employment relationship exists between an employer and a labour, the Office shall settle it [Section 12]. If the dispute is also included in an issue that is sub judice in the Department or a Court, the Department or Court shall settle it [Section 12].\n\nThis is information, not legal advice.",
+    "prompt_words": 2870
+  },
+  "10": {
+    "question": "What is the minimum age for a child to work?",
+    "type": "not_in_act",
+    "gold": "",
+    "retrieved": [
+      "147",
+      "5",
+      "45",
+      "44",
+      "18",
+      "143",
+      "17",
+      "43",
+      "3",
+      "6"
+    ],
+    "answer": "The provided sections of the Labour Act do not answer this question.\nThe nearest section is Section 5, which prohibits the employment of children in any manner contrary to the law.\n\nThis is information, not legal advice.",
+    "prompt_words": 1421
+  },
+  "11": {
+    "question": "My workplace is closed during the off-season. Do I still get any pay during that time?",
+    "type": "single",
+    "gold": "89",
+    "retrieved": [
+      "89",
+      "143",
+      "148",
+      "149",
+      "145",
+      "43",
+      "144",
+      "41",
+      "172",
+      "31"
+    ],
+    "answer": "Yes. If your enterprise is a seasonal enterprise and it is closed during the off-season, the employer must provide you with an amount equal to twenty-five percent of the remuneration you are entitled to [Section 89].\n\nThis is information, not legal advice.",
+    "prompt_words": 1917
+  },
+  "12": {
+    "question": "Our union wants to go on strike. How much notice do we have to give, and who must be told?",
+    "type": "single",
+    "gold": "121",
+    "retrieved": [
+      "121",
+      "144",
+      "124",
+      "117",
+      "169",
+      "114",
+      "145",
+      "105",
+      "127",
+      "135"
+    ],
+    "answer": "To organize a strike, the collective bargaining committee must submit a written notice to the employer in advance of thirty days. This notice must include the claims, demands, and the date the strike is to commence. Information regarding this notice must also be given to the local administration and the concerned Labour Office [Section 121].\n\nThis is information, not legal advice.",
+    "prompt_words": 2556
+  },
+  "13": {
+    "question": "My employer fired me and I think it was unfair. How long do I have to challenge the decision?",
+    "type": "single",
+    "gold": "165",
+    "retrieved": [
+      "167",
+      "165",
+      "166",
+      "137",
+      "141",
+      "142",
+      "127",
+      "115",
+      "77",
+      "144"
+    ],
+    "answer": "You have thirty-five days from the date of receipt of the notice of the termination decision to make an appeal to the Labour Court. [Section 165]\n\nThis is information, not legal advice.",
+    "prompt_words": 1689
+  },
+  "14": {
+    "question": "I am a foreign worker in Nepal. Can I send my salary back to my home country?",
+    "type": "single",
+    "gold": "26",
+    "retrieved": [
+      "26",
+      "23",
+      "90",
+      "22",
+      "88",
+      "2",
+      "164",
+      "27",
+      "109",
+      "145"
+    ],
+    "answer": "Yes, a foreign worker who has obtained a work permit is allowed to repatriate their earned remuneration to their home country in a convertible foreign currency [Section 26].\n\nThis is information, not legal advice.",
+    "prompt_words": 2665
+  }
+}

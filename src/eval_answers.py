@@ -8,7 +8,7 @@ import numpy as np
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
-from sentence_transformers import SentenceTransformer
+from sentence_transformers import SentenceTransformer, CrossEncoder
 
 if len(sys.argv) < 2:
     print("Please give the number of pieces, for example: python src/eval_answers.py 5")
@@ -38,6 +38,14 @@ if len(sys.argv) > 3 and sys.argv[3] == "unique":
     one_per_section = True
     results_path = "eval/answers_" + llm_model_name + "_top" + str(top_k) + "_unique.json"
 search_depth = 30
+use_rrf = False
+if len(sys.argv) > 3 and sys.argv[3] == "rrf":
+    send_whole = True
+    use_rrf = True
+    results_path = "eval/answers_" + llm_model_name + "_top" + str(top_k) + "_rrf.json"
+reranker_name = "BAAI/bge-reranker-base"
+rerank_candidates = 50   # pieces from the fast search that the reranker re-sorts
+rrf_constant = 60
 
 rules = """You answer questions about the Labour Act of Nepal (2017 / 2074).
 
@@ -67,6 +75,8 @@ section_by_number = {}
 for section in sections:
     section_by_number[section["section_no"]] = section
 embed_model = SentenceTransformer(embed_model_name)
+if use_rrf:
+    reranker = CrossEncoder(reranker_name)
 
 questions = []
 with open(golden_path, "r", encoding="utf-8", newline="") as f:
@@ -106,6 +116,50 @@ def find_pieces_unique(question):
         found.append((piece, float(scores[position])))
         if len(found) == top_k:
             break
+    return found
+
+
+def find_sections_rrf(question):
+    question_vector = embed_model.encode(query_instruction + question, normalize_embeddings=True)
+    scores = vectors @ question_vector
+    fast_order = np.argsort(scores)[::-1]
+
+    # List 1: fast search, each section once, over ALL pieces.
+    # Also remember one piece per section (its best piece), to return later.
+    fast_sections = []
+    piece_for_section = {}
+    for position in fast_order:
+        section = pieces[position]["section_no"]
+        if section not in fast_sections:
+            fast_sections.append(section)
+            piece_for_section[section] = pieces[position]
+
+    # List 2: the reranker re-sorts the top 50 pieces, each section once
+    candidate_positions = fast_order[:rerank_candidates]
+    pairs = []
+    for position in candidate_positions:
+        pairs.append([question, pieces[position]["text_for_embedding"]])
+    rerank_scores = reranker.predict(pairs)
+    rerank_order = np.argsort(rerank_scores)[::-1]
+    rerank_sections = []
+    for index in rerank_order:
+        section = pieces[candidate_positions[index]]["section_no"]
+        if section not in rerank_sections:
+            rerank_sections.append(section)
+
+    # RRF: each section gets 1/(60 + rank) from every list it appears in
+    fused_score = {}
+    for rank_index in range(len(fast_sections)):
+        section = fast_sections[rank_index]
+        fused_score[section] = 1.0 / (rrf_constant + rank_index + 1)
+    for rank_index in range(len(rerank_sections)):
+        section = rerank_sections[rank_index]
+        fused_score[section] = fused_score[section] + 1.0 / (rrf_constant + rank_index + 1)
+    fused_sections = sorted(fused_score, key=fused_score.get, reverse=True)
+
+    found = []
+    for section in fused_sections[:top_k]:
+        found.append((piece_for_section[section], fused_score[section]))
     return found
 
 
@@ -155,14 +209,16 @@ def ask_llm(prompt):
 
 
 # ---------- Run the questions ----------
-print("Using top_k =", top_k, "| whole sections:", send_whole, "| one per section:", one_per_section, "| already done:", len(results), "of", len(questions))
+print("Using top_k =", top_k, "| whole sections:", send_whole, "| one per section:", one_per_section, "| rrf:", use_rrf, "| already done:", len(results), "of", len(questions))
 
 for row in questions:
     qid = row["id"]
     if qid in results:
         continue
 
-    if one_per_section:
+    if use_rrf:
+        found = find_sections_rrf(row["question"])
+    elif one_per_section:
         found = find_pieces_unique(row["question"])
     else:
         found = find_pieces(row["question"])
