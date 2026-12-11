@@ -170,3 +170,111 @@ Average prompt length: 2,211 words.
 **Interview version:**
 When my development set got close to perfect, I grew it from 60 to 100 questions with harder cases. Recall@10 on the new questions was 0.889 versus 0.979 on the old ones, which showed the old set was flattering the system.
 Reading the failures showed two patterns: general topics crowding out the specific rule, and users describing a situation while the law uses a legal term. That told me which retrieval fix to try next.
+
+---
+
+## Step 5: Recall curve and "where is the gold section?" (8 Dec 2026)
+
+**What we did:** added a recall curve to `src/eval_retrieval.py` (Recall@10, @15, @20, @30, each section counted once), and a helper `src/where_is_gold.py <ids>` that shows how deep the right section sits in the fast search: its rank among all 547 pieces, and its rank among different sections.
+
+**Why:** before trying a fix, I wanted to know *how far* the missed sections were from the top 10. A section at rank 12 needs a small push; a section at rank 60 needs a different idea.
+
+**Results (fast search only, 100 questions, 75 answerable):**
+
+| Recall@10 | Recall@15 | Recall@20 | Recall@30 |
+|---|---|---|---|
+| 0.947 | 0.973 | 0.973 | 0.973 |
+
+| Row | Gold section | Best piece rank (of 547) | Rank as a different section |
+|---|---|---|---|
+| 8 | 2 | 5 | 5 (found) |
+| 75 | 6 | 16 | 11 |
+| 86 | 113 | 20 | 15 |
+| 15 | 163 | 32 | 14 |
+| 94 | 66 | 58 | 33 |
+| 83 | 4 | 114 | 59 |
+
+**What it showed:**
+- Two misses (75, 86) sit just outside the top 10. Taking 15 sections would catch them, but the prompt would grow by about 50%.
+- The piece rank decides whether a reranker *can* help, because the reranker only re-sorts the top 50 pieces. Rows 75, 86 and 15 are inside that window. Rows 94 (piece 58) and 83 (piece 114) are outside it, so no reranker over 50 pieces can rescue them.
+
+**Problem:** "take more sections" is the cheap fix, but it costs prompt size and does nothing for rows 83 and 94.
+
+**Fix:** use this map to choose the next experiment: a reranker for the near misses (Step 6), and something that changes the *query* for the deep misses (planned: query rewriting).
+
+**Interview version:**
+Before changing retrieval, I measured how deep each missed answer was ranked. That told me which misses a reranker over the top 50 candidates could fix, and which needed a different idea, like query rewriting.
+I chose the fix from that measurement, not by trying things at random.
+
+---
+
+## Step 6: Experiment: cross-encoder rerankers (8 Dec 2026)
+
+**What we did:** added a `rerank [model]` mode to `src/eval_retrieval.py`. Fast search takes the top 50 pieces; a cross-encoder reads the question and each piece *together* and gives a new score; we sort by that score and keep each section once. `src/try_reranker.py <ids>` shows before/after for chosen rows. Tried two rerankers: `cross-encoder/ms-marco-MiniLM-L-6-v2` (small) and `BAAI/bge-reranker-base` (larger).
+
+**Why:** the fast search (bi-encoder) turns the question and the piece into vectors *separately*, so it matches topics well but misses details. A cross-encoder sees both texts at once and can judge "does this piece answer this question?". Rows 15, 75 and 86 were near misses (Step 5), which is exactly what a reranker should fix.
+
+**Fair test:** same 100 questions, same pieces, same embeddings, no Gemini. Only the ordering changed.
+
+**Results:**
+
+| Setting | Recall@10 | MRR | Misses |
+|---|---|---|---|
+| Fast search only | 0.947 | 0.702 | 15, 75 (half), 83, 86 (half), 94 |
+| + MiniLM reranker | 0.913 | 0.755 | 8, 30, 54, 83, 86, 94, 96 (half) |
+| + bge-reranker-base | 0.940 | 0.755 | 8, 30, 83, 94, 96 (half) |
+
+**What changed:**
+- bge-reranker-base fixed rows 15 (Section 163, now rank 1), 75 and 86, and raised MRR from 0.702 to 0.755: right sections moved higher.
+- But it *lost* rows 8, 30 and 96 (half), which the fast search had found. Recall went down a little.
+- Row 8 is interesting: the fast search has Section 2 at rank 5, but both rerankers push it out. Section 2 is one 791-word piece, and the reranker also reads at most 512 tokens, so it likely never sees the definition the question asks about.
+- MiniLM was worse than bge on recall (0.913): it lost more rows (30, 54, 86, 96).
+
+**Problem:** a reranker is not a pure improvement. It fixes some questions and breaks others, so replacing the fast search with it trades one set of failures for another.
+
+**Also found:** `eval_retrieval.py` uses MiniLM unless you name a reranker, while `eval_answers.py` always uses bge-reranker-base. Easy to compare the wrong things by accident. To be fixed by defining the reranker in one place (plan, Stage 1).
+
+**Fix:** keep both opinions instead of choosing one (Step 7).
+
+**Interview version:**
+I added a cross-encoder reranker over the top 50 candidates. It raised MRR from 0.70 to 0.76 and fixed three near misses, but it also dropped sections the first-stage search had found, so recall fell slightly.
+That showed me a reranker is a trade-off, not a free win, which led me to fuse both rankings instead.
+
+---
+
+## Step 7: Experiment: Reciprocal Rank Fusion (RRF) (8 Dec 2026)
+
+**What we did:** added an `rrf [model]` mode to `src/eval_retrieval.py`. We keep two ranked lists of sections, the fast search (over all pieces) and the bge reranker (over the top 50 pieces), and give each section a fused score:
+
+score(section) = 1 / (60 + rank in list 1) + 1 / (60 + rank in list 2)
+
+A section missing from a list gets nothing from that list. Then we sort by the fused score and keep the top 10.
+
+**Worked example:** a section at rank 5 in the fast search and rank 1 in the reranker scores 1/65 + 1/61 = 0.0154 + 0.0164 = 0.0318. A section at rank 1 in the fast search but rank 20 in the reranker scores 1/61 + 1/80 = 0.0164 + 0.0125 = 0.0289. Doing well in both lists beats being first in only one.
+
+**Why 60:** the constant keeps the top ranks from dominating. With 60, rank 1 and rank 10 differ only a little (1/61 vs 1/70), so a section that both lists agree on wins. This is the usual value from the original RRF paper. We did not tune it, so as not to overfit 100 questions.
+
+**Why:** Step 6 showed the two searches fail on *different* questions. Fusion uses ranks only, so the two very different score scales (cosine similarity vs reranker logits) do not need to be matched.
+
+**Fair test:** same 100 questions, same pieces, no Gemini.
+
+**Results:**
+
+| Setting | Recall@10 | MRR | Single R@10 | Multi R@10 | Misses |
+|---|---|---|---|---|---|
+| Fast search only | 0.947 | 0.702 | 0.955 | 0.875 | 15, 75 (half), 83, 86 (half), 94 |
+| bge-reranker-base | 0.940 | 0.755 | 0.940 | 0.938 | 8, 30, 83, 94, 96 (half) |
+| **RRF (both)** | **0.960** | **0.766** | 0.955 | **1.000** | 8, 83, 94 |
+
+**What changed:** RRF kept the reranker's fixes (15, 75, 86), and won back 30 and 96. It has the best Recall@10 and the best MRR of all settings, and every multi question now has all its gold sections.
+
+**Still failing, and why:**
+- Row 8 (Section 2): the reranker ranks the long definitions piece low, and that pulls it out of the fused top 10. Fix planned: split Section 2 into one piece per definition.
+- Row 83 (Section 4, forced labour): piece rank 114. The question describes a situation; the law uses a legal term. Fix planned: query rewriting.
+- Row 94 (Section 66): piece rank 58, just outside the reranker's 50 candidates, and licence sections crowd it out.
+
+**How far to trust it:** the gain over fast search is about one question in recall (0.947 to 0.960) and a clear gain in MRR. These are development numbers: I looked at these same questions while choosing the fix.
+
+**Interview version:**
+Because the embedding search and the cross-encoder failed on different questions, I fused their rankings with Reciprocal Rank Fusion. It got the best of both: Recall@10 0.96 and MRR 0.77, better than either alone, with no score calibration needed.
+The three remaining misses each have a known cause, long definitions, legal-term mismatch and topic crowding, and each has a planned fix.
