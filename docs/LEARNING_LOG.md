@@ -163,7 +163,7 @@ Average prompt length: 2,211 words.
 
 **Two failure patterns:** (1) the general topic crowds out the specific rule (rows 15, 94, 86), and (2) the user describes a situation while the law uses a legal name for it (rows 83, 75).
 
-**Problem:** I wrote these 40 questions after reading the law, so they may still be easier than real users' questions.
+**Problem:** These 40 questions were written after reading the law, so they may still be easier than real users' questions.
 
 **Fix:** the final blind test set will be written by other people.
 
