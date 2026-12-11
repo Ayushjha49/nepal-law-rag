@@ -278,3 +278,39 @@ A section missing from a list gets nothing from that list. Then we sort by the f
 **Interview version:**
 Because the embedding search and the cross-encoder failed on different questions, I fused their rankings with Reciprocal Rank Fusion. It got the best of both: Recall@10 0.96 and MRR 0.77, better than either alone, with no score calibration needed.
 The three remaining misses each have a known cause, long definitions, legal-term mismatch and topic crowding, and each has a planned fix.
+
+---
+
+## Step 8: RRF end to end with Gemini, 100 questions (11 Dec 2026)
+
+**What we did:** finished the full run `python src/eval_answers.py 10 gemini-3.1-flash-lite rrf`. It had stopped at question 14 on Gemini 503 (overload) errors. First I replaced the fixed 30-second retry with **exponential backoff**: wait 1, 2, 4, then 8 minutes on a 503, then stop. A 429 (quota used up) still stops at once, because waiting cannot fix it. The run resumed from question 15 and finished with no errors.
+
+**Why:** Step 7 showed RRF is the best retrieval. The question here: does better retrieval give better *answers*?
+
+**Fair test:** same 100 questions, same model (`gemini-3.1-flash-lite`), top 10 different sections, whole sections in both runs. Only the retrieval changed (`unique` fast search vs RRF).
+
+**Results:**
+
+| Setting | In pile | Cited | Wrongly refused | No-answer refused | Avg prompt words |
+|---|---|---|---|---|---|
+| `unique` (fast search) | 0.947 | 0.947 | 3 (15, 83, 94) | 25 of 25 | 2,210 |
+| `rrf` | **0.960** | **0.960** | 2 (8, 83) | 25 of 25 | 2,271 |
+
+**Every flipped question, read by hand:**
+- Row 15 (provident fund not deposited): refusal → **correct** answer: complain to the Office, which can order double compensation [Section 163(2)(d)].
+- Row 75 (pregnant, lighter work, pay cut): half → **full** correct answer. Section 81 for lighter work, plus Section 6: no pay cut.
+- Row 86 (complaint to the boss): half → **full** correct answer. 15 days [Section 113], then the Office [Section 114].
+- Row 8 (who counts as a labour): correct → **refused**. RRF dropped Section 2 from the pile (the long definitions piece; see Step 7).
+- Row 94 (unlicensed manpower agency): honest refusal → **misleading answer**. Section 66 was still not in the pile, but Section 2 now was. Gemini quoted Section 2(m), "employer … includes a labour provider in the case of a labour supplied pursuant to this Act", and implied the agency is the employer. But 2(m) covers *licensed* supply. For an unlicensed agency, Section 66 says the worker is deemed a labour of the **main** employer. The quote is real; the conclusion is wrong.
+
+**Problem:** by our metrics, row 94 looks like an improvement ("no longer wrongly refused"). In reality, an honest refusal became a confident, misleading answer. "Refused or not" and "cited the gold section" cannot see this. This is the second time (after old row 37) that a metric rewarded a wrong answer.
+
+**Decision:** keep RRF as the new baseline. By the plan's rule, the end-to-end gain is only one question net, so RRF stays only if its retrieval MRR gain holds, and it does (0.766 vs 0.702). Three answers got clearly better (15, 75, 86); two got worse (8, 94).
+
+**What it costs:** about 3% more prompt words (2,271 vs 2,210), and the reranker runs on every question (timing not measured yet; planned in Stage 2).
+
+**What we learned:** a refusal is a *safe* failure; a wrong answer is a *harmful* one. The evaluation must tell them apart, so a faithfulness check is the next priority (Stage 2), with row 94 in the hand-check sample.
+
+**Interview version:**
+Fusing embedding search with a cross-encoder raised end-to-end recall from 0.947 to 0.960 and fixed three answers, with all 25 unanswerable questions still refused.
+Reading every changed answer showed that one honest refusal had become a misleading answer that my metrics scored as an improvement, which is why I added a faithfulness evaluation before running more experiments.
