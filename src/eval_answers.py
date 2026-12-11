@@ -188,9 +188,11 @@ def build_prompt_whole(question, found):
     return text
 
 
+retry_waits_seconds = [60, 120, 240, 480]   # 1, 2, 4, 8 minutes
+
+
 def ask_llm(prompt):
-    last_error = None
-    for attempt in range(4):
+    for attempt in range(len(retry_waits_seconds) + 1):
         try:
             response = client.models.generate_content(
                 model=llm_model_name,
@@ -199,13 +201,13 @@ def ask_llm(prompt):
             )
             return response.text
         except Exception as error:
-            last_error = error
-            if "503" in str(error) or "UNAVAILABLE" in str(error):
-                print("   server busy, waiting 30 seconds, then trying again")
-                time.sleep(30)
-            else:
+            server_busy = "503" in str(error) or "UNAVAILABLE" in str(error)
+            last_try = attempt == len(retry_waits_seconds)
+            if not server_busy or last_try:
                 raise error
-    raise last_error
+            wait = retry_waits_seconds[attempt]
+            print("   server busy, waiting", wait // 60, "minute(s), then trying again")
+            time.sleep(wait)
 
 
 # ---------- Run the questions ----------
