@@ -1,0 +1,240 @@
+# Hand-labelling answers for faithfulness and correctness (Stage 2.5 / 2.6).
+#
+# Usage:
+#   python src/label_faithfulness.py label <labeller> [results name]
+#       Shows one answer at a time: question, reference answer, the answer, the text of the
+#       sections it cites and of the gold sections. You type a label 1-7 and a short note.
+#       Saves after every answer to eval/faithfulness_labels_<labeller>.csv; stops and resumes.
+#   python src/label_faithfulness.py agree <labeller A> <labeller B>
+#       Agreement between two label files, and every answer where they differ.
+#
+# The 25 answers come from the RRF baseline: 7 fixed past failures + a seeded random
+# sample of the rest (3 multi, 5 not_in_act, 10 single). The seed keeps it the same every time.
+
+import csv
+import json
+import os
+import random
+import sys
+import textwrap
+
+import config
+import corpus
+import metrics
+
+BASELINE_NAME = "answers_gemini-3.1-flash-lite_top10_rrf"
+FIXED_IDS = ["8", "15", "37", "75", "83", "86", "94"]   # past failures (plan, Stage 2.6)
+RANDOM_COUNTS = {"multi": 3, "not_in_act": 5, "single": 10}
+SEED = 2026
+
+LABELS = {
+    "1": "Correct & supported",
+    "2": "Partly correct",
+    "3": "Unsupported claim",
+    "4": "Wrong",
+    "5": "Faithful but wrong",
+    "6": "Correct refusal",
+    "7": "Wrong refusal",
+}
+HARMFUL = ["Unsupported claim", "Wrong", "Faithful but wrong"]
+
+RUBRIC = """RUBRIC (judge against the reference answer AND the gold section text, not only the cited text)
+  1 Correct & supported : every claim is true under the Act and found in the section it cites;
+                          nothing important from the reference answer is missing.
+  2 Partly correct      : everything said is right and supported, but a key part is missing.
+  3 Unsupported claim   : nothing is false, but some claim is not in the section it cites
+                          (or cites the wrong section, or no section).
+  4 Wrong               : some claim is false under the Act (misread or invented).
+  5 Faithful but wrong  : the quote matches the cited section, but that rule does not apply
+                          here, so the conclusion is wrong (e.g. row 94: 2(m) instead of 66).
+  6 Correct refusal     : refuses, and the Act really does not answer it (not_in_act).
+  7 Wrong refusal       : refuses, but the Act answers it.
+TIE-BREAKS: label the WORST problem. Ignore style, length and the final disclaimer line.
+  A not_in_act question that is answered anyway: 3, 4 or 5 depending on what it claims.
+HARMFUL labels: 3, 4, 5."""
+
+
+def sample_ids(questions):
+    # 7 fixed ids + a seeded random sample per type from the remaining questions
+    chosen = list(FIXED_IDS)
+    generator = random.Random(SEED)
+    for type_name in ["multi", "not_in_act", "single"]:
+        pool = []
+        for row in questions:
+            if row["type"] == type_name and row["id"] not in chosen:
+                pool.append(row["id"])
+        picked = generator.sample(pool, RANDOM_COUNTS[type_name])
+        for qid in picked:
+            chosen.append(qid)
+    return chosen
+
+
+def labels_path(labeller):
+    return os.path.join(config.EVAL_DIR, "faithfulness_labels_" + labeller + ".csv")
+
+
+def load_labels(labeller):
+    labels = {}
+    path = labels_path(labeller)
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                labels[row["id"]] = row
+    return labels
+
+
+def save_labels(labeller, labels, order):
+    with open(labels_path(labeller), "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["id", "type", "label", "note"])
+        writer.writeheader()
+        for qid in order:
+            if qid in labels:
+                writer.writerow(labels[qid])
+
+
+def show_wrapped(text, indent="    "):
+    for line in text.split("\n"):
+        wrapped = textwrap.wrap(line, width=100)
+        if len(wrapped) == 0:
+            print("")
+        for part in wrapped:
+            print(indent + part)
+
+
+def sections_to_show(row, item, section_by_number):
+    # The cited sections, then the gold sections, each once, with their roles
+    cited = sorted(metrics.cited_sections(item["answer"]), key=int)
+    gold = metrics.gold_sections(row["gold_sections"])
+    to_show = []
+    numbers_seen = []
+    for number in cited + gold:
+        if number in numbers_seen or number not in section_by_number:
+            continue
+        numbers_seen.append(number)
+        roles = []
+        if number in cited:
+            roles.append("CITED")
+        if number in gold:
+            roles.append("GOLD")
+        if number not in item["retrieved"]:
+            roles.append("not in the pile")
+        to_show.append((number, roles))
+    return to_show
+
+
+def show_answer(row, item, section_by_number):
+    print("")
+    print("=" * 104)
+    print("Question " + row["id"] + " (" + row["type"] + ") | gold sections: " + (row["gold_sections"] or "none"))
+    print("QUESTION:")
+    show_wrapped(row["question"])
+    print("REFERENCE ANSWER:")
+    show_wrapped(row["reference_answer"])
+    print("THE ANSWER:")
+    show_wrapped(item["answer"])
+
+    for number, roles in sections_to_show(row, item, section_by_number):
+        section = section_by_number[number]
+        print("-" * 104)
+        print("SECTION " + number + ": " + section["section_title"] + "  [" + ", ".join(roles) + "]")
+        show_wrapped(section["text"])
+
+
+def label_mode(labeller, results_name):
+    questions = corpus.load_golden_set()
+    row_by_id = {}
+    for row in questions:
+        row_by_id[row["id"]] = row
+    with open(os.path.join(config.EVAL_DIR, results_name + ".json"), "r", encoding="utf-8") as f:
+        results = json.load(f)
+    section_by_number = corpus.section_lookup(corpus.load_sections())
+
+    order = sample_ids(questions)
+    labels = load_labels(labeller)
+    print(RUBRIC)
+    print("")
+    print("Labeller:", labeller, "| file:", os.path.basename(labels_path(labeller)),
+          "| done:", len(labels), "of", len(order))
+
+    for qid in order:
+        if qid in labels:
+            continue
+        show_answer(row_by_id[qid], results[qid], section_by_number)
+        print("=" * 104)
+        choice = ""
+        while choice not in LABELS and choice != "q":
+            choice = input("Label 1-7 (r = show rubric, q = quit): ").strip()
+            if choice == "r":
+                print(RUBRIC)
+        if choice == "q":
+            break
+        note = input("Short note (why): ").strip()
+        labels[qid] = {"id": qid, "type": row_by_id[qid]["type"], "label": LABELS[choice], "note": note}
+        save_labels(labeller, labels, order)
+
+    print("")
+    print("Saved", len(labels), "of", len(order), "labels to", os.path.basename(labels_path(labeller)))
+    if len(labels) == len(order):
+        print_label_summary(labels)
+
+
+def print_label_summary(labels):
+    counts = {}
+    for name in LABELS.values():
+        counts[name] = 0
+    for qid in labels:
+        counts[labels[qid]["label"]] = counts[labels[qid]["label"]] + 1
+    print("")
+    for name in LABELS.values():
+        print("   " + name.ljust(22), counts[name])
+    harmful = 0
+    for name in HARMFUL:
+        harmful = harmful + counts[name]
+    answered = len(labels) - counts["Correct refusal"] - counts["Wrong refusal"]
+    print("   Harmful (unsupported, wrong, faithful but wrong):", harmful, "of", len(labels))
+    if answered > 0:
+        print("   Faithfulness: correct & supported among answered:", counts["Correct & supported"], "of", answered)
+
+
+def agree_mode(labeller_a, labeller_b):
+    labels_a = load_labels(labeller_a)
+    labels_b = load_labels(labeller_b)
+    same = 0
+    both = 0
+    harmful_same = 0
+    differences = []
+    for qid in labels_a:
+        if qid not in labels_b:
+            continue
+        both = both + 1
+        label_a = labels_a[qid]["label"]
+        label_b = labels_b[qid]["label"]
+        if label_a == label_b:
+            same = same + 1
+        else:
+            differences.append((qid, label_a, label_b))
+        if (label_a in HARMFUL) == (label_b in HARMFUL):
+            harmful_same = harmful_same + 1
+    print("Labelled by both:", both)
+    print("Exact same label:", same, "of", both)
+    print("Agree on harmful / not harmful:", harmful_same, "of", both)
+    for qid, label_a, label_b in differences:
+        print("   " + qid.ljust(4), labeller_a + ":", label_a.ljust(22), "|", labeller_b + ":", label_b)
+
+
+def main():
+    if len(sys.argv) >= 3 and sys.argv[1] == "label":
+        name = BASELINE_NAME
+        if len(sys.argv) > 3:
+            name = sys.argv[3]
+        label_mode(sys.argv[2], name)
+    elif len(sys.argv) >= 4 and sys.argv[1] == "agree":
+        agree_mode(sys.argv[2], sys.argv[3])
+    else:
+        print("Usage: python src/label_faithfulness.py label <labeller> [results name]")
+        print("       python src/label_faithfulness.py agree <labeller A> <labeller B>")
+
+
+# Run main() only when started as a script, so judge.py can import the rubric and sample
+if __name__ == "__main__":
+    main()
