@@ -314,3 +314,19 @@ The three remaining misses each have a known cause, long definitions, legal-term
 **Interview version:**
 Fusing embedding search with a cross-encoder raised end-to-end recall from 0.947 to 0.960 and fixed three answers, with all 25 unanswerable questions still refused.
 Reading every changed answer showed that one honest refusal had become a misleading answer that my metrics scored as an improvement, which is why I added a faithfulness evaluation before running more experiments.
+
+---
+
+## Stage 0 checkpoint: corrections to my own understanding (15 Dec 2026)
+
+Things I mostly had right, but sharpened in the check questions:
+
+- **RRF gives up confidence.** It keeps only the order of each list. A reranker gap of +9 vs -8 counts the same as +1.1 vs +1.0. That is the price of needing no score calibration. RRF still has one setting (k = 60); we just did not tune it.
+- **Faithful is not the same as correct.** Row 94 quoted Section 2(m) accurately, so it is *faithful* to its cited text, but it is *wrong*: Section 66 is the rule for unlicensed agencies. A hand-check must compare against the reference answer and the gold section too, not only the cited text.
+- **Which numbers are noisy.** Retrieval is deterministic: running `eval_retrieval.py` twice gives the same numbers, so "single run" is not a source of noise there. It is for Gemini answers (measured in Stage 2.4).
+- **Blind-set size sets the error bar.** With about 40 Labour blind questions, one question is about 2.5 points of recall. Blind 0.88 vs dev 0.96 is a real gap, but "8 points" is not a precise number.
+- **Looking at blind failures uses them up.** Once I design a fix after reading blind failures, that blind score is no longer clean. That is why the Labour blind set is split: Half A for the MRV README, Half B untouched until the final run.
+
+**Interview version:**
+My development numbers are optimistic because I tuned on those questions and wrote them while reading the law, so I keep a blind set written by other people and only report final numbers from it.
+I also learned to separate faithfulness from correctness: an answer can quote the law accurately and still apply the wrong rule.
