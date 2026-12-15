@@ -81,3 +81,38 @@ def test_cited_sections_real_answers():
     assert cited_sections(answer) == {"113", "114"}
     # Row 30: the same section twice is counted once
     assert cited_sections("[Section 127(1)] ... [Section 127(3)]") == {"127"}
+
+
+# ---------- Step 2.1: citation forms (all real strings from saved answers, except where noted) ----------
+
+def test_cited_plural_list_row_93():
+    answer = "The nearest sections are those regarding leave entitlements for employees (Sections 40, 41, 43, 44, and 45)."
+    assert cited_sections(answer) == {"40", "41", "43", "44", "45"}
+
+
+def test_cited_plural_and():
+    # Form named in the plan (not yet seen in saved answers)
+    assert cited_sections("[Sections 29 and 31]") == {"29", "31"}
+    assert cited_sections("[Sections 29, 30 and 31]") == {"29", "30", "31"}
+
+
+def test_cited_two_sections_in_one_bracket():
+    assert cited_sections("[Section 52(6), Section 53(6)]") == {"52", "53"}
+    assert cited_sections("Section 106 and Section 107 provide information") == {"106", "107"}
+
+
+def test_cited_subsections_are_not_sections():
+    assert cited_sections("[Section 141 (2) and (3)]") == {"141"}
+    assert cited_sections("[Section 131(4)(h)]") == {"131"}
+    assert cited_sections("[Section 77(5)]") == {"77"}
+    assert cited_sections("[Section 128 (1)]") == {"128"}
+
+
+def test_cited_piece_labels():
+    assert cited_sections("[Section 59, part 1]") == {"59"}
+    assert cited_sections("[Section 45: Maternity leave, part 7 of 7]") == {"45"}
+
+
+def test_cited_number_followed_by_words_is_not_a_list():
+    assert cited_sections("the nearest section is Section 5, which prohibits child labour") == {"5"}
+    assert cited_sections("Section 28 covers working hours, while Section 31 covers overtime") == {"28", "31"}

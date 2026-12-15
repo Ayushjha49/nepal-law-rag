@@ -374,3 +374,32 @@ I also learned to separate faithfulness from correctness: an answer can quote th
 **Interview version:**
 I refactored the pipeline into small shared modules so the evaluation and the app run exactly the same code, and proved the refactor changed nothing by comparing all 100 per-question rankings and prompts before and after.
 The tests use fake models and a fake LLM client, so they run in a second and never touch the network.
+
+---
+
+## Step 10: Citation regex (Stage 2.1, 15 Dec 2026)
+
+**What we did:** collected every citation form in all six saved answer files, wrote tests from those real strings first, then rewrote `cited_sections` in `metrics.py`. It now reads lists after "Section"/"Sections" ("Sections 40, 41, and 45", "Section 131 and 134", "[Section 52(6), Section 53(6)]") and ignores sub-section numbers ("[Section 141 (2) and (3)]" gives only 141).
+
+**What the saved answers showed:** Gemini nearly always cites one section per bracket (`[Section 31]`, `[Section 19(4)]`). Only two answers out of about 400 used a list, and both were refusals naming the "nearest sections".
+
+**Prediction (written before re-scoring):** no score changes.
+
+**Result (re-scored for free, no Gemini):**
+
+| File | Answerable | Cited, old regex | Cited, new regex | Answers whose cited set changed |
+|---|---|---|---|---|
+| top10 (pieces) | 48 | 0.938 | 0.938 | none |
+| top10 whole | 48 | 0.958 | 0.958 | none |
+| top10 unique | 75 | 0.947 | 0.947 | none |
+| top10 rrf | 75 | 0.960 | 0.960 | 83 (+134), 93 (+41, 43, 44, 45) |
+| top5 (pieces) | 48 | 0.833 | 0.833 | none |
+| gemini-3.5-flash top5 | 19 | 0.895 | 0.895 | none |
+
+**What it means:** the old regex was not hurting our numbers so far. The fix protects future runs, for example the agent in Stage 4, which may cite more sections at once.
+
+**Problem found on the way:** a refusal's "nearest sections" line is now read in full. If it ever names the gold section, a refusal would earn "cited" credit. This happens 0 times today. Possible fix: treat a refusal as citing nothing. That changes the metric's definition, so it is a decision for the Stage 2 checkpoint.
+
+**Interview version:**
+Before fixing the citation parser, I collected every real citation format from 400 saved answers and wrote tests from them, including a trap where sub-section numbers look like section numbers.
+I predicted the fix would change no current scores and confirmed it by re-scoring the saved answers for free.

@@ -47,7 +47,30 @@ def is_refusal(answer):
     return "do not answer this question" in answer.lower()
 
 
+# Pieces of a citation, used by cited_sections
+SECTION_WORD = re.compile(r"Sections?\s+")
+SECTION_NUMBER = re.compile(r"(\d+)(\s*\([0-9a-zA-Z]+\))*")   # 163, 163(2)(d), 128 (1)
+LIST_JOINER = re.compile(r"\s*(,\s*and|,|and|&)\s+(Section\s+)?")
+
+
 def cited_sections(answer):
-    # Known gap (fixed in Stage 2.1): "Sections 29 and 31" only gives "29"
-    numbers = re.findall(r"Sections?\s+(\d+)", answer)
-    return set(numbers)
+    # Finds every section number after "Section" / "Sections", including lists:
+    #   "[Section 163(2)(d)]"              -> 163
+    #   "Sections 40, 41, and 45"          -> 40, 41, 45
+    #   "[Section 52(6), Section 53(6)]"   -> 52, 53
+    #   "[Section 141 (2) and (3)]"        -> 141 only: (2) and (3) are sub-sections
+    found = set()
+    for word in SECTION_WORD.finditer(answer):
+        position = word.end()
+        while True:
+            number = SECTION_NUMBER.match(answer, position)
+            if number is None:
+                break
+            found.add(number.group(1))
+            position = number.end()
+            # Continue only if a joiner (", " / " and ") is followed by another number
+            joiner = LIST_JOINER.match(answer, position)
+            if joiner is None:
+                break
+            position = joiner.end()
+    return found
