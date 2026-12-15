@@ -19,7 +19,8 @@ class FakeRetriever:
             {"section_no": "31", "piece": None, "score": 0.03},
             {"section_no": "40", "piece": None, "score": 0.02},
         ]
-        return {"hits": hits[:top_k], "all_sections": ["31", "40"], "best_dense_score": 0.8}
+        return {"hits": hits[:top_k], "all_sections": ["31", "40"], "best_dense_score": 0.8,
+                "timings": {"search_seconds": 0.01, "rerank_seconds": 0.0}}
 
 
 class FakeLLM:
@@ -29,7 +30,7 @@ class FakeLLM:
     def ask(self, prompt, system_instruction):
         assert system_instruction == RULES
         self.prompts.append(prompt)
-        return {"text": "1.5 times [Section 31].", "input_tokens": 50, "output_tokens": 8,
+        return {"text": "1.5 times [Section 31].", "input_tokens": 50, "output_tokens": 8, "thinking_tokens": 0,
                 "llm_seconds": 0.1, "from_cache": False}
 
 

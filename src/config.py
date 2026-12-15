@@ -31,3 +31,10 @@ TOP_K = 10               # sections given to the LLM
 LLM_MODEL_NAME = "gemini-3.1-flash-lite"
 RETRY_WAITS_SECONDS = [60, 120, 240, 480]   # waits after a 503: 1, 2, 4, 8 minutes
 PAUSE_BETWEEN_QUESTIONS_SECONDS = 5
+
+# Published paid price, standard tier, USD per 1 million tokens (we use the free tier,
+# so this is what the same traffic WOULD cost). Thinking tokens are billed as output.
+# Source: ai.google.dev/gemini-api/docs/pricing, checked 15 Dec 2026.
+PRICE_PER_MILLION = {
+    "gemini-3.1-flash-lite": {"input": 0.25, "output": 1.50},
+}

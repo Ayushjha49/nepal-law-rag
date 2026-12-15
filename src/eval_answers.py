@@ -1,13 +1,17 @@
 # End-to-end evaluation with Gemini.
 #
 # Usage:
-#   python src/eval_answers.py <top_k> [model] [mode] [dry]
+#   python src/eval_answers.py <top_k> [model] [mode] [dry] [options]
 #   mode: pieces (default) | whole | unique | rrf      (see pipeline.py)
 #   dry : no Gemini calls. Rebuild every prompt, check that the retrieved
 #         sections and prompt length equal the saved results file, then
 #         score the saved answers.
+#   options (any order, after the others):
+#     cache=off       always call Gemini (needed to measure noise)
+#     temperature=0   set Gemini's temperature (default: Gemini's own default)
+#     tag=rerun1      save to a separate file: ..._<tag>.json
 #
-# Results go to eval/answers_<model>_top<k>[_mode].json. A stopped run
+# Results go to eval/answers_<model>_top<k>[_mode][_tag].json. A stopped run
 # continues where it stopped. On 503 it waits and retries (llm.py); on 429 it stops.
 
 import datetime
@@ -22,22 +26,40 @@ import corpus
 import metrics
 import pipeline
 
-if len(sys.argv) < 2:
+# Split the command line into plain words and key=value options
+words = []
+options = {}
+for argument in sys.argv[1:]:
+    if "=" in argument:
+        key, value = argument.split("=", 1)
+        options[key] = value
+    else:
+        words.append(argument)
+
+if len(words) < 1:
     print("Please give the number of sections, for example: python src/eval_answers.py 10 gemini-3.1-flash-lite rrf")
     sys.exit()
 
-top_k = int(sys.argv[1])
+top_k = int(words[0])
 llm_model_name = config.LLM_MODEL_NAME
-if len(sys.argv) > 2:
-    llm_model_name = sys.argv[2]
+if len(words) > 1:
+    llm_model_name = words[1]
 mode = "pieces"
-if len(sys.argv) > 3 and sys.argv[3] in pipeline.ANSWER_MODES:
-    mode = sys.argv[3]
-dry_run = len(sys.argv) > 4 and sys.argv[4] == "dry"
+if len(words) > 2 and words[2] in pipeline.ANSWER_MODES:
+    mode = words[2]
+dry_run = len(words) > 3 and words[3] == "dry"
+
+use_cache = options.get("cache", "on") != "off"
+temperature = None
+if "temperature" in options:
+    temperature = float(options["temperature"])
+tag = options.get("tag", "")
 
 results_name = "answers_" + llm_model_name + "_top" + str(top_k)
 if mode != "pieces":
     results_name = results_name + "_" + mode
+if tag != "":
+    results_name = results_name + "_" + tag
 results_path = os.path.join(config.EVAL_DIR, results_name + ".json")
 
 
@@ -69,7 +91,8 @@ def run_info():
 
 
 # ---------- Load everything ----------
-system = pipeline.load_pipeline(mode, llm_model_name, dry_run=dry_run)
+system = pipeline.load_pipeline(mode, llm_model_name, dry_run=dry_run, use_cache=use_cache,
+                                temperature=temperature)
 questions = corpus.load_golden_set()
 
 # Load answers saved by an earlier run, so we do not repeat them
@@ -107,7 +130,10 @@ if dry_run:
 this_run = run_info()
 if not dry_run:
     print("Using top_k =", top_k, "| model:", llm_model_name, "| mode:", mode, "| already done:", len(results), "of", len(questions))
-    print("Code:", this_run["git_commit"], "| uncommitted changes:", this_run["uncommitted_changes"])
+    print("Code:", this_run["git_commit"], "| uncommitted changes:", this_run["uncommitted_changes"],
+          "| cache:", use_cache, "| temperature:", temperature, "| file:", results_name + ".json")
+    # Warm-up: the first search is slow while the models load into memory. Not timed.
+    system.answer_question("warm-up question", mode, top_k, dry_run=True)
 
 for row in questions:
     qid = row["id"]
@@ -132,9 +158,13 @@ for row in questions:
         "prompt_words": output["prompt_words"],
         "input_tokens": output["input_tokens"],
         "output_tokens": output["output_tokens"],
+        "thinking_tokens": output["thinking_tokens"],
+        "search_seconds": round(output["search_seconds"], 3),
+        "rerank_seconds": round(output["rerank_seconds"], 3),
         "retrieve_seconds": round(output["retrieve_seconds"], 3),
         "llm_seconds": round(output["llm_seconds"], 3),
         "from_cache": output["from_cache"],
+        "use_cache": use_cache,
         "run": this_run,
     }
     with open(results_path, "w", encoding="utf-8") as f:
@@ -150,60 +180,33 @@ print("")
 print("id | type       | gold in pile | gold cited | refused")
 print("-" * 60)
 
-pile_scores = []
-cited_scores = []
-wrong_refusals = []
-no_answer_total = 0
-no_answer_refused = 0
-no_answer_answered = []
-
+scores = []
 for row in questions:
     qid = row["id"]
     if qid not in results:
         continue
+    score = metrics.score_answer(results[qid])
+    scores.append((qid, score))
+    if score["type"] == "not_in_act":
+        print(qid.ljust(2), "|", score["type"].ljust(10), "|      -       |     -      |", score["refused"])
+    else:
+        print(
+            qid.ljust(2), "|", score["type"].ljust(10), "|",
+            str(round(score["pile"], 2)).ljust(12), "|",
+            str(round(score["cited"], 2)).ljust(10), "|", score["refused"]
+        )
 
-    item = results[qid]
-    refused = metrics.is_refusal(item["answer"])
-    cited = metrics.cited_sections(item["answer"])
-
-    if item["type"] == "not_in_act":
-        no_answer_total = no_answer_total + 1
-        if refused:
-            no_answer_refused = no_answer_refused + 1
-        else:
-            no_answer_answered.append(qid)
-        print(qid.ljust(2), "|", item["type"].ljust(10), "|      -       |     -      |", refused)
-        continue
-
-    gold_list = metrics.gold_sections(item["gold"])
-    pile_fraction = metrics.recall_at_k(gold_list, item["retrieved"], len(item["retrieved"]))
-    in_cited = 0
-    for gold in gold_list:
-        if gold in cited:
-            in_cited = in_cited + 1
-    cited_fraction = in_cited / len(gold_list)
-
-    pile_scores.append(pile_fraction)
-    cited_scores.append(cited_fraction)
-    if refused:
-        wrong_refusals.append(qid)
-
-    print(
-        qid.ljust(2), "|", item["type"].ljust(10), "|",
-        str(round(pile_fraction, 2)).ljust(12), "|",
-        str(round(cited_fraction, 2)).ljust(10), "|", refused
-    )
-
+summary = metrics.summarize_scores(scores)
 print("")
 print("=" * 60)
 print("SUMMARY with top_k =", top_k)
-print("Questions that have an answer in the Act:", len(pile_scores))
-print("   Right section was in the pile :", round(metrics.average(pile_scores), 3))
-print("   Right section was cited       :", round(metrics.average(cited_scores), 3))
-print("   Wrongly refused               :", len(wrong_refusals), wrong_refusals)
-print("Questions with NO answer in the Act:", no_answer_total)
-print("   Refused correctly             :", no_answer_refused, "of", no_answer_total)
-print("   Answered anyway (check these) :", no_answer_answered)
+print("Questions that have an answer in the Act:", summary["answerable"])
+print("   Right section was in the pile :", round(summary["in_pile"], 3))
+print("   Right section was cited       :", round(summary["cited"], 3))
+print("   Wrongly refused               :", len(summary["wrong_refusals"]), summary["wrong_refusals"])
+print("Questions with NO answer in the Act:", summary["no_answer_total"])
+print("   Refused correctly             :", summary["no_answer_refused"], "of", summary["no_answer_total"])
+print("   Answered anyway (check these) :", summary["no_answer_answered"])
 
 prompt_word_counts = []
 for row in questions:
@@ -212,3 +215,32 @@ for row in questions:
         prompt_word_counts.append(results[qid]["prompt_words"])
 if len(prompt_word_counts) > 0:
     print("Average prompt length (words)    :", round(metrics.average(prompt_word_counts)))
+
+# ---------- Latency, tokens and cost (only answers that really called Gemini) ----------
+timed = []
+for row in questions:
+    qid = row["id"]
+    if qid in results and results[qid].get("from_cache") is False:
+        timed.append(results[qid])
+
+if len(timed) > 0:
+    usage = metrics.latency_and_tokens(timed)
+    print("")
+    print("LATENCY (seconds, " + str(usage["count"]) + " answers that called Gemini)")
+    print("   part              p50      p95")
+    for name in usage["seconds"]:
+        p50 = usage["seconds"][name]["p50"]
+        p95 = usage["seconds"][name]["p95"]
+        print("   " + name.ljust(14), str(round(p50, 3)).rjust(8), str(round(p95, 3)).rjust(8))
+    print("   (Gemini times include any waiting after a 503 error)")
+
+    if len(usage["input_tokens"]) > 0:
+        print("TOKENS per question (average): input", round(metrics.average(usage["input_tokens"])),
+              "| output", round(metrics.average(usage["output_tokens"])),
+              "| thinking", round(metrics.average(usage["thinking_tokens"])))
+        if llm_model_name in config.PRICE_PER_MILLION:
+            cost = metrics.cost_per_thousand_queries(usage["input_tokens"], usage["output_tokens"],
+                                                     usage["thinking_tokens"],
+                                                     config.PRICE_PER_MILLION[llm_model_name])
+            print("COST per 1,000 questions at the paid price: $" + str(round(cost, 3)),
+                  "(free tier today: $0)")

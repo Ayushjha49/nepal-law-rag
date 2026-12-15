@@ -62,7 +62,8 @@ class GeminiLLM:
                 self.cache = json.load(f)
 
     def ask(self, prompt, system_instruction):
-        # Returns {"text", "input_tokens", "output_tokens", "llm_seconds", "from_cache"}
+        # Returns {"text", "input_tokens", "output_tokens", "thinking_tokens", "llm_seconds", "from_cache"}
+        # Thinking tokens are billed as output tokens.
         key = cache_key(self.model_name, self.temperature, system_instruction, prompt)
         if self.use_cache and key in self.cache:
             saved = self.cache[key]
@@ -70,6 +71,7 @@ class GeminiLLM:
                 "text": saved["text"],
                 "input_tokens": saved["input_tokens"],
                 "output_tokens": saved["output_tokens"],
+                "thinking_tokens": saved.get("thinking_tokens"),
                 "llm_seconds": 0.0,
                 "from_cache": True,
             }
@@ -92,10 +94,12 @@ class GeminiLLM:
             text = ""
         input_tokens = None
         output_tokens = None
+        thinking_tokens = None
         usage = getattr(response, "usage_metadata", None)
         if usage is not None:
             input_tokens = usage.prompt_token_count
             output_tokens = usage.candidates_token_count
+            thinking_tokens = getattr(usage, "thoughts_token_count", None)
 
         if self.use_cache:
             self.cache[key] = {
@@ -104,6 +108,7 @@ class GeminiLLM:
                 "text": text,
                 "input_tokens": input_tokens,
                 "output_tokens": output_tokens,
+                "thinking_tokens": thinking_tokens,
             }
             with open(self.cache_path, "w", encoding="utf-8") as f:
                 json.dump(self.cache, f, ensure_ascii=False, indent=1)
@@ -112,6 +117,7 @@ class GeminiLLM:
             "text": text,
             "input_tokens": input_tokens,
             "output_tokens": output_tokens,
+            "thinking_tokens": thinking_tokens,
             "llm_seconds": seconds,
             "from_cache": False,
         }

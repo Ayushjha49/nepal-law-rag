@@ -9,7 +9,10 @@
 # Every mode returns the same shape:
 #   {"hits": [{"section_no", "piece", "score"}, ...],   the top k
 #    "all_sections": [...],                             the full section ranking (for the recall curve)
-#    "best_dense_score": float}                         best fast-search score (any mode)
+#    "best_dense_score": float,                        best fast-search score (any mode)
+#    "timings": {"search_seconds", "rerank_seconds"}}  embedding + dot product, and reranker
+
+import time
 
 import numpy as np
 
@@ -106,9 +109,12 @@ class Retriever:
         if mode in ["rerank", "rrf"] and self.reranker is None:
             raise ValueError("Mode " + mode + " needs a reranker")
 
+        start = time.time()
         scores = self.dense_scores(question)
         order = np.argsort(scores)[::-1]
+        search_seconds = time.time() - start
         best_dense_score = float(scores[order[0]])
+        rerank_seconds = 0.0
 
         if mode == "pieces":
             hits = []
@@ -127,7 +133,9 @@ class Retriever:
 
         elif mode == "rerank":
             candidates = order[:config.RERANK_CANDIDATES]
+            start = time.time()
             reranked_positions, rerank_scores = self.rerank(question, candidates)
+            rerank_seconds = time.time() - start
             hits = self.one_hit_per_section(reranked_positions, rerank_scores, top_k)
             # Only the 50 reranked pieces have a reranker order
             all_sections = sections_in_order(reranked_positions, self.pieces)
@@ -145,7 +153,9 @@ class Retriever:
 
             # List 2: reranker order of the top 50 pieces, each section once
             candidates = order[:config.RERANK_CANDIDATES]
+            start = time.time()
             reranked_positions, rerank_scores = self.rerank(question, candidates)
+            rerank_seconds = time.time() - start
             rerank_sections = sections_in_order(reranked_positions, self.pieces)
 
             fused = rrf_fuse([fast_sections, rerank_sections])
@@ -156,7 +166,9 @@ class Retriever:
             for section, fused_score in fused:
                 all_sections.append(section)
 
-        return {"hits": hits, "all_sections": all_sections, "best_dense_score": best_dense_score}
+        timings = {"search_seconds": search_seconds, "rerank_seconds": rerank_seconds}
+        return {"hits": hits, "all_sections": all_sections, "best_dense_score": best_dense_score,
+                "timings": timings}
 
 
 def load_retriever(use_reranker, reranker_name=config.RERANKER_NAME):

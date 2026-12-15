@@ -53,9 +53,12 @@ class Pipeline:
             "prompt": prompt,
             "prompt_words": len(prompt.split()),
             "retrieve_seconds": retrieve_seconds,
+            "search_seconds": result["timings"]["search_seconds"],
+            "rerank_seconds": result["timings"]["rerank_seconds"],
             "answer": None,
             "input_tokens": None,
             "output_tokens": None,
+            "thinking_tokens": None,
             "llm_seconds": None,
             "from_cache": None,
         }
@@ -66,17 +69,18 @@ class Pipeline:
         output["answer"] = reply["text"]
         output["input_tokens"] = reply["input_tokens"]
         output["output_tokens"] = reply["output_tokens"]
+        output["thinking_tokens"] = reply["thinking_tokens"]
         output["llm_seconds"] = reply["llm_seconds"]
         output["from_cache"] = reply["from_cache"]
         return output
 
 
-def load_pipeline(mode, llm_model_name=config.LLM_MODEL_NAME, dry_run=False, use_cache=True):
+def load_pipeline(mode, llm_model_name=config.LLM_MODEL_NAME, dry_run=False, use_cache=True, temperature=None):
     # Loads data, models and (unless dry run) the Gemini client
     use_reranker = ANSWER_MODES[mode]["search_mode"] in ["rerank", "rrf"]
     retriever = retrieval.load_retriever(use_reranker)
     section_by_number = corpus.section_lookup(corpus.load_sections())
     gemini = None
     if not dry_run:
-        gemini = llm.GeminiLLM(llm_model_name, use_cache=use_cache)
+        gemini = llm.GeminiLLM(llm_model_name, temperature=temperature, use_cache=use_cache)
     return Pipeline(retriever, section_by_number, gemini)

@@ -74,3 +74,109 @@ def cited_sections(answer):
                 break
             position = joiner.end()
     return found
+
+
+def percentile(values, percent):
+    # Nearest-rank percentile: sort, then take the value at position ceil(percent/100 * n).
+    # p50 of [1, 2, 3, 4] = 2nd value = 2.   p95 of 100 values = the 95th smallest.
+    if len(values) == 0:
+        return None
+    ordered = sorted(values)
+    position = (percent * len(ordered) + 99) // 100   # ceil without floats
+    if position < 1:
+        position = 1
+    return ordered[position - 1]
+
+
+def cost_per_thousand_queries(input_tokens, output_tokens, thinking_tokens, price):
+    # Average tokens per query -> dollars for 1,000 queries.
+    # price = {"input": $ per 1M tokens, "output": $ per 1M tokens}. Thinking is billed as output.
+    average_in = average(input_tokens)
+    average_out = average(output_tokens) + average(thinking_tokens)
+    cost_one_query = average_in * price["input"] / 1_000_000 + average_out * price["output"] / 1_000_000
+    return cost_one_query * 1000
+
+
+# ---------- Scoring saved answers (used by eval_answers.py and compare.py) ----------
+
+def score_answer(item):
+    # item = one saved result. For not_in_act questions, pile and cited are None.
+    refused = is_refusal(item["answer"])
+    if item["type"] == "not_in_act":
+        return {"type": item["type"], "refused": refused, "pile": None, "cited": None}
+
+    gold_list = gold_sections(item["gold"])
+    pile = recall_at_k(gold_list, item["retrieved"], len(item["retrieved"]))
+    cited = cited_sections(item["answer"])
+    in_cited = 0
+    for gold in gold_list:
+        if gold in cited:
+            in_cited = in_cited + 1
+    return {"type": item["type"], "refused": refused, "pile": pile, "cited": in_cited / len(gold_list)}
+
+
+def summarize_scores(scores):
+    # scores = list of (question id, score_answer result), in question order
+    pile_scores = []
+    cited_scores = []
+    wrong_refusals = []
+    no_answer_total = 0
+    no_answer_refused = 0
+    no_answer_answered = []
+    for qid, score in scores:
+        if score["type"] == "not_in_act":
+            no_answer_total = no_answer_total + 1
+            if score["refused"]:
+                no_answer_refused = no_answer_refused + 1
+            else:
+                no_answer_answered.append(qid)
+            continue
+        pile_scores.append(score["pile"])
+        cited_scores.append(score["cited"])
+        if score["refused"]:
+            wrong_refusals.append(qid)
+    return {
+        "answerable": len(pile_scores),
+        "in_pile": average(pile_scores),
+        "cited": average(cited_scores),
+        "wrong_refusals": wrong_refusals,
+        "no_answer_total": no_answer_total,
+        "no_answer_refused": no_answer_refused,
+        "no_answer_answered": no_answer_answered,
+    }
+
+
+def latency_and_tokens(items):
+    # items = saved results that really called Gemini (not from the cache)
+    search_times = []
+    rerank_times = []
+    llm_times = []
+    total_times = []
+    input_tokens = []
+    output_tokens = []
+    thinking_tokens = []
+    for item in items:
+        search_times.append(item["search_seconds"])
+        rerank_times.append(item["rerank_seconds"])
+        llm_times.append(item["llm_seconds"])
+        total_times.append(item["retrieve_seconds"] + item["llm_seconds"])
+        if item["input_tokens"] is not None:
+            input_tokens.append(item["input_tokens"])
+        if item["output_tokens"] is not None:
+            output_tokens.append(item["output_tokens"])
+        thinking = item.get("thinking_tokens")
+        if thinking is None:
+            thinking = 0
+        thinking_tokens.append(thinking)
+
+    seconds = {}
+    for name, values in [("fast search", search_times), ("reranker", rerank_times),
+                         ("Gemini", llm_times), ("total", total_times)]:
+        seconds[name] = {"p50": percentile(values, 50), "p95": percentile(values, 95)}
+    return {
+        "count": len(items),
+        "seconds": seconds,
+        "input_tokens": input_tokens,
+        "output_tokens": output_tokens,
+        "thinking_tokens": thinking_tokens,
+    }

@@ -116,3 +116,73 @@ def test_cited_piece_labels():
 def test_cited_number_followed_by_words_is_not_a_list():
     assert cited_sections("the nearest section is Section 5, which prohibits child labour") == {"5"}
     assert cited_sections("Section 28 covers working hours, while Section 31 covers overtime") == {"28", "31"}
+
+
+# ---------- Step 2.2: latency and cost ----------
+from metrics import percentile, cost_per_thousand_queries
+
+
+def test_percentile_by_hand():
+    assert percentile([4, 1, 3, 2], 50) == 2          # ceil(0.5 * 4) = 2nd smallest
+    assert percentile(list(range(1, 101)), 95) == 95  # 95th smallest of 1..100
+    assert percentile(list(range(1, 101)), 50) == 50
+    assert percentile([7], 95) == 7
+    assert percentile([], 50) is None
+
+
+def test_cost_smoke_test_numbers():
+    # Smoke test: 1,823 input and 44 output tokens, no thinking.
+    # One query: 1823 * 0.25 / 1M + 44 * 1.50 / 1M = 0.00045575 + 0.000066 = 0.00052175 dollars
+    # 1,000 queries: 0.52175 dollars
+    price = {"input": 0.25, "output": 1.50}
+    assert round(cost_per_thousand_queries([1823], [44], [0], price), 5) == 0.52175
+
+
+def test_cost_counts_thinking_as_output():
+    price = {"input": 0.0, "output": 1.0}
+    # 100 output + 900 thinking = 1,000 tokens at $1 per 1M = $0.001 per query -> $1 per 1,000
+    assert cost_per_thousand_queries([0], [100], [900], price) == 1.0
+
+
+# ---------- Scoring saved answers ----------
+from metrics import score_answer, summarize_scores, latency_and_tokens
+
+
+def make_item(type_name, gold, retrieved, answer):
+    return {"type": type_name, "gold": gold, "retrieved": retrieved, "answer": answer}
+
+
+def test_score_answer_multi_half_cited():
+    # Gold 113 and 114 both in the pile; only 114 cited -> pile 1.0, cited 0.5
+    item = make_item("multi", "113;114", ["165", "114", "113"], "Go to the Office [Section 114].")
+    assert score_answer(item) == {"type": "multi", "refused": False, "pile": 1.0, "cited": 0.5}
+
+
+def test_summary_counts_wrong_and_right_refusals():
+    refusal = "The provided sections of the Labour Act do not answer this question."
+    scores = [
+        ("1", score_answer(make_item("single", "31", ["31"], "1.5 times [Section 31]."))),
+        ("2", score_answer(make_item("single", "4", ["9"], refusal))),          # wrongly refused
+        ("3", score_answer(make_item("not_in_act", "", ["9"], refusal))),       # right refusal
+        ("4", score_answer(make_item("not_in_act", "", ["9"], "Yes [Section 9]."))),  # answered anyway
+    ]
+    summary = summarize_scores(scores)
+    assert summary["answerable"] == 2
+    assert summary["in_pile"] == 0.5      # (1 + 0) / 2
+    assert summary["cited"] == 0.5        # (1 + 0) / 2
+    assert summary["wrong_refusals"] == ["2"]
+    assert summary["no_answer_refused"] == 1
+    assert summary["no_answer_answered"] == ["4"]
+
+
+def test_latency_and_tokens_missing_thinking_counts_as_zero():
+    items = [
+        {"search_seconds": 0.01, "rerank_seconds": 0.5, "llm_seconds": 2.0, "retrieve_seconds": 0.6,
+         "input_tokens": 100, "output_tokens": 10, "thinking_tokens": None},
+        {"search_seconds": 0.02, "rerank_seconds": 0.7, "llm_seconds": 4.0, "retrieve_seconds": 0.8,
+         "input_tokens": 300, "output_tokens": 30},
+    ]
+    usage = latency_and_tokens(items)
+    assert usage["thinking_tokens"] == [0, 0]
+    assert usage["seconds"]["total"]["p50"] == 2.6   # smaller of 2.6 and 4.8
+    assert usage["seconds"]["Gemini"]["p95"] == 4.0

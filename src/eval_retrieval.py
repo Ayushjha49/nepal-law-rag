@@ -38,15 +38,22 @@ else:
     print("Loaded", len(questions), "questions | reranker: none")
 print("")
 
+# Warm-up: the first search is slow while the models load into memory. Not timed.
+retriever.search("warm-up question", mode, top_k=recall_k)
+
 # ---------- Mark every question ----------
 answerable = []        # questions that have gold sections
 no_answer_scores = []  # best scores of the not_in_act questions
+search_times = []      # seconds per question: embedding + dot product
+rerank_times = []      # seconds per question: reranker (0 without one)
 
 print("id | type       | recall@" + str(recall_k) + " | 1/rank | where the gold sections were | best score")
 print("-" * 80)
 
 for row in questions:
     result = retriever.search(row["question"], mode, top_k=recall_k)
+    search_times.append(result["timings"]["search_seconds"])
+    rerank_times.append(result["timings"]["rerank_seconds"])
     retrieved = []
     for hit in result["hits"]:
         retrieved.append(hit["section_no"])
@@ -132,3 +139,9 @@ print("")
 print("Best similarity score, answerable questions :", round(metrics.average(best_answerable), 3), "(average)")
 if len(no_answer_scores) > 0:
     print("Best similarity score, not_in_act questions :", round(metrics.average(no_answer_scores), 3), "(average)")
+
+print("")
+print("Latency per question (seconds, " + str(len(search_times)) + " questions, this machine):")
+print("   fast search p50:", round(metrics.percentile(search_times, 50), 4), "| p95:", round(metrics.percentile(search_times, 95), 4))
+if mode in ["rerank", "rrf"]:
+    print("   reranker    p50:", round(metrics.percentile(rerank_times, 50), 4), "| p95:", round(metrics.percentile(rerank_times, 95), 4))
