@@ -368,7 +368,7 @@ I also learned to separate faithfulness from correctness: an answer can quote th
 
 **Design choices:**
 - The cache key is (model, temperature, rules, prompt): everything that can change the answer. Changing the rules is a new experiment, so it must not reuse old answers. Temperature was missing at first; I caught it at the checkpoint, before the temperature=0 experiment in Stage 2.4 could silently reuse default-temperature answers. The cache is on by default; the noise floor run (Stage 2.4) must turn it off.
-- Run metadata (git commit, model, mode, k, date) is saved with every answer, not once per file, because a resumed run can be on a newer commit.
+- Run metadata (git commit, uncommitted changes in code/data/golden set, model, temperature, mode, k, embedding model, reranker, date) is saved with every answer, not once per file, because a resumed run can be on a newer commit. Temperature, reranker and embedding model were added at the checkpoint: the commit already fixes them, but writing them out makes each answer readable on its own.
 - The heavy libraries are imported inside the model-loading functions, so the tests run in about a second.
 
 **Interview version:**

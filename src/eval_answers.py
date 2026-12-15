@@ -46,14 +46,24 @@ def run_info():
     # Saved per answer (not once per file) because a resumed run can be on a newer commit.
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
                             cwd=config.PROJECT_DIR).stdout.strip()
-    changes = subprocess.run(["git", "status", "--porcelain", "src"], capture_output=True, text=True,
-                             cwd=config.PROJECT_DIR).stdout.strip()
+    # Uncommitted changes in code, data or the golden set mean the commit alone does not describe the run
+    changes = subprocess.run(["git", "status", "--porcelain", "src", "data", config.GOLDEN_PATH],
+                             capture_output=True, text=True, cwd=config.PROJECT_DIR).stdout.strip()
+    temperature = None
+    if system.llm is not None:
+        temperature = system.llm.temperature
+    reranker_name = None
+    if system.retriever.reranker is not None:
+        reranker_name = config.RERANKER_NAME
     return {
         "git_commit": commit,
-        "uncommitted_code_changes": changes != "",
+        "uncommitted_changes": changes != "",
         "model": llm_model_name,
+        "temperature": temperature,
         "mode": mode,
         "top_k": top_k,
+        "embed_model": config.EMBED_MODEL_NAME,
+        "reranker": reranker_name,
         "date": datetime.date.today().isoformat(),
     }
 
@@ -97,7 +107,7 @@ if dry_run:
 this_run = run_info()
 if not dry_run:
     print("Using top_k =", top_k, "| model:", llm_model_name, "| mode:", mode, "| already done:", len(results), "of", len(questions))
-    print("Code:", this_run["git_commit"], "| uncommitted changes in src:", this_run["uncommitted_code_changes"])
+    print("Code:", this_run["git_commit"], "| uncommitted changes:", this_run["uncommitted_changes"])
 
 for row in questions:
     qid = row["id"]
