@@ -367,7 +367,7 @@ I also learned to separate faithfulness from correctness: an answer can quote th
 - Not yet checked: a real Gemini call through the new `llm.py`. Everything was tested with a fake client.
 
 **Design choices:**
-- The cache key is (model, rules, prompt). Changing the rules is a new experiment, so it must not reuse old answers. The cache is on by default; the noise floor run (Stage 2.4) must turn it off.
+- The cache key is (model, temperature, rules, prompt): everything that can change the answer. Changing the rules is a new experiment, so it must not reuse old answers. Temperature was missing at first; I caught it at the checkpoint, before the temperature=0 experiment in Stage 2.4 could silently reuse default-temperature answers. The cache is on by default; the noise floor run (Stage 2.4) must turn it off.
 - Run metadata (git commit, model, mode, k, date) is saved with every answer, not once per file, because a resumed run can be on a newer commit.
 - The heavy libraries are imported inside the model-loading functions, so the tests run in about a second.
 

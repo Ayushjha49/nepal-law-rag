@@ -114,3 +114,13 @@ def test_cache_off_always_calls(tmp_path):
     gemini.ask("QUESTION: x", "rules")
     gemini.ask("QUESTION: x", "rules")
     assert client.models.calls == 2
+
+
+def test_cache_key_depends_on_temperature(tmp_path):
+    # Found at the Stage 1 checkpoint: without temperature in the key, a
+    # temperature=0 run would silently reuse answers made at the default temperature
+    cache_path = str(tmp_path / "cache.json")
+    client = FakeClient()
+    GeminiLLM("fake-model", cache_path=cache_path, client=client).ask("QUESTION: x", "rules")
+    GeminiLLM("fake-model", temperature=0.0, cache_path=cache_path, client=client).ask("QUESTION: x", "rules")
+    assert client.models.calls == 2

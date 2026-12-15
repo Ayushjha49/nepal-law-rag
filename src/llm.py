@@ -1,8 +1,9 @@
 # Calling Gemini: retries on 503 with growing waits, a response cache,
 # and timing / token counts for every call.
 #
-# The cache is a JSON file keyed by (model, rules, prompt). Asking the same
-# thing twice costs nothing the second time. Turn it off to measure noise.
+# The cache is a JSON file keyed by everything that can change the answer:
+# model, temperature, rules and prompt. Asking the same thing twice costs
+# nothing the second time. Turn it off to measure noise.
 
 import hashlib
 import json
@@ -33,16 +34,19 @@ def call_with_backoff(call, waits=config.RETRY_WAITS_SECONDS, sleep=time.sleep):
             sleep(wait)
 
 
-def cache_key(model_name, system_instruction, prompt):
-    text = model_name + "\n----\n" + system_instruction + "\n----\n" + prompt
+def cache_key(model_name, temperature, system_instruction, prompt):
+    # temperature None = Gemini's default (what every run so far used)
+    text = model_name + "\n----\ntemperature=" + str(temperature)
+    text = text + "\n----\n" + system_instruction + "\n----\n" + prompt
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 class GeminiLLM:
-    def __init__(self, model_name=config.LLM_MODEL_NAME, use_cache=True,
+    def __init__(self, model_name=config.LLM_MODEL_NAME, temperature=None, use_cache=True,
                  cache_path=config.LLM_CACHE_PATH, client=None, waits=config.RETRY_WAITS_SECONDS,
                  sleep=time.sleep):
         self.model_name = model_name
+        self.temperature = temperature
         self.use_cache = use_cache
         self.cache_path = cache_path
         self.waits = waits
@@ -59,7 +63,7 @@ class GeminiLLM:
 
     def ask(self, prompt, system_instruction):
         # Returns {"text", "input_tokens", "output_tokens", "llm_seconds", "from_cache"}
-        key = cache_key(self.model_name, system_instruction, prompt)
+        key = cache_key(self.model_name, self.temperature, system_instruction, prompt)
         if self.use_cache and key in self.cache:
             saved = self.cache[key]
             return {
@@ -75,7 +79,8 @@ class GeminiLLM:
             return self.client.models.generate_content(
                 model=self.model_name,
                 contents=prompt,
-                config=types.GenerateContentConfig(system_instruction=system_instruction),
+                config=types.GenerateContentConfig(system_instruction=system_instruction,
+                                                   temperature=self.temperature),
             )
 
         start = time.time()
@@ -95,6 +100,7 @@ class GeminiLLM:
         if self.use_cache:
             self.cache[key] = {
                 "model": self.model_name,
+                "temperature": self.temperature,
                 "text": text,
                 "input_tokens": input_tokens,
                 "output_tokens": output_tokens,
