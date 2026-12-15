@@ -293,8 +293,8 @@ The three remaining misses each have a known cause, long definitions, legal-term
 
 | Setting | In pile | Cited | Wrongly refused | No-answer refused | Avg prompt words |
 |---|---|---|---|---|---|
-| `unique` (fast search) | 0.947 | 0.947 | 3 (15, 83, 94) | 25 of 25 | 2,210 |
-| `rrf` | **0.960** | **0.960** | 2 (8, 83) | 25 of 25 | 2,271 |
+| `unique` (fast search) | 0.947 | 0.947 | 3 (15, 83, 94) | 25 of 25 | 2,211 |
+| `rrf` | **0.960** | **0.960** | 2 (8, 83) | 25 of 25 | 2,272 |
 
 **Every flipped question, read by hand:**
 - Row 15 (provident fund not deposited): refusal → **correct** answer: complain to the Office, which can order double compensation [Section 163(2)(d)].
@@ -307,7 +307,7 @@ The three remaining misses each have a known cause, long definitions, legal-term
 
 **Decision:** keep RRF as the new baseline. By the plan's rule, the end-to-end gain is only one question net, so RRF stays only if its retrieval MRR gain holds, and it does (0.766 vs 0.702). Three answers got clearly better (15, 75, 86); two got worse (8, 94).
 
-**What it costs:** about 3% more prompt words (2,271 vs 2,210), and the reranker runs on every question (timing not measured yet; planned in Stage 2).
+**What it costs:** about 3% more prompt words (2,272 vs 2,211), and the reranker runs on every question (timing not measured yet; planned in Stage 2).
 
 **What we learned:** a refusal is a *safe* failure; a wrong answer is a *harmful* one. The evaluation must tell them apart, so a faithfulness check is the next priority (Stage 2), with row 94 in the hand-check sample.
 
@@ -330,3 +330,47 @@ Things I mostly had right, but sharpened in the check questions:
 **Interview version:**
 My development numbers are optimistic because I tuned on those questions and wrote them while reading the law, so I keep a blind set written by other people and only report final numbers from it.
 I also learned to separate faithfulness from correctness: an answer can quote the law accurately and still apply the wrong rule.
+
+---
+
+## Step 9: Shared modules, tests and a regression check (Stage 1, 15 Dec 2026)
+
+**What we did:** moved every part of the pipeline into one module each, and made the scripts thin runners on top:
+
+| Module | Job |
+|---|---|
+| `config.py` | paths, model names, k values (the reranker is named here only) |
+| `corpus.py` | load pieces, sections, vectors, golden set |
+| `retrieval.py` | fast search, reranker, `rrf_fuse`, and `Retriever.search(question, mode)` for modes pieces / dense / rerank / rrf |
+| `prompting.py` | the rules text and the two prompt builders |
+| `llm.py` | Gemini call with backoff on 503, a response cache, token and time counts |
+| `metrics.py` | recall, reciprocal rank, refusal check, cited sections |
+| `pipeline.py` | `answer_question` = retrieve → prompt → LLM, with a dry-run mode |
+
+`eval_retrieval.py`, `eval_answers.py` and `answer.py` now all call these modules. Old exploration scripts moved to `src/scratch/`. 32 pytest tests use toy data and fake models, so they never download a model or call Gemini.
+
+**Why:** the RRF logic was written twice (once in each eval script), and the two scripts used different rerankers by default. That kind of drift caused the Step 3 bug. With one copy, the eval and the app cannot disagree.
+
+**How we checked that nothing changed (regression):** before touching the code, I saved the old script's per-question rankings for all three retrieval modes. Then I compared:
+
+| Check | Result |
+|---|---|
+| Retrieval rankings, fast search / rerank / RRF (top 10 and full ranking, 100 questions each) | 100 / 100 identical in every mode |
+| Retrieval printed output, fast search | identical line for line |
+| Saved Gemini runs, dry run (sections sent + prompt length per question) | rrf 100/100, unique 100/100, whole 60/60, pieces top10 60/60, pieces top5 60/60, gemini-3.5-flash 20/20 |
+| Scores recomputed from saved answers | equal to the tables above (rrf 0.960 / 2 wrong refusals / 25 of 25) |
+| `answer.py` rows 15 and 41 | same 10 sections and prompt lengths as the eval |
+
+**Problems:**
+- The regression showed that the log's average prompt lengths were cut off, not rounded (2,210.64 written as 2,210). Fixed in Step 8 above. Every per-question count was identical, so no code change caused it.
+- `eval_retrieval.py rrf` without a model name used to run MiniLM. It now runs bge-reranker-base (from `config.py`), the one every logged result used. An old command without a model name now gives a different, correct number.
+- Not yet checked: a real Gemini call through the new `llm.py`. Everything was tested with a fake client.
+
+**Design choices:**
+- The cache key is (model, rules, prompt). Changing the rules is a new experiment, so it must not reuse old answers. The cache is on by default; the noise floor run (Stage 2.4) must turn it off.
+- Run metadata (git commit, model, mode, k, date) is saved with every answer, not once per file, because a resumed run can be on a newer commit.
+- The heavy libraries are imported inside the model-loading functions, so the tests run in about a second.
+
+**Interview version:**
+I refactored the pipeline into small shared modules so the evaluation and the app run exactly the same code, and proved the refactor changed nothing by comparing all 100 per-question rankings and prompts before and after.
+The tests use fake models and a fake LLM client, so they run in a second and never touch the network.
