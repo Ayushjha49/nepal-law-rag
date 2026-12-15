@@ -1,0 +1,109 @@
+# LLM-as-judge (Stage 2.7): Gemini labels the same 25 answers with the same rubric
+# and the same information a human labeller sees. Then compare with the hand labels:
+#   python src/label_faithfulness.py agree ayush judge
+#
+# Usage:
+#   python src/judge.py [results name]       25 Gemini calls (cached, so a re-run is free)
+#
+# Writes eval/faithfulness_labels_judge.csv. The judge runs at temperature 0, so it
+# gives the same label for the same input as far as Gemini allows.
+# Bias risk: Gemini judging Gemini's own answers may be too kind. That is why it
+# is only trusted if it agrees with the hand labels (22 of 25 or more).
+
+import json
+import os
+import re
+import sys
+
+import config
+import corpus
+import llm
+import label_faithfulness as labelling
+
+JUDGE_TEMPERATURE = 0.0
+
+JUDGE_RULES = """You check answers from a legal question-answering system about the Labour Act of Nepal.
+You get: the user's question, a reference answer written by a careful human, the system's answer,
+and the full text of the sections the answer cites and of the correct (gold) sections.
+Give exactly one label from this rubric.
+
+""" + labelling.RUBRIC + """
+
+Reply in exactly this format, nothing else:
+LABEL: <one number 1-7>
+REASON: <one sentence>
+"""
+
+
+def judge_prompt(row, item, section_by_number):
+    text = "QUESTION:\n" + row["question"] + "\n\n"
+    text = text + "QUESTION TYPE: " + row["type"] + "\n\n"
+    if row["reference_answer"].strip() != "":
+        text = text + "REFERENCE ANSWER:\n" + row["reference_answer"] + "\n\n"
+    text = text + "THE SYSTEM'S ANSWER:\n" + item["answer"] + "\n\n"
+    text = text + "SECTIONS:\n\n"
+    for number, roles in labelling.sections_to_show(row, item, section_by_number):
+        section = section_by_number[number]
+        text = text + "[Section " + number + ": " + section["section_title"] + " | " + ", ".join(roles) + "]\n"
+        text = text + section["text"] + "\n\n"
+    return text
+
+
+def parse_label(reply_text):
+    # Returns (label name or None, reason)
+    match = re.search(r"LABEL:\s*([1-7])", reply_text)
+    reason = ""
+    reason_match = re.search(r"REASON:\s*(.+)", reply_text)
+    if reason_match is not None:
+        reason = reason_match.group(1).strip()
+    if match is None:
+        return None, reply_text.strip()
+    return labelling.LABELS[match.group(1)], reason
+
+
+def main():
+    results_name = labelling.BASELINE_NAME
+    if len(sys.argv) > 1:
+        results_name = sys.argv[1]
+    questions = corpus.load_golden_set()
+    row_by_id = {}
+    for row in questions:
+        row_by_id[row["id"]] = row
+    with open(os.path.join(config.EVAL_DIR, results_name + ".json"), "r", encoding="utf-8") as f:
+        results = json.load(f)
+    section_by_number = corpus.section_lookup(corpus.load_sections())
+    judge_llm = llm.GeminiLLM(config.LLM_MODEL_NAME, temperature=JUDGE_TEMPERATURE)
+
+    order = labelling.sample_ids(questions)
+    labels = labelling.load_labels("judge")
+    print("Judge:", config.LLM_MODEL_NAME, "| temperature", JUDGE_TEMPERATURE, "| done:", len(labels), "of", len(order))
+
+    for qid in order:
+        if qid in labels:
+            continue
+        prompt = judge_prompt(row_by_id[qid], results[qid], section_by_number)
+        try:
+            reply = judge_llm.ask(prompt, JUDGE_RULES)
+        except Exception as error:
+            print("")
+            print("Stopped at question", qid, "because the LLM call failed:")
+            print(error)
+            print("Run the same command again later, and it will continue from here.")
+            break
+        label, reason = parse_label(reply["text"])
+        if label is None:
+            print("   question", qid, ": could not read a label from the reply; not saved")
+            print("   reply:", reason[:200])
+            continue
+        labels[qid] = {"id": qid, "type": row_by_id[qid]["type"], "label": label, "note": reason}
+        labelling.save_labels("judge", labels, order)
+        print("judged question", qid, "->", label)
+
+    print("")
+    print("Saved", len(labels), "of", len(order), "judge labels")
+    if len(labels) == len(order):
+        labelling.print_label_summary(labels)
+
+
+if __name__ == "__main__":
+    main()
