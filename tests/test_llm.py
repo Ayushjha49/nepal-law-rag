@@ -1,0 +1,116 @@
+# Tests for llm.py with a fake Gemini client. No network, no API key.
+
+import pytest
+
+from llm import call_with_backoff, GeminiLLM
+
+
+class FakeUsage:
+    prompt_token_count = 120
+    candidates_token_count = 30
+
+
+class FakeResponse:
+    def __init__(self, text):
+        self.text = text
+        self.usage_metadata = FakeUsage()
+
+
+class FakeModels:
+    # Fails with the given errors first, then answers
+    def __init__(self, errors):
+        self.errors = list(errors)
+        self.calls = 0
+
+    def generate_content(self, model, contents, config):
+        self.calls = self.calls + 1
+        if len(self.errors) > 0:
+            raise Exception(self.errors.pop(0))
+        return FakeResponse("Answer [Section 31].")
+
+
+class FakeClient:
+    def __init__(self, errors=()):
+        self.models = FakeModels(errors)
+
+
+def test_backoff_fails_twice_with_503_then_succeeds():
+    waits_used = []
+    attempts = []
+
+    def flaky():
+        attempts.append(1)
+        if len(attempts) <= 2:
+            raise Exception("503 UNAVAILABLE: model overloaded")
+        return "ok"
+
+    assert call_with_backoff(flaky, [60, 120, 240, 480], waits_used.append) == "ok"
+    assert len(attempts) == 3
+    assert waits_used == [60, 120]   # 1 minute, then 2 minutes
+
+
+def test_backoff_stops_at_once_on_429():
+    waits_used = []
+
+    def out_of_quota():
+        raise Exception("429 RESOURCE_EXHAUSTED")
+
+    with pytest.raises(Exception, match="429"):
+        call_with_backoff(out_of_quota, [60, 120], waits_used.append)
+    assert waits_used == []
+
+
+def test_backoff_gives_up_after_all_waits():
+    waits_used = []
+
+    def always_busy():
+        raise Exception("503")
+
+    with pytest.raises(Exception, match="503"):
+        call_with_backoff(always_busy, [60, 120, 240, 480], waits_used.append)
+    assert waits_used == [60, 120, 240, 480]
+
+
+def test_ask_returns_text_and_tokens(tmp_path):
+    client = FakeClient(errors=["503 UNAVAILABLE"])
+    gemini = GeminiLLM("fake-model", cache_path=str(tmp_path / "cache.json"),
+                       client=client, waits=[1], sleep=lambda seconds: None)
+    reply = gemini.ask("QUESTION: x", "rules")
+    assert reply["text"] == "Answer [Section 31]."
+    assert reply["input_tokens"] == 120
+    assert reply["output_tokens"] == 30
+    assert reply["from_cache"] is False
+    assert client.models.calls == 2
+
+
+def test_cache_second_ask_costs_no_call_and_survives_restart(tmp_path):
+    cache_path = str(tmp_path / "cache.json")
+    client = FakeClient()
+    gemini = GeminiLLM("fake-model", cache_path=cache_path, client=client)
+    gemini.ask("QUESTION: x", "rules")
+    second = gemini.ask("QUESTION: x", "rules")
+    assert second["from_cache"] is True
+    assert client.models.calls == 1
+
+    # A new object reads the saved cache file
+    client_2 = FakeClient()
+    gemini_2 = GeminiLLM("fake-model", cache_path=cache_path, client=client_2)
+    assert gemini_2.ask("QUESTION: x", "rules")["text"] == "Answer [Section 31]."
+    assert client_2.models.calls == 0
+
+
+def test_cache_key_depends_on_model_rules_and_prompt(tmp_path):
+    client = FakeClient()
+    gemini = GeminiLLM("fake-model", cache_path=str(tmp_path / "cache.json"), client=client)
+    gemini.ask("QUESTION: x", "rules")
+    gemini.ask("QUESTION: y", "rules")
+    gemini.ask("QUESTION: x", "other rules")
+    assert client.models.calls == 3
+
+
+def test_cache_off_always_calls(tmp_path):
+    client = FakeClient()
+    gemini = GeminiLLM("fake-model", use_cache=False, cache_path=str(tmp_path / "c.json"), client=client)
+    gemini.ask("QUESTION: x", "rules")
+    gemini.ask("QUESTION: x", "rules")
+    assert client.models.calls == 2

@@ -1,0 +1,122 @@
+# Calling Gemini: retries on 503 with growing waits, a response cache,
+# and timing / token counts for every call.
+#
+# The cache is a JSON file keyed by (model, rules, prompt). Asking the same
+# thing twice costs nothing the second time. Turn it off to measure noise.
+
+import hashlib
+import json
+import os
+import time
+
+import config
+
+
+def is_server_busy(error):
+    text = str(error)
+    return "503" in text or "UNAVAILABLE" in text
+
+
+def call_with_backoff(call, waits=config.RETRY_WAITS_SECONDS, sleep=time.sleep):
+    # Try call(). On a 503 wait 1, 2, 4, 8 minutes between tries, then give up.
+    # Any other error (for example 429, quota used up) is raised at once,
+    # because waiting a few minutes cannot fix it.
+    for attempt in range(len(waits) + 1):
+        try:
+            return call()
+        except Exception as error:
+            last_try = attempt == len(waits)
+            if not is_server_busy(error) or last_try:
+                raise error
+            wait = waits[attempt]
+            print("   server busy, waiting", wait // 60, "minute(s), then trying again")
+            sleep(wait)
+
+
+def cache_key(model_name, system_instruction, prompt):
+    text = model_name + "\n----\n" + system_instruction + "\n----\n" + prompt
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+class GeminiLLM:
+    def __init__(self, model_name=config.LLM_MODEL_NAME, use_cache=True,
+                 cache_path=config.LLM_CACHE_PATH, client=None, waits=config.RETRY_WAITS_SECONDS,
+                 sleep=time.sleep):
+        self.model_name = model_name
+        self.use_cache = use_cache
+        self.cache_path = cache_path
+        self.waits = waits
+        self.sleep = sleep
+
+        if client is None:
+            client = make_gemini_client()
+        self.client = client
+
+        self.cache = {}
+        if use_cache and os.path.exists(cache_path):
+            with open(cache_path, "r", encoding="utf-8") as f:
+                self.cache = json.load(f)
+
+    def ask(self, prompt, system_instruction):
+        # Returns {"text", "input_tokens", "output_tokens", "llm_seconds", "from_cache"}
+        key = cache_key(self.model_name, system_instruction, prompt)
+        if self.use_cache and key in self.cache:
+            saved = self.cache[key]
+            return {
+                "text": saved["text"],
+                "input_tokens": saved["input_tokens"],
+                "output_tokens": saved["output_tokens"],
+                "llm_seconds": 0.0,
+                "from_cache": True,
+            }
+
+        def one_call():
+            from google.genai import types
+            return self.client.models.generate_content(
+                model=self.model_name,
+                contents=prompt,
+                config=types.GenerateContentConfig(system_instruction=system_instruction),
+            )
+
+        start = time.time()
+        response = call_with_backoff(one_call, self.waits, self.sleep)
+        seconds = time.time() - start
+
+        text = response.text
+        if text is None:
+            text = ""
+        input_tokens = None
+        output_tokens = None
+        usage = getattr(response, "usage_metadata", None)
+        if usage is not None:
+            input_tokens = usage.prompt_token_count
+            output_tokens = usage.candidates_token_count
+
+        if self.use_cache:
+            self.cache[key] = {
+                "model": self.model_name,
+                "text": text,
+                "input_tokens": input_tokens,
+                "output_tokens": output_tokens,
+            }
+            with open(self.cache_path, "w", encoding="utf-8") as f:
+                json.dump(self.cache, f, ensure_ascii=False, indent=1)
+
+        return {
+            "text": text,
+            "input_tokens": input_tokens,
+            "output_tokens": output_tokens,
+            "llm_seconds": seconds,
+            "from_cache": False,
+        }
+
+
+def make_gemini_client():
+    # The key is read from .env and never printed
+    from dotenv import load_dotenv
+    from google import genai
+    load_dotenv(os.path.join(config.PROJECT_DIR, ".env"))
+    api_key = os.getenv("GEMINI_API_KEY")
+    if api_key is None:
+        raise SystemExit("No key found. Check your .env file.")
+    return genai.Client(api_key=api_key)
