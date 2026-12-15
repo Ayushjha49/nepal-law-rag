@@ -403,3 +403,34 @@ The tests use fake models and a fake LLM client, so they run in a second and nev
 **Interview version:**
 Before fixing the citation parser, I collected every real citation format from 400 saved answers and wrote tests from them, including a trap where sub-section numbers look like section numbers.
 I predicted the fix would change no current scores and confirmed it by re-scoring the saved answers for free.
+
+---
+
+## Step 11: Latency, tokens, cost and a scoreboard (Stage 2.2–2.3, 15 Dec 2026)
+
+**What we did:**
+- The fast search, the reranker and Gemini are now timed separately for every question, with p50 and p95. p50 is the typical question; p95 is a slow one (only 5 in 100 are slower).
+- Every answer saves its input, output and **thinking** tokens. Google bills thinking tokens as output, so leaving them out would under-count the cost.
+- Cost per 1,000 questions uses the published paid price for `gemini-3.1-flash-lite` (standard tier): $0.25 per 1M input tokens, $1.50 per 1M output tokens (Gemini API pricing page, checked 15 Dec 2026). We use the free tier, so this is what the same traffic *would* cost.
+- `src/compare.py A B`: one standard table, plus every question whose outcome flipped and how many answer texts changed at all. Scoring moved into `metrics.py`, so `eval_answers.py` and `compare.py` cannot score differently (both checked: output identical on all saved files).
+- `eval_answers.py` options: `cache=off`, `temperature=0`, `tag=name` (writes to a separate file, so a re-run does not just "resume" the finished one).
+
+**Worked example (cost):** the smoke test used 1,823 input and 44 output tokens.
+One question: 1,823 × $0.25 / 1M + 44 × $1.50 / 1M = $0.000456 + $0.000066 = $0.000522. So 1,000 questions ≈ **$0.52**. Real numbers come from the 100-question rerun.
+
+**Retrieval latency (100 questions, this Mac, models on the Apple GPU, measured with nothing else running):**
+
+| Part | p50 | p95 |
+|---|---|---|
+| Fast search (embed question + dot product with 547 vectors) | 0.016 s | 0.019 s |
+| Reranker (bge-reranker-base on 50 pieces) | 3.57 s | 4.80 s |
+
+**What it showed:** the reranker is about 99% of retrieval time. It reads 50 (question, piece) pairs of up to 512 tokens each through a 278M-parameter model, while the fast search is one small embedding and a matrix product. A first run while other jobs shared the machine gave a similar 3.6 s, so this is not noise.
+
+**Problem:** the RRF gain (one question net, MRR 0.70 → 0.77) costs about 3.5 s per question. Whether that is worth it depends on the Gemini time (measured in 2.4) and on what users accept.
+
+**Not fixed yet, on purpose:** fewer candidates (50 → 20), a shorter input limit, or a smaller reranker would each be a separate experiment with before/after recall, run later.
+
+**Interview version:**
+I timed each stage separately and found the cross-encoder reranker took about 3.5 seconds per query, almost all of retrieval time, versus 16 ms for the embedding search.
+That turned "add a reranker" from a free accuracy win into a measured trade-off between one extra correct answer per hundred and latency.
