@@ -434,3 +434,50 @@ One question: 1,823 × $0.25 / 1M + 44 × $1.50 / 1M = $0.000456 + $0.000066 = $
 **Interview version:**
 I timed each stage separately and found the cross-encoder reranker took about 3.5 seconds per query, almost all of retrieval time, versus 16 ms for the embedding search.
 That turned "add a reranker" from a free accuracy win into a measured trade-off between one extra correct answer per hundred and latency.
+
+---
+
+## Step 12: Faithfulness hand labels and labeller agreement (Stage 2.5–2.6, 17 Dec 2026)
+
+**What we did:**
+- `src/label_faithfulness.py` shows each answer next to the question, the reference answer and the full text of the cited and gold sections. The labeller picks one of 7 rubric labels and writes a short note.
+- Sample of 25 answers from the `rrf` baseline: 7 past failures (8, 15, 37, 75, 83, 86, 94) plus a seeded random sample of 10 single, 3 multi and 5 not_in_act. The seed keeps the sample the same every time.
+- Two people labelled the same 25 answers separately, then `label_faithfulness.py agree` compared them.
+
+**Why:** "cited" and "in pile" only check section numbers. Row 94 scored full marks while giving a misleading answer. A faithfulness label checks what the answer actually *says*.
+
+**Final labels (`eval/faithfulness_labels_ayush.csv`):**
+
+| Label | Count | Rows |
+|---|---|---|
+| Correct & supported | 12 | 15, 75, 96, 47, 78, 67, 71, 89, 42, 70, 87, 50 |
+| Partly correct | 5 | 3, 37, 39, 48, 86 |
+| Faithful but wrong | 1 | 94 |
+| Unsupported claim / Wrong | 0 | – |
+| Correct refusal | 5 | 56, 91, 84, 68, 88 |
+| Wrong refusal | 2 | 8, 83 |
+
+| Metric | Value |
+|---|---|
+| Faithfulness (Correct & supported among answered) | **12 / 18 = 67%** |
+| Harmful (Unsupported, Wrong, Faithful but wrong) | **1 / 25** (row 94) |
+| not_in_act refused correctly | 5 / 5 |
+| Agreement between labellers, exact label | 23 / 25 (20 / 22 on rows where the second labeller was fully blind) |
+| Agreement on harmful vs not harmful | 25 / 25 |
+
+**What the numbers mean:**
+- Every "Partly correct" answer is true and cited, just incomplete. Only one answer in 25 could mislead someone (row 94), and both labellers caught it.
+- 23 of 25 is good agreement for a 7-label rubric. In 2.7 the judge needs 22 of 25, so it only has to come close to how well two humans agree.
+
+**Problem 1: the rubric was ambiguous.** Both disagreements (rows 3 and 37) asked the same thing: is an answer complete if it answers the question, or only if it covers everything in the reference answer? Row 37 asks about *careless* damage. The reference also gives dismissal for *intentional* damage (131(4)(e)). Row 3 opens with the exception ("may cause overtime if…") and never states the general rule that overtime cannot be forced (29(1)).
+**Fix:** a written rule, now in the rubric and so also in the judge prompt: a missing part is judged **against the reference answer**. Rows 3 and 37 are Partly correct.
+
+**Problem 2: one labeller was not consistent.** Row 86 was first labelled Correct & supported, although it misses the Office's 21-day limit and the receipt from the reference. Rows 39 and 48 have the same kind of gap and were labelled Partly correct. **Fix:** row 86 was relabelled Partly correct. A clear rule is what keeps one labeller consistent across 25 answers, not only two labellers with each other.
+
+**Note: faithfulness is conservative.** Some reference answers include neighbouring rules the user did not directly ask about: intentional damage in row 37, the arson exception in row 39, who pays the premiums in row 48. Under the reference rule, leaving these out costs points. If completeness were judged against the question only, faithfulness would be 14 / 18 = 78% instead of 67%. We report the stricter number.
+
+**Kept as a record:** the blind second labels (`eval/faithfulness_labels_second.csv`) were not changed after the comparison, so the 23 / 25 agreement stays checkable.
+
+**Interview version:**
+I hand-labelled 25 answers with a 7-label faithfulness rubric. A second labeller agreed on 23 of 25 labels and on every harmful vs safe call, and only one answer in 25 was misleading.
+Both disagreements came from one unclear rule (complete against the question or against the reference?). I wrote the rule down, so the numbers are repeatable and the LLM judge uses the same standard.
