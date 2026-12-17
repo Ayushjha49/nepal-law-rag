@@ -91,3 +91,19 @@ def test_final_labels_code_beats_judge_and_mixed_goes_to_human():
     assert labels["31"]["label"] == "Correct & supported"
     assert "94" not in labels and for_human == ["94"]
     assert not_judged == ["50"]
+
+
+def test_spot_check_sample_is_real_answers_outside_the_25():
+    import json, os
+    import config, metrics
+    from label_faithfulness import spot_ids, label_by_code, BASELINE_NAME
+    questions = corpus.load_golden_set()
+    with open(os.path.join(config.EVAL_DIR, BASELINE_NAME + ".json"), "r", encoding="utf-8") as f:
+        results = json.load(f)
+    ids = spot_ids(questions, results)
+    assert ids == spot_ids(questions, results)      # same every time (seeded)
+    assert len(ids) == 10 and len(set(ids)) == 10
+    for qid in ids:
+        assert qid not in sample_ids(questions)
+        assert label_by_code(results[qid]) is None
+        assert not metrics.is_mixed(results[qid]["answer"])

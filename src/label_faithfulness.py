@@ -5,6 +5,11 @@
 #       Shows one answer at a time: question, reference answer, the answer, the text of the
 #       sections it cites and of the gold sections. You type a label 1-7 and a short note.
 #       Saves after every answer to eval/faithfulness_labels_<labeller>.csv; stops and resumes.
+#   python src/label_faithfulness.py spot <labeller> [results name]
+#       Per-stage spot check of the judge: the same screen for 10 REAL answers (no refusals,
+#       no mixed answers, none of the 25 validation answers), picked at random with a fixed
+#       seed. The judge's label is never shown. Then compare with the judge's whole-run file:
+#       python src/label_faithfulness.py agree <labeller> judge_v2_<run without "answers_">
 #   python src/label_faithfulness.py agree <labeller A> <labeller B>
 #       Agreement between two label files, and every answer where they differ.
 #
@@ -26,6 +31,8 @@ BASELINE_NAME = "answers_gemini-3.1-flash-lite_top10_rrf"
 FIXED_IDS = ["8", "15", "37", "75", "83", "86", "94"]   # past failures (plan, Stage 2.6)
 RANDOM_COUNTS = {"multi": 3, "not_in_act": 5, "single": 10}
 SEED = 2026
+SPOT_COUNT = 10
+SPOT_SEED = 20261217   # Stage 2 spot check
 
 LABELS = {
     "1": "Correct & supported",
@@ -73,6 +80,21 @@ def sample_ids(questions):
         for qid in picked:
             chosen.append(qid)
     return chosen
+
+
+def spot_ids(questions, results):
+    # 10 real answers for the judge spot check: not a clean refusal (labelled by code),
+    # not mixed (a human reads those anyway), not one of the 25 validation answers.
+    excluded = sample_ids(questions)
+    pool = []
+    for row in questions:
+        qid = row["id"]
+        if qid not in results or qid in excluded:
+            continue
+        if label_by_code(results[qid]) is not None or metrics.is_mixed(results[qid]["answer"]):
+            continue
+        pool.append(qid)
+    return random.Random(SPOT_SEED).sample(pool, SPOT_COUNT)
 
 
 def labels_path(labeller):
@@ -146,7 +168,7 @@ def show_answer(row, item, section_by_number):
         show_wrapped(section["text"])
 
 
-def label_mode(labeller, results_name):
+def label_mode(labeller, results_name, spot=False):
     questions = corpus.load_golden_set()
     row_by_id = {}
     for row in questions:
@@ -155,7 +177,10 @@ def label_mode(labeller, results_name):
         results = json.load(f)
     section_by_number = corpus.section_lookup(corpus.load_sections())
 
-    order = sample_ids(questions)
+    if spot:
+        order = spot_ids(questions, results)
+    else:
+        order = sample_ids(questions)
     labels = load_labels(labeller)
     print(RUBRIC)
     print("")
@@ -292,10 +317,16 @@ def main():
         if len(sys.argv) > 3:
             name = sys.argv[3]
         label_mode(sys.argv[2], name)
+    elif len(sys.argv) >= 3 and sys.argv[1] == "spot":
+        name = BASELINE_NAME
+        if len(sys.argv) > 3:
+            name = sys.argv[3]
+        label_mode(sys.argv[2], name, spot=True)
     elif len(sys.argv) >= 4 and sys.argv[1] == "agree":
         agree_mode(sys.argv[2], sys.argv[3])
     else:
         print("Usage: python src/label_faithfulness.py label <labeller> [results name]")
+        print("       python src/label_faithfulness.py spot <labeller> [results name]")
         print("       python src/label_faithfulness.py agree <labeller A> <labeller B>")
 
 
