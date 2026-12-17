@@ -2,7 +2,7 @@
 
 import pytest
 
-from llm import call_with_backoff, GeminiLLM
+from llm import call_with_backoff, is_daily_quota, is_rate_limited, GeminiLLM
 
 
 class FakeUsage:
@@ -72,6 +72,39 @@ def test_backoff_waits_once_on_per_minute_429():
 
     assert call_with_backoff(too_fast_once, [60, 120], waits_used.append, rate_limit_wait=60) == "ok"
     assert waits_used == [60]
+
+
+# A real per-minute 429 from the first judge run (17 Dec 2026), kept word for word
+REAL_PER_MINUTE_429 = (
+    "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota ... "
+    "Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, "
+    "limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit "
+    "exceeded on Free Tier ...', 'status': 'RESOURCE_EXHAUSTED', 'details': [... {'@type': "
+    "'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaId': "
+    "'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaValue': '15'}]}, {'@type': "
+    "'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '59s'}]}}"
+)
+
+
+def test_real_per_minute_429_is_classified_as_per_minute():
+    error = Exception(REAL_PER_MINUTE_429)
+    assert is_rate_limited(error)
+    assert not is_daily_quota(error)
+
+
+def test_real_per_minute_429_is_retried_after_60_seconds():
+    waits_used = []
+    attempts = []
+
+    def too_fast_once():
+        attempts.append(1)
+        if len(attempts) == 1:
+            raise Exception(REAL_PER_MINUTE_429)
+        return "ok"
+
+    assert call_with_backoff(too_fast_once, [60, 120], waits_used.append, rate_limit_wait=60) == "ok"
+    assert len(attempts) == 2
+    assert waits_used == [60]   # Gemini asked for 59 s; 60 s is enough
 
 
 def test_backoff_stops_on_second_429():
