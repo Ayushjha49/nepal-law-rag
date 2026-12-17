@@ -639,3 +639,46 @@ Independently of the judge, I flag every answer that does not cite the gold sect
 **First interview version (before the clean run):**
 My Gemini judge matched my hand labels on 22 of 25 and on every harmful call, but it erred in the strict direction and once invented a claim about the reference answer.
 I then found my rubric used three of the test answers as examples, so the honest number on unseen answers was 19 of 22, and I did not adopt the judge on a contaminated test.
+
+---
+
+## Step 15: The judge on a whole run, and a failure on unseen answers (Stage 2 exit, 17 Dec 2026)
+
+**What we did:** `judge.py <run> all` judges every answer in a results file and saves to `faithfulness_labels_judge_v2_<run>.csv`. `compare.py` reads that file and prints faithfulness and harmful answers. We ran it on the `rrf` baseline: 100 answers, 75 new Gemini calls, with the 25 validation answers reused from the cache.
+
+**Problem: a failure the validation could not show.** Ayush read the results and found the judge had labelled **7 of the 27 clean refusals** as answers: rows 10, 29, 34, 35, 44 and 60 as Correct & supported, and row 64 as Partly correct. All 7 are proper refusals: the refusal sentence first, then a "nearest section" pointer. All 7 are no-answer questions, and **none is in the 25-answer validation sample**. The judge's own reasons show it saw they were refusals ("correctly identifies that the Act does not specify…") and still chose label 1. The 7 refusals in the validation sample all had short pointers. These 7 describe the nearest section at more length, and the judge treated that description as an answer.
+
+**Lesson:** the validation passed (24 / 25), but its refusals were easy ones. A judge is validated only for the kinds of answer its sample contains. This is the first failure found on unseen answers, so it is a real test result, not tuning.
+
+**Fix (Ayush's proposal):** label refusals **by code**, not by the judge. The judge prompt stays frozen.
+- A clean refusal has the refusal sentence in its first line (`metrics.is_mixed` is False). It is labelled Correct refusal on a no-answer question, and Wrong refusal when the question has a gold section. (`label_faithfulness.label_by_code`)
+- A mixed answer (answers, then refuses) goes to a human, never to the judge, and is left out of the faithfulness count until a human labels it.
+- Only real answers go to the judge. `judge.py ... all` no longer sends refusals or mixed answers, so future runs also cost fewer calls.
+- `label_faithfulness.final_labels` combines the code labels and the judge labels. `compare.py` uses it, so there is one rule in one place.
+- The raw judge file is kept exactly as the judge wrote it, as the record of the failure. The code labels are applied when scoring.
+
+**Known gap:** code checks that the refusal sentence comes first. It does not check that the "nearest section" line after it is accurate (for example, row 44 summarises 131(4)(h)). A wrong pointer inside a refusal would not be caught.
+
+**Re-scored from the saved labels (no new Gemini calls; checked with a fake model that fails if any call is attempted):**
+
+| Baseline `rrf`, 100 questions | Judge alone | Judge + refusals by code |
+|---|---|---|
+| Correct & supported | 61 | **55** |
+| Partly correct | 18 | **17** |
+| Faithful but wrong (harmful) | 1 (94) | **1 (94)** |
+| Correct refusal | 18 | **25** |
+| Wrong refusal | 2 (8, 83) | **2 (8, 83)** |
+| Faithfulness (Correct & supported among answered) | 61 / 80 | **55 / 73 = 75%** |
+
+The 25 validation rows keep exactly their validated v2 labels (25 / 25).
+
+**Reading the 75%:**
+- All 17 "Partly correct" answers are true and cited, but miss something the reference answer gives (rows 1, 3, 20, 21, 24, 32, 37, 38, 39, 48, 66, 67, 77, 81, 82, 85, 86). The rule judges missing parts against the reference, and the judge was a little stricter than the hand labels on the sample (11 vs 12 of 18). So 75% is a conservative number.
+- **Harmful: 1 in 100** (row 94), the same answer the review flag sends to a human.
+- Hand labels on the 25-answer sample gave 12 / 18 = 67%. That sample over-represents past failures, so the full-run number is higher.
+
+**Still open for the Stage 2 exit:** the first spot check of 10 judged answers. It should include some real answers, not refusals, since refusals are now labelled by code.
+
+**Interview version:**
+On the full run, my validated LLM judge labelled 7 of 27 refusals as answers, a case its 25-answer validation never contained, so I moved refusals to a deterministic rule in code and kept the judge frozen for real answers.
+Re-scored from saved labels at no cost, the baseline is 75% fully correct and supported, with 1 harmful answer in 100.

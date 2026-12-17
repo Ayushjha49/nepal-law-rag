@@ -206,6 +206,42 @@ def label_summary(labels):
     }
 
 
+def label_by_code(item):
+    # A clean refusal (the refusal sentence in its first line) is labelled by code, not by the
+    # judge: on 17 Dec the judge labelled 7 of 27 clean refusals as answers (rows 10, 29, 34,
+    # 35, 44, 60, 64). Returns None when the answer must be judged (or read by a human).
+    # Limit: the "nearest section" line after the refusal sentence is not checked.
+    answer = item["answer"]
+    if metrics.is_refusal(answer) and not metrics.is_mixed(answer):
+        if item["type"] == "not_in_act":
+            return "Correct refusal"
+        return "Wrong refusal"
+    return None
+
+
+def final_labels(results, judged, ids):
+    # Combines code labels and judge labels for a whole run.
+    # Returns (labels, for_human, not_judged):
+    #   labels     : {id: {"label", "note"}} for clean refusals (by code) and judged real answers
+    #   for_human  : mixed answers (answers, then refuses): never left to the judge
+    #   not_judged : real answers the judge has not labelled yet
+    labels = {}
+    for_human = []
+    not_judged = []
+    for qid in ids:
+        item = results[qid]
+        code_label = label_by_code(item)
+        if code_label is not None:
+            labels[qid] = {"label": code_label, "note": "by code (clean refusal)"}
+        elif metrics.is_mixed(item["answer"]):
+            for_human.append(qid)
+        elif qid in judged:
+            labels[qid] = judged[qid]
+        else:
+            not_judged.append(qid)
+    return labels, for_human, not_judged
+
+
 def print_label_summary(labels):
     summary = label_summary(labels)
     print("")

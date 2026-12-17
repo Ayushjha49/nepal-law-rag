@@ -50,3 +50,44 @@ def test_label_summary_counts_faithfulness_and_harmful():
     assert summary["answered"] == 3          # 5 minus the two refusals
     assert summary["correct"] == 1           # faithfulness 1 of 3
     assert summary["harmful_ids"] == ["3"]
+
+
+# ---------- Refusals labelled by code (17 Dec: the judge mislabelled 7 of 27 clean refusals) ----------
+
+ROW_10_REFUSAL = ("The provided sections of the Labour Act do not answer this question. The nearest section is "
+                  "Section 5, which prohibits the employment of children in any manner contrary to the law.\n\n"
+                  "This is information, not legal advice.")
+MIXED = ("An employer includes a labour provider [Section 2(m)].\n\n"
+         "The provided sections of the Labour Act do not answer this question.")
+
+
+def test_clean_refusal_labelled_by_code():
+    from label_faithfulness import label_by_code
+    assert label_by_code({"type": "not_in_act", "answer": ROW_10_REFUSAL}) == "Correct refusal"
+    assert label_by_code({"type": "single", "answer": ROW_10_REFUSAL}) == "Wrong refusal"
+
+
+def test_real_and_mixed_answers_not_labelled_by_code():
+    from label_faithfulness import label_by_code
+    assert label_by_code({"type": "single", "answer": "1.5 times [Section 31]."}) is None
+    assert label_by_code({"type": "single", "answer": MIXED}) is None
+
+
+def test_final_labels_code_beats_judge_and_mixed_goes_to_human():
+    from label_faithfulness import final_labels
+    results = {
+        "10": {"type": "not_in_act", "answer": ROW_10_REFUSAL},
+        "31": {"type": "single", "answer": "1.5 times [Section 31]."},
+        "94": {"type": "single", "answer": MIXED},
+        "50": {"type": "single", "answer": "Deemed accepted [Section 141]."},
+    }
+    judged = {
+        "10": {"label": "Correct & supported", "note": "judge"},   # the 17 Dec mistake
+        "31": {"label": "Correct & supported", "note": "judge"},
+        "94": {"label": "Partly correct", "note": "judge"},
+    }
+    labels, for_human, not_judged = final_labels(results, judged, ["10", "31", "94", "50"])
+    assert labels["10"]["label"] == "Correct refusal"
+    assert labels["31"]["label"] == "Correct & supported"
+    assert "94" not in labels and for_human == ["94"]
+    assert not_judged == ["50"]

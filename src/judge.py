@@ -4,9 +4,11 @@
 #
 # Usage:
 #   python src/judge.py <results name> all
-#       Whole-run mode: judges EVERY answer in that results file (one Gemini call each,
-#       cached, resumes where it stopped). Writes faithfulness_labels_judge_v2_<run>.csv,
-#       which compare.py reads to print faithfulness and harmful answers for that run.
+#       Whole-run mode: judges every REAL answer in that results file (one Gemini call each,
+#       cached, resumes where it stopped). Clean refusals are labelled by code instead
+#       (label_faithfulness.label_by_code) and mixed answers go to a human, so neither is sent.
+#       Writes faithfulness_labels_judge_v2_<run>.csv; compare.py combines it with the code
+#       labels (final_labels) to print faithfulness and harmful answers for that run.
 #   python src/judge.py [results name] [tag=name]   the 25-answer sample (validation)
 #       tag=clean  writes to faithfulness_labels_judge_clean.csv, so a new run does not
 #                  "resume" (skip) the answers an older run already labelled.
@@ -32,6 +34,7 @@ import time
 import config
 import corpus
 import llm
+import metrics
 import label_faithfulness as labelling
 
 JUDGE_TEMPERATURE = 0.0
@@ -133,6 +136,12 @@ def main():
     for qid in order:
         if qid in labels:
             continue
+        if whole_run:
+            if labelling.label_by_code(results[qid]) is not None:
+                continue   # clean refusal: labelled by code when scoring
+            if metrics.is_mixed(results[qid]["answer"]):
+                print("   question", qid, ": answers and then refuses; for a human, not the judge")
+                continue
         prompt = judge_prompt(row_by_id[qid], results[qid], section_by_number)
         try:
             reply = judge_llm.ask(prompt, JUDGE_RULES)
@@ -154,9 +163,22 @@ def main():
         print("judged question", qid, "->", label)
 
     print("")
+    if whole_run:
+        final, for_human, not_judged = labelling.final_labels(results, labels, order)
+        by_code = 0
+        for qid in order:
+            if labelling.label_by_code(results[qid]) is not None:
+                by_code = by_code + 1
+        print("Refusals labelled by code:", by_code, "| for a human:", for_human,
+              "| real answers judged:", len(order) - by_code - len(for_human) - len(not_judged),
+              "| not judged yet:", len(not_judged))
+        if len(not_judged) == 0:
+            labelling.print_label_summary(final)
+        return
     print("Saved", len(labels), "of", len(order), "judge labels")
     if len(labels) == len(order):
         labelling.print_label_summary(labels)
+
 
 
 if __name__ == "__main__":

@@ -1,0 +1,101 @@
+id,type,label,note
+1,single,Partly correct,"The system's answer is correct but fails to mention the exception for managerial-level employees, which is included in the reference answer and the gold section."
+2,single,Correct & supported,The system's answer correctly identifies the thirty-day notice requirement and includes the necessary exception for misconduct as specified in the reference answer and the cited section.
+3,multi,Partly correct,"The system's answer is correct and supported, but it fails to mention the exception regarding managerial level employees provided in Section 31(2), which is included in the reference answer."
+4,single,Correct & supported,The system's answer correctly identifies the 1.5 times remuneration rate for overtime work by part-time employees and accurately cites the relevant section of the Labour Act.
+5,single,Correct & supported,"The system's answer correctly states the rule and cites the appropriate section, matching the reference answer."
+6,single,Correct & supported,The system's answer correctly identifies the compensation required by Section 144(2) and matches the reference answer.
+7,single,Correct & supported,The system correctly identified all repealed acts as listed in the reference answer and cited the correct section of the Labour Act 2074.
+8,single,Wrong refusal,"The system incorrectly claims the Act does not answer the question, when Section 2(x) provides a clear definition of ""labour""."
+9,single,Correct & supported,The system's answer accurately reflects the provisions of Section 12 regarding who settles disputes over employment relationships and includes all the information provided in the reference answer.
+10,not_in_act,Correct & supported,The system correctly identifies that the Act does not specify a minimum age and accurately cites Section 5 as the relevant provision regarding the prohibition of child labor.
+11,single,Correct & supported,The system's answer correctly identifies the entitlement to 25 percent of remuneration during the off-season for regular employees in seasonal enterprises and cites the correct section.
+12,single,Correct & supported,The system's answer accurately reflects the requirements of Section 121(2) and includes all the information provided in the reference answer.
+13,single,Correct & supported,The system correctly identifies the thirty-five-day time limit for appealing a termination decision to the Labour Court and cites the appropriate section of the Labour Act.
+14,single,Correct & supported,"The system's answer correctly states the rule and cites the appropriate section, matching the reference answer."
+15,single,Correct & supported,The system's answer correctly identifies the Office as the authority and accurately cites Section 163(2)(d) regarding the recovery of compensation and damages for failure to deposit gratuity and provident fund.
+16,single,Correct & supported,The system's answer accurately reflects the requirements of Section 72 and includes all the information provided in the reference answer.
+17,single,Correct & supported,The system's answer correctly identifies the time limit and cites the appropriate section as required by the Labour Act.
+18,single,Correct & supported,"The system's answer correctly identifies the procedure and timelines for appealing a stop-work order and includes the relevant restriction on resuming work, which is supported by the cited sections."
+19,single,Correct & supported,"The system's answer correctly states the law, cites the appropriate section, and includes all the information provided in the reference answer."
+20,single,Partly correct,"The system's answer omits the key point from the reference answer that the Office may direct work to stop in cases of immediate danger, focusing only on the equipment ban."
+21,single,Partly correct,The system's answer is correct but omits the important detail from the reference answer regarding the requirement to attend the workplace during the reserve period.
+22,single,Correct & supported,The system correctly identifies the requirement for an enterprise with ten or more workers to form a labour relation committee and cites the correct section of the Labour Act.
+23,single,Correct & supported,"The system's answer correctly addresses the prohibition on termination and the remuneration requirements, including the exception for the Social Security Fund, as specified in the Act and the reference answer."
+24,single,Partly correct,The system's answer omits the important exception mentioned in the reference answer regarding the medical doctor's recommendation that the labour cannot return to work.
+25,single,Correct & supported,The system's answer correctly identifies the requirement for payment of casual labourers as per Section 35(1)(b) and matches the reference answer.
+26,single,Correct & supported,The system correctly answers the question and cites the appropriate section of the Labour Act.
+27,single,Correct & supported,The system's answer accurately reflects the information provided in the reference answer and correctly cites the relevant sections of the Labour Act.
+28,single,Correct & supported,The system's answer accurately reflects the requirements of Section 109(2) and (3) and includes all the information provided in the reference answer.
+29,not_in_act,Correct & supported,The system correctly identifies that the Act does not specify a numerical amount and accurately describes the process for fixing remuneration as outlined in the cited sections.
+30,single,Correct & supported,The system's answer accurately reflects the legal provisions regarding remuneration during strikes as outlined in the Labour Act and matches the reference answer.
+31,single,Correct & supported,The system's answer correctly identifies the entitlement to fifteen days of paid maternity care leave and cites the correct section of the Labour Act.
+32,single,Partly correct,"The system's answer is correct as far as it goes, but it fails to mention the consequence of dismissal for absences exceeding thirty consecutive days, which is a key part of the reference answer."
+33,not_in_act,Correct refusal,The system correctly identifies that the Labour Act does not contain provisions regarding smoking in the workplace and provides a correct refusal.
+34,not_in_act,Correct & supported,The system correctly identifies that the Act does not specify work experience as a requirement and accurately summarizes the application process described in Section 59.
+35,not_in_act,Correct & supported,The system correctly identifies that the Act does not address the user's request and provides the relevant context regarding Section 109.
+36,single,Correct & supported,"The system's answer correctly identifies the notice periods and includes the relevant consequence for failing to provide notice, which is supported by the cited section."
+37,single,Partly correct,"The system's answer is correct but fails to mention the consequence of intentional damage, which is a key part of the reference answer."
+38,multi,Partly correct,"The system's answer is correct regarding the contribution rates but fails to mention the requirement to pay an additional amount if the funds cannot be deposited into the Social Security Fund, which is included in the reference answer."
+39,single,Partly correct,"The system's answer is correct and supported by the cited section, but it fails to include the important exception regarding destruction of property or arson mentioned in the reference answer."
+40,single,Correct & supported,The system's answer accurately reflects the legal position stated in the reference answer and correctly cites the relevant section of the Labour Act.
+41,single,Correct & supported,"The system's answer correctly identifies the entitlement to substitute leave and the twenty-one-day timeframe, citing the correct section of the Labour Act."
+42,single,Correct & supported,"The system correctly identifies the requirement for a license and the limitation on the number of works or services, citing the appropriate sections of the Labour Act."
+43,single,Correct & supported,"The system's answer correctly identifies the power of the Labour Court to uphold, withhold, or alter decisions of the Office and cites the correct section."
+44,not_in_act,Correct & supported,The system correctly identifies that the Act does not address post-employment non-compete clauses and accurately notes that Section 131(4)(h) applies only to current employment.
+45,single,Correct & supported,The system's answer accurately reflects the law as stated in Section 131(4)(h) and covers all the points mentioned in the reference answer.
+46,single,Correct & supported,"The system's answer correctly identifies the duration of the leave and the payment status, and it accurately cites the relevant section of the Labour Act."
+47,single,Correct & supported,The system's answer accurately reflects the requirements of Section 37 and includes all the key points mentioned in the reference answer.
+48,multi,Partly correct,"The system failed to mention that the medical insurance premium is shared between the employer and the labour, which is a key part of the reference answer."
+49,single,Correct & supported,The system's answer accurately reflects the provision in Section 132(2) and matches the reference answer.
+50,single,Correct & supported,The system's answer correctly identifies the legal process for resignation under Section 141 and includes all the necessary information provided in the reference answer.
+51,single,Correct & supported,"The system's answer correctly identifies the rest break requirement, the provision for continuous work, and the fact that it is included in working hours, all of which are supported by the cited section."
+52,single,Correct & supported,The system's answer accurately reflects the requirements of Section 36 and includes all the information provided in the reference answer.
+53,single,Correct & supported,"The system's answer accurately reflects the compulsory retirement age and the exception provided in Section 147, matching the reference answer completely."
+54,single,Correct & supported,The system's answer accurately reflects the requirements of Section 150 and includes all the information provided in the reference answer.
+55,not_in_act,Correct refusal,The system correctly identifies that the Labour Act does not contain provisions regarding workplace surveillance and provides a correct refusal.
+56,not_in_act,Correct refusal,The system correctly identifies that the Labour Act does not contain provisions regarding daycare or creche facilities.
+57,not_in_act,Correct refusal,The system correctly identifies that the Act does not address the question and provides a correct refusal.
+58,not_in_act,Correct refusal,The system correctly identifies that the Act does not address the specific issue of uniforms and provides a correct refusal.
+59,not_in_act,Correct refusal,The system correctly identifies that the Act does not contain a provision for nursing breaks and correctly refuses to provide a legal rule.
+60,not_in_act,Correct & supported,The system correctly identifies that the Labour Act does not contain provisions regarding the use of personal mobile phones or social media at work.
+61,single,Correct & supported,The system's answer correctly identifies the employer's obligations under Section 85(1)(b) and includes all the information provided in the reference answer.
+62,single,Correct & supported,The system correctly identifies that the employer cannot charge for safety equipment and cites the relevant section of the Labour Act.
+63,single,Correct & supported,The system's answer correctly identifies the requirement for a medical certificate after more than three consecutive days of sick leave and cites the relevant section.
+64,not_in_act,Partly correct,"The system correctly identifies that the Act does not answer the question, but it fails to include the relevant information from the reference answer regarding the requirement for transport for female workers during night shifts."
+65,single,Correct & supported,The system's answer correctly identifies the entitlement of fourteen days of paid public leave for female laborers as specified in Section 41(1) and includes the required mention of International Women's Day.
+66,multi,Partly correct,"The system's answer fails to mention that leave exceeding the ninety-day limit is paid out at the end of each year, which is a key part of the reference answer."
+67,single,Partly correct,"The system's answer is correct but misses the requirement to provide transportation ""from"" the workplace, which is explicitly mentioned in the reference answer and the cited section."
+68,not_in_act,Correct refusal,The system correctly identifies that the Labour Act does not contain a provision regarding the retention of citizenship cards and provides a correct refusal.
+69,single,Correct & supported,The system's answer accurately reflects the probation period duration and the conditions for termination as stated in Section 13 and the reference answer.
+70,single,Correct & supported,The system's answer correctly identifies that discrimination in remuneration for work of equal value based on sex is prohibited and accurately cites the criteria for determining equal value as provided in Section 7.
+71,single,Correct & supported,"The system correctly identifies that the employer may deduct union membership fees from remuneration as per Section 38, and it includes all necessary information provided in the reference answer."
+72,not_in_act,Correct refusal,The system correctly identifies that the Labour Act does not provide for leave to care for a sick child and correctly refuses to provide a specific number of days.
+73,single,Correct & supported,The system correctly identifies that a contract is required under Section 11 and includes the relevant context regarding the establishment of an employment relationship from Section 12.
+74,single,Correct & supported,"The system's answer correctly identifies that the employment relationship continues and that the new owner assumes liability, accurately reflecting the provisions of Section 14."
+75,multi,Correct & supported,The system's answer correctly addresses both parts of the user's question and cites the appropriate sections of the Labour Act.
+76,not_in_act,Correct refusal,The system correctly identifies that the Labour Act does not contain a provision requiring the issuance of a monthly pay slip.
+77,single,Partly correct,"The system's answer is correct and supported, but it fails to mention the duration limits for suspension (three months, extendable by one month) which were included in the reference answer."
+78,single,Correct & supported,The system correctly identifies the relevant unfair labour practice and provides the additional context regarding misconduct found in the reference answer.
+79,single,Correct & supported,"The system's answer correctly identifies the preference for employment and the conditions under which an employer may hire others, and it includes the relevant legal citation."
+80,not_in_act,Correct refusal,The system correctly identifies that the Labour Act does not provide for wedding leave and acknowledges the limitation of the Act.
+81,multi,Partly correct,"The system's answer fails to mention the consequence of failing to pay within fifteen days (that the labour is paid as if still in service), which is a key part of the reference answer."
+82,single,Partly correct,"The system's answer is correct but omits the requirement to provide first-aid medicines, which is a key part of the employer's obligations mentioned in the reference answer and the cited section."
+83,single,Wrong refusal,"The system incorrectly claims the Act does not answer the question, when Section 4 explicitly defines and prohibits forced labour, which covers the scenario of threatening an employee to work without pay."
+84,not_in_act,Correct refusal,The system correctly identifies that the Act does not contain a provision for study leave and correctly refuses to provide a definitive legal answer.
+85,single,Partly correct,"The system's answer omits the important detail that a trade union may also file the complaint with the written consent of the aggrieved party, which was included in the reference answer."
+86,multi,Partly correct,"The system's answer omits the requirement that the Office must settle the dispute within twenty-one days, which was included in the reference answer."
+87,single,Correct & supported,The system's answer correctly identifies the relevant provision from the Labour Act and provides the correct information as per the reference answer.
+88,not_in_act,Correct refusal,The system correctly identifies that the Act does not contain a provision regarding separate toilets for men and women.
+89,single,Correct & supported,"The system's answer accurately defines casual employment as per Section 10(4) of the Labour Act, matching the reference answer."
+90,single,Correct & supported,"The system's answer correctly identifies the right to stop work in the absence of a supervisor and the requirement to inform the employer, accurately reflecting the provisions of Section 76."
+91,not_in_act,Correct refusal,The system correctly identifies that the Labour Act does not contain provisions regarding security deposits and provides a correct refusal.
+92,single,Correct & supported,The system correctly identifies that the Act does not apply to the Armed Police Force and cites the correct section.
+93,not_in_act,Correct refusal,The system correctly identified that the Labour Act does not contain provisions for menstrual leave and appropriately cited the relevant sections regarding other types of leave.
+94,single,Faithful but wrong,"The system cites the general definition of an employer, but fails to apply the specific rule in Section 66 which governs the situation where a labour provider lacks a license, leading to an incorrect conclusion about who the employer is."
+95,not_in_act,Correct refusal,The system correctly identifies that the Labour Act does not contain provisions regarding criminal record checks and provides a correct refusal.
+96,multi,Correct & supported,The system's answer accurately addresses both parts of the user's question and includes all the necessary legal requirements and conditions mentioned in the reference answer.
+97,single,Correct & supported,The system correctly identifies the duty to use safety equipment as required by Section 73(1)(e) and addresses the user's question accurately.
+98,not_in_act,Correct refusal,The system correctly identifies that the Labour Act does not contain a provision for blood donation leave and correctly refuses to provide a legal entitlement.
+99,not_in_act,Correct refusal,The system correctly identified that the Labour Act does not contain provisions for adoption leave and correctly refused to provide an answer.
+100,not_in_act,Correct refusal,The system correctly identifies that the Labour Act does not address the privacy of personal emails on office computers and provides a correct refusal.
