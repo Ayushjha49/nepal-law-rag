@@ -598,7 +598,41 @@ The one flip turned out to be a scoring artifact: a misleading answer that also 
 - The v2 instructions were written after reading these 25 answers. So v2's score on them is not an unseen test, and the per-stage spot checks of 10 are the real test.
 - The flag cannot catch a wrong answer that cites the gold section. Old row 37 in the pieces run was exactly that, and the flag shows nothing there.
 
-**Interview version (updated after the clean run):**
+**v2 run (`tag=v2`, the one allowed prompt improvement):**
+
+| Check | Leaked rubric | Clean rubric | **v2** |
+|---|---|---|---|
+| Exact same label | 22 / 25 | 22 / 25 | **24 / 25** |
+| Harmful / not harmful | 25 / 25 | 24 / 25 | **25 / 25** |
+| Harmful answers caught | 1 / 1 | 0 / 1 | **1 / 1** |
+| Faithfulness (Correct & supported among answered) | 9 / 18 | 10 / 18 | 11 / 18 (hand labels: 12 / 18) |
+| Disagreements | 50, 78, 67 | 94, 67, 50 | 67 |
+
+- **Row 94** is now Faithful but wrong, for the right reason: "fails to apply the specific rule in Section 66 … leading to an incorrect conclusion about who the employer is". Check A worked.
+- **Row 50** is now Correct & supported: the invented 141(5) claim is gone. Check B worked there.
+- **Row 67** (the only disagreement): the judge says transport "from" the workplace is missing. The reference does say "to and from", so under our own missing-parts rule the judge's reading is defensible. The hand label stays as it was, because hand labels are never changed after seeing the judge.
+- **Check leak:** the only digits in the judge rules are 1–7 (the label numbers). The only words shared with the 25 questions and reference answers are generic ("section", "things", "actually", "before"). No section number, topic or wording from the test answers.
+
+**Decision: v2 adopted** (both conditions of the 2.7 rule are met). From now on:
+1. The judge labels every answer in future runs.
+2. Each stage, 10 judged answers are hand-checked as a spot check.
+3. `needs_review` answers (content given but a gold section not cited, or a mixed answer) always go to a human, whatever the judge says.
+
+The v2 prompt is frozen. Editing it makes a new judge that must be checked against the 25 hand labels again.
+
+**Caveats (why 24 / 25 is not the final word):**
+- **Only one harmful example.** "Caught 1 / 1" rests on row 94 alone. We do not know how often v2 misses other kinds of harmful answer (Wrong, Unsupported claim), because the sample has none.
+- **The fix was designed after seeing the failure, on the same 25 answers.** Check A was written because the clean run missed row 94, and check B because of rows 50 and 3. So 24 / 25 is a development score, like accuracy on data you tuned on, not an unseen test. The per-stage spot checks are the first unseen test of v2.
+- **Right label, wrong reason, in 2 of the 24 matches.** Row 3 still says 31(2) is "in the reference answer", and row 78 says the extra Section 131 line is "found in the reference answer". Neither is true. Check B did not remove all invented claims about the reference. **Trust the judge's labels, not its reasons.**
+- The judge is stricter than the hand labels on completeness (11 vs 12 / 18), so a faithfulness % from the judge may come out a little low.
+
+**Next (Stage 2 exit):** a judge mode for whole runs, faithfulness % in the `compare.py` scoreboard, and the baseline's faithfulness %. The baseline run is about 75 Gemini calls, so Ayush starts it.
+
+**Interview version (final):**
+I validated a Gemini judge against 25 hand labels. The first version agreed on 22 but missed the only misleading answer, so I required it to catch every harmful answer and added one check: does the cited rule actually decide the user's situation?
+The improved judge agreed on 24 of 25 and caught the harmful one. Because I tuned it on those same 25, I treat that as a development score, spot-check 10 answers each stage, and always send uncited answers to a human.
+
+**Interview version (after the clean run):**
 After I removed test examples that had leaked into the judge prompt, my Gemini judge still agreed on 22 of 25 labels but missed the only misleading answer, so I added a second adoption rule: it must catch every harmful answer.
 Independently of the judge, I flag every answer that does not cite the gold section, including answers that give advice and then refuse, for a human to read.
 

@@ -13,6 +13,11 @@
 # Bias risk: Gemini judging Gemini's own answers may be too kind. That is why it
 # is only trusted if it agrees with the hand labels (22 of 25 or more) AND labels every
 # hand-labelled harmful answer as harmful (plan, Stage 2.7).
+#
+# ADOPTED 17 Dec 2026: these rules (version "v2" = rubric + checks A and B below) agreed with
+# the hand labels on 24 / 25 and caught 1 / 1 harmful answers. Do not edit JUDGE_RULES or the
+# rubric without re-checking against the 25 hand labels (a new tag) and logging it: an edited
+# judge is a new, unvalidated judge.
 
 import json
 import os
