@@ -30,7 +30,8 @@ TOP_K = 10               # sections given to the LLM
 # ---------- LLM ----------
 LLM_MODEL_NAME = "gemini-3.1-flash-lite"
 RETRY_WAITS_SECONDS = [60, 120, 240, 480]   # waits after a 503: 1, 2, 4, 8 minutes
-PAUSE_BETWEEN_QUESTIONS_SECONDS = 5
+PAUSE_BETWEEN_QUESTIONS_SECONDS = 5        # free tier: 15 requests per minute, so at least 4 s apart
+RATE_LIMIT_WAIT_SECONDS = 60               # after a per-minute 429: wait once, try once more
 
 # Published paid price, standard tier, USD per 1 million tokens (we use the free tier,
 # so this is what the same traffic WOULD cost). Thinking tokens are billed as output.

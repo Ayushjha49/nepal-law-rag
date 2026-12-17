@@ -3,9 +3,12 @@
 #   python src/label_faithfulness.py agree ayush judge
 #
 # Usage:
-#   python src/judge.py [results name]       25 Gemini calls (cached, so a re-run is free)
+#   python src/judge.py [results name] [tag=name]   25 Gemini calls (cached, so a re-run is free)
+#       tag=clean  writes to faithfulness_labels_judge_clean.csv, so a new run does not
+#                  "resume" (skip) the answers an older run already labelled.
+#   Pauses between fresh calls so the free tier's 15 requests per minute is not reached.
 #
-# Writes eval/faithfulness_labels_judge.csv. The judge runs at temperature 0, so it
+# Writes eval/faithfulness_labels_judge.csv (or _judge_<tag>.csv). The judge runs at temperature 0, so it
 # gives the same label for the same input as far as Gemini allows.
 # Bias risk: Gemini judging Gemini's own answers may be too kind. That is why it
 # is only trusted if it agrees with the hand labels (22 of 25 or more).
@@ -14,6 +17,7 @@ import json
 import os
 import re
 import sys
+import time
 
 import config
 import corpus
@@ -63,8 +67,12 @@ def parse_label(reply_text):
 
 def main():
     results_name = labelling.BASELINE_NAME
-    if len(sys.argv) > 1:
-        results_name = sys.argv[1]
+    labeller = "judge"
+    for argument in sys.argv[1:]:
+        if argument.startswith("tag="):
+            labeller = "judge_" + argument[len("tag="):]
+        else:
+            results_name = argument
     questions = corpus.load_golden_set()
     row_by_id = {}
     for row in questions:
@@ -75,8 +83,9 @@ def main():
     judge_llm = llm.GeminiLLM(config.LLM_MODEL_NAME, temperature=JUDGE_TEMPERATURE)
 
     order = labelling.sample_ids(questions)
-    labels = labelling.load_labels("judge")
-    print("Judge:", config.LLM_MODEL_NAME, "| temperature", JUDGE_TEMPERATURE, "| done:", len(labels), "of", len(order))
+    labels = labelling.load_labels(labeller)
+    print("Judge:", config.LLM_MODEL_NAME, "| temperature", JUDGE_TEMPERATURE,
+          "| file:", os.path.basename(labelling.labels_path(labeller)), "| done:", len(labels), "of", len(order))
 
     for qid in order:
         if qid in labels:
@@ -90,13 +99,15 @@ def main():
             print(error)
             print("Run the same command again later, and it will continue from here.")
             break
+        if not reply["from_cache"]:
+            time.sleep(config.PAUSE_BETWEEN_QUESTIONS_SECONDS)   # stay under 15 requests per minute
         label, reason = parse_label(reply["text"])
         if label is None:
             print("   question", qid, ": could not read a label from the reply; not saved")
             print("   reply:", reason[:200])
             continue
         labels[qid] = {"id": qid, "type": row_by_id[qid]["type"], "label": label, "note": reason}
-        labelling.save_labels("judge", labels, order)
+        labelling.save_labels(labeller, labels, order)
         print("judged question", qid, "->", label)
 
     print("")

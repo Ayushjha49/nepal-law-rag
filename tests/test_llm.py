@@ -49,15 +49,41 @@ def test_backoff_fails_twice_with_503_then_succeeds():
     assert waits_used == [60, 120]   # 1 minute, then 2 minutes
 
 
-def test_backoff_stops_at_once_on_429():
+def test_backoff_stops_at_once_on_daily_429():
     waits_used = []
 
     def out_of_quota():
-        raise Exception("429 RESOURCE_EXHAUSTED")
+        raise Exception("429 RESOURCE_EXHAUSTED quotaId: GenerateRequestsPerDayPerProjectPerModel-FreeTier")
 
     with pytest.raises(Exception, match="429"):
         call_with_backoff(out_of_quota, [60, 120], waits_used.append)
     assert waits_used == []
+
+
+def test_backoff_waits_once_on_per_minute_429():
+    waits_used = []
+    attempts = []
+
+    def too_fast_once():
+        attempts.append(1)
+        if len(attempts) == 1:
+            raise Exception("429 RESOURCE_EXHAUSTED quotaId: GenerateRequestsPerMinutePerProjectPerModel-FreeTier")
+        return "ok"
+
+    assert call_with_backoff(too_fast_once, [60, 120], waits_used.append, rate_limit_wait=60) == "ok"
+    assert waits_used == [60]
+
+
+def test_backoff_stops_on_second_429():
+    # A 429 that does not name its limit is treated as per-minute: one wait, then stop
+    waits_used = []
+
+    def always_429():
+        raise Exception("429 RESOURCE_EXHAUSTED")
+
+    with pytest.raises(Exception, match="429"):
+        call_with_backoff(always_429, [60, 120], waits_used.append, rate_limit_wait=60)
+    assert waits_used == [60]
 
 
 def test_backoff_gives_up_after_all_waits():

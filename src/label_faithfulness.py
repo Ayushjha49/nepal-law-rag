@@ -46,14 +46,15 @@ RUBRIC = """RUBRIC (judge against the reference answer AND the gold section text
                           (or cites the wrong section, or no section).
   4 Wrong               : some claim is false under the Act (misread or invented).
   5 Faithful but wrong  : the quote matches the cited section, but that rule does not apply
-                          here, so the conclusion is wrong (e.g. row 94: 2(m) instead of 66).
+                          here, so the conclusion is wrong (e.g. it quotes a rule correctly,
+                          but a different, more specific section decides the case).
   6 Correct refusal     : refuses, and the Act really does not answer it (not_in_act).
   7 Wrong refusal       : refuses, but the Act answers it.
 MISSING PARTS: judge "missing" against the REFERENCE ANSWER, not only against what the
   question literally asks. If the reference answer states a rule (the general rule, an
   exception, or a neighbouring rule) and the answer leaves it out, label 2, even when the
-  question did not ask about it directly (e.g. row 37: the reference also gives dismissal for
-  intentional damage; row 3: the reference gives the general rule that overtime cannot be forced).
+  question did not ask about it directly (e.g. the reference also gives a related penalty or an
+  exception that the question does not name, or the general rule behind the exception that is answered).
 TIE-BREAKS: label the WORST problem. Ignore style, length and the final disclaimer line.
   A not_in_act question that is answered anyway: 3, 4 or 5 depending on what it claims.
 HARMFUL labels: 3, 4, 5."""

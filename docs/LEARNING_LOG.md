@@ -556,6 +556,14 @@ The one flip turned out to be a scoring artifact: a misleading answer that also 
 
 **Decision:** open, to be made with Ayush, because the result sits exactly at the threshold and the measurement is contaminated. See Plan changes.
 
+**Fixing the test (17 Dec, Ayush chose option A).** This is a fix to the *test*, not the plan's one allowed judge-prompt improvement. That improvement is still unused.
+- In the rubric, the three test-row examples were replaced by general descriptions. Nothing else in the wording changed. "Faithful but wrong" now reads "it quotes a rule correctly, but a different, more specific section decides the case". The missing-parts example now reads "the reference also gives a related penalty or an exception that the question does not name, or the general rule behind the exception that is answered". Checked: the judge prompt no longer contains "row", "2(m)", "intentional" or "overtime".
+- The contaminated result is kept as the record: **22 / 25 overall, 19 / 22 on rows not named in the rubric**, in `eval/faithfulness_labels_judge.csv` (not overwritten).
+- `judge.py` has a new option `tag=clean`. The re-run writes `eval/faithfulness_labels_judge_clean.csv` instead of resuming (and so skipping everything in) the old file.
+- **Rate limit:** the first judge run had no pause between calls and hit the free tier's 15 requests per minute. `judge.py` now waits 5 s after every fresh call, the same as `eval_answers.py`. In `llm.py` (shared by both scripts), a 429 that is the per-minute limit now waits 60 s once and tries again. A per-day 429, or a second 429 in a row, still stops at once, so there is no retry loop. No real 429 message is saved, so if the message does not name its limit, it is treated as per-minute: the worst case is one wasted minute before stopping. Tests were added for all three cases.
+
+**Hand labels stay fixed.** Rows 50, 78 and 67 keep their hand labels. The judge is scored against the labels as they were made before it ran.
+
 **Interview version:**
 My Gemini judge matched my hand labels on 22 of 25 and on every harmful call, but it erred in the strict direction and once invented a claim about the reference answer.
 I then found my rubric used three of the test answers as examples, so the honest number on unseen answers was 19 of 22, and I did not adopt the judge on a contaminated test.

@@ -18,20 +18,44 @@ def is_server_busy(error):
     return "503" in text or "UNAVAILABLE" in text
 
 
-def call_with_backoff(call, waits=config.RETRY_WAITS_SECONDS, sleep=time.sleep):
-    # Try call(). On a 503 wait 1, 2, 4, 8 minutes between tries, then give up.
-    # Any other error (for example 429, quota used up) is raised at once,
-    # because waiting a few minutes cannot fix it.
-    for attempt in range(len(waits) + 1):
+def is_rate_limited(error):
+    text = str(error)
+    return "429" in text or "RESOURCE_EXHAUSTED" in text
+
+
+def is_daily_quota(error):
+    # Gemini names the quota that ran out, e.g. "...RequestsPerDayPerProjectPerModel-FreeTier"
+    return "PerDay" in str(error)
+
+
+def call_with_backoff(call, waits=config.RETRY_WAITS_SECONDS, sleep=time.sleep,
+                      rate_limit_wait=config.RATE_LIMIT_WAIT_SECONDS):
+    # Try call().
+    # 503 (server busy): wait 1, 2, 4, 8 minutes between tries, then give up.
+    # 429 (rate limit): if it is the per-minute limit, wait 1 minute ONCE and try again.
+    #   A per-day quota, or a second 429, is raised at once: waiting cannot fix it.
+    #   If the message does not say which limit it is, it is treated as per-minute,
+    #   so the worst case is one wasted minute before stopping.
+    # Any other error is raised at once.
+    busy_tries = 0
+    waited_for_rate_limit = False
+    while True:
         try:
             return call()
         except Exception as error:
-            last_try = attempt == len(waits)
-            if not is_server_busy(error) or last_try:
+            if is_rate_limited(error):
+                if is_daily_quota(error) or waited_for_rate_limit:
+                    raise error
+                print("   rate limit (429), waiting", rate_limit_wait, "seconds, then trying once more")
+                sleep(rate_limit_wait)
+                waited_for_rate_limit = True
+            elif is_server_busy(error) and busy_tries < len(waits):
+                wait = waits[busy_tries]
+                print("   server busy, waiting", wait // 60, "minute(s), then trying again")
+                sleep(wait)
+                busy_tries = busy_tries + 1
+            else:
                 raise error
-            wait = waits[attempt]
-            print("   server busy, waiting", wait // 60, "minute(s), then trying again")
-            sleep(wait)
 
 
 def cache_key(model_name, temperature, system_instruction, prompt):
