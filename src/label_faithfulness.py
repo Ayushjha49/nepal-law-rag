@@ -184,22 +184,36 @@ def label_mode(labeller, results_name):
         print_label_summary(labels)
 
 
-def print_label_summary(labels):
+def label_summary(labels):
+    # labels = {id: {"label": ...}}. Faithfulness = Correct & supported among answered
+    # (answered = not labelled as a refusal). Harmful = Unsupported claim, Wrong, Faithful but wrong.
     counts = {}
     for name in LABELS.values():
         counts[name] = 0
+    harmful_ids = []
     for qid in labels:
-        counts[labels[qid]["label"]] = counts[labels[qid]["label"]] + 1
+        label = labels[qid]["label"]
+        counts[label] = counts[label] + 1
+        if label in HARMFUL:
+            harmful_ids.append(qid)
+    answered = len(labels) - counts["Correct refusal"] - counts["Wrong refusal"]
+    return {
+        "counts": counts,
+        "total": len(labels),
+        "answered": answered,
+        "correct": counts["Correct & supported"],
+        "harmful_ids": harmful_ids,
+    }
+
+
+def print_label_summary(labels):
+    summary = label_summary(labels)
     print("")
     for name in LABELS.values():
-        print("   " + name.ljust(22), counts[name])
-    harmful = 0
-    for name in HARMFUL:
-        harmful = harmful + counts[name]
-    answered = len(labels) - counts["Correct refusal"] - counts["Wrong refusal"]
-    print("   Harmful (unsupported, wrong, faithful but wrong):", harmful, "of", len(labels))
-    if answered > 0:
-        print("   Faithfulness: correct & supported among answered:", counts["Correct & supported"], "of", answered)
+        print("   " + name.ljust(22), summary["counts"][name])
+    print("   Harmful (unsupported, wrong, faithful but wrong):", len(summary["harmful_ids"]), "of", summary["total"])
+    if summary["answered"] > 0:
+        print("   Faithfulness: correct & supported among answered:", summary["correct"], "of", summary["answered"])
 
 
 def agree_mode(labeller_a, labeller_b):

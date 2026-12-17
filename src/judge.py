@@ -3,7 +3,11 @@
 #   python src/label_faithfulness.py agree ayush judge
 #
 # Usage:
-#   python src/judge.py [results name] [tag=name]   25 Gemini calls (cached, so a re-run is free)
+#   python src/judge.py <results name> all
+#       Whole-run mode: judges EVERY answer in that results file (one Gemini call each,
+#       cached, resumes where it stopped). Writes faithfulness_labels_judge_v2_<run>.csv,
+#       which compare.py reads to print faithfulness and harmful answers for that run.
+#   python src/judge.py [results name] [tag=name]   the 25-answer sample (validation)
 #       tag=clean  writes to faithfulness_labels_judge_clean.csv, so a new run does not
 #                  "resume" (skip) the answers an older run already labelled.
 #   Pauses between fresh calls so the free tier's 15 requests per minute is not reached.
@@ -31,6 +35,7 @@ import llm
 import label_faithfulness as labelling
 
 JUDGE_TEMPERATURE = 0.0
+JUDGE_VERSION = "v2"   # the adopted, validated rules (see the note above)
 
 JUDGE_RULES = """You check answers from a legal question-answering system about the Labour Act of Nepal.
 You get: the user's question, a reference answer written by a careful human, the system's answer,
@@ -68,6 +73,17 @@ def judge_prompt(row, item, section_by_number):
     return text
 
 
+def whole_run_labeller(results_name):
+    # Labels file name for a whole run, e.g. answers_gemini-3.1-flash-lite_top10_rrf
+    # -> faithfulness_labels_judge_v2_gemini-3.1-flash-lite_top10_rrf.csv
+    short_name = os.path.basename(results_name)
+    if short_name.endswith(".json"):
+        short_name = short_name[:-len(".json")]
+    if short_name.startswith("answers_"):
+        short_name = short_name[len("answers_"):]
+    return "judge_" + JUDGE_VERSION + "_" + short_name
+
+
 def parse_label(reply_text):
     # Returns (label name or None, reason)
     match = re.search(r"LABEL:\s*([1-7])", reply_text)
@@ -83,11 +99,16 @@ def parse_label(reply_text):
 def main():
     results_name = labelling.BASELINE_NAME
     labeller = "judge"
+    whole_run = False
     for argument in sys.argv[1:]:
-        if argument.startswith("tag="):
+        if argument == "all":
+            whole_run = True
+        elif argument.startswith("tag="):
             labeller = "judge_" + argument[len("tag="):]
         else:
             results_name = argument
+    if whole_run:
+        labeller = whole_run_labeller(results_name)
     questions = corpus.load_golden_set()
     row_by_id = {}
     for row in questions:
@@ -97,7 +118,14 @@ def main():
     section_by_number = corpus.section_lookup(corpus.load_sections())
     judge_llm = llm.GeminiLLM(config.LLM_MODEL_NAME, temperature=JUDGE_TEMPERATURE)
 
-    order = labelling.sample_ids(questions)
+    if whole_run:
+        # every answer in the file, in golden-set order
+        order = []
+        for row in questions:
+            if row["id"] in results:
+                order.append(row["id"])
+    else:
+        order = labelling.sample_ids(questions)
     labels = labelling.load_labels(labeller)
     print("Judge:", config.LLM_MODEL_NAME, "| temperature", JUDGE_TEMPERATURE,
           "| file:", os.path.basename(labelling.labels_path(labeller)), "| done:", len(labels), "of", len(order))

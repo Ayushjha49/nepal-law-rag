@@ -14,6 +14,8 @@ import sys
 
 import config
 import corpus
+import judge
+import label_faithfulness as labelling
 import metrics
 
 
@@ -98,6 +100,33 @@ if len(words_a) > 0:
     average_words_a = metrics.average(words_a)
 if len(words_b) > 0:
     average_words_b = metrics.average(words_b)
+# Faithfulness from the adopted judge, if that run has been judged in full (judge.py <run> all)
+faithfulness_text = {}
+harmful_text = {}
+judge_notes = []
+for label, path in [("A", path_a), ("B", path_b)]:
+    labeller = judge.whole_run_labeller(path)
+    judged = labelling.load_labels(labeller)
+    judged_common = {}
+    for qid in common:
+        if qid in judged:
+            judged_common[qid] = judged[qid]
+    if len(judged_common) == len(common) and len(common) > 0:
+        summary = labelling.label_summary(judged_common)
+        percent = 0.0
+        if summary["answered"] > 0:
+            percent = 100 * summary["correct"] / summary["answered"]
+        faithfulness_text[label] = (str(summary["correct"]) + " of " + str(summary["answered"]) +
+                                    " (" + str(round(percent)) + "%)")
+        harmful_text[label] = str(len(summary["harmful_ids"])) + " " + str(summary["harmful_ids"])
+    else:
+        faithfulness_text[label] = "-"
+        harmful_text[label] = "-"
+        judge_notes.append(label + ": judged " + str(len(judged_common)) + " of " + str(len(common)) +
+                           "; run: python src/judge.py " + os.path.basename(path)[:-len(".json")] + " all")
+rows.append(("Faithfulness (judge " + judge.JUDGE_VERSION + ")", faithfulness_text["A"], faithfulness_text["B"]))
+rows.append(("Harmful answers (judge)", harmful_text["A"], harmful_text["B"]))
+
 rows.append(("Average prompt words", number_text(average_words_a, 0), number_text(average_words_b, 0)))
 
 # Latency, tokens and cost: only answers that really called Gemini
@@ -147,6 +176,9 @@ print("| Metric | A | B |")
 print("|---|---|---|")
 for label, value_a, value_b in rows:
     print("| " + label + " | " + value_a + " | " + value_b + " |")
+
+for note in judge_notes:
+    print("Faithfulness not shown for " + note)
 
 # ---------- Flipped questions ----------
 print("")
