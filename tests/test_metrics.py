@@ -145,7 +145,7 @@ def test_cost_counts_thinking_as_output():
 
 
 # ---------- Scoring saved answers ----------
-from metrics import score_answer, summarize_scores, latency_and_tokens
+from metrics import score_answer, summarize_scores, latency_and_tokens, is_mixed, needs_review
 
 
 def make_item(type_name, gold, retrieved, answer):
@@ -186,3 +186,47 @@ def test_latency_and_tokens_missing_thinking_counts_as_zero():
     assert usage["thinking_tokens"] == [0, 0]
     assert usage["seconds"]["total"]["p50"] == 2.6   # smaller of 2.6 and 4.8
     assert usage["seconds"]["Gemini"]["p95"] == 4.0
+
+
+# ---------- needs_review: answers a human must read ----------
+
+ROW_94_RRF = ("For the purpose of this Act, the employer is any person or enterprise that employs labours, "
+              "and this includes a labour provider in the case of a labour supplied pursuant to this Act "
+              "[Section 2(m)].\n\nThis is information, not legal advice.")
+ROW_94_RERUN = ("Under the Labour Act, an \"employer\" is defined as any person or enterprise that employs labours, "
+                "and this term includes a labour provider in the case of a labour supplied pursuant to the Act "
+                "[Section 2(m)].\n\nThe provided sections of the Labour Act do not answer this question. The nearest "
+                "sections relate to the definition of an employer and the requirement for labour suppliers to obtain "
+                "a license.\n\nThis is information, not legal advice.")
+ROW_8_REFUSAL = ("The provided sections of the Labour Act do not answer this question.\n\n"
+                 "The nearest sections discuss who is deemed to be a labour in specific contexts, "
+                 "such as trainees [Section 16] or those in construction work [Section 85].\n\n"
+                 "This is information, not legal advice.")
+
+
+def test_row_94_answer_without_gold_is_flagged():
+    assert needs_review(make_item("single", "66", ["2"], ROW_94_RRF)) is True
+
+
+def test_row_94_mixed_answer_is_flagged():
+    # Counted as a refusal by is_refusal, but it gives an answer first
+    assert is_mixed(ROW_94_RERUN) is True
+    assert needs_review(make_item("single", "66", ["2"], ROW_94_RERUN)) is True
+
+
+def test_clean_refusal_is_not_flagged():
+    # A wrong refusal is already counted in "wrongly refused"; its nearest-sections line is not an answer
+    assert is_mixed(ROW_8_REFUSAL) is False
+    assert needs_review(make_item("single", "2", ["16"], ROW_8_REFUSAL)) is False
+
+
+def test_answer_citing_gold_is_not_flagged():
+    assert needs_review(make_item("single", "31", ["31"], "1.5 times [Section 31].")) is False
+
+
+def test_multi_with_one_gold_missing_is_flagged():
+    assert needs_review(make_item("multi", "113;114", ["113", "114"], "Go to the Office [Section 114].")) is True
+
+
+def test_no_answer_question_answered_is_flagged():
+    assert needs_review(make_item("not_in_act", "", ["9"], "Yes [Section 9].")) is True

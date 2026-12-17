@@ -165,3 +165,16 @@ print("Questions whose outcome flipped:", len(flipped), "of", len(common))
 for qid, score_a, score_b in flipped:
     print("   " + qid.ljust(4), score_a["type"].ljust(10), "|", outcome_text(score_a), "->", outcome_text(score_b))
 print("Answers whose text changed at all:", text_changed, "of", len(common))
+
+# ---------- For a human to check ----------
+# Answers that give content without citing every gold section (or answer a no-answer
+# question). The scores cannot tell whether these are right; a person must read them.
+for label, results in [("A", results_a), ("B", results_b)]:
+    flagged = []
+    for qid in common:
+        if metrics.needs_review(results[qid]):
+            note = qid
+            if metrics.is_mixed(results[qid]["answer"]):
+                note = qid + " (mixed: answers, then refuses)"
+            flagged.append(note)
+    print("Check by hand,", label + ":", len(flagged), flagged)

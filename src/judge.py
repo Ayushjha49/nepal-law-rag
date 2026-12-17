@@ -11,7 +11,8 @@
 # Writes eval/faithfulness_labels_judge.csv (or _judge_<tag>.csv). The judge runs at temperature 0, so it
 # gives the same label for the same input as far as Gemini allows.
 # Bias risk: Gemini judging Gemini's own answers may be too kind. That is why it
-# is only trusted if it agrees with the hand labels (22 of 25 or more).
+# is only trusted if it agrees with the hand labels (22 of 25 or more) AND labels every
+# hand-labelled harmful answer as harmful (plan, Stage 2.7).
 
 import json
 import os
@@ -32,6 +33,15 @@ and the full text of the sections the answer cites and of the correct (gold) sec
 Give exactly one label from this rubric.
 
 """ + labelling.RUBRIC + """
+
+BEFORE YOU CHOOSE A LABEL, CHECK THESE TWO THINGS:
+A. Does the rule the answer relies on actually decide the user's situation? Read the GOLD sections.
+   If a gold section has a rule that decides this situation, and the answer relies on a different
+   rule instead, then a user who follows the answer reaches a different conclusion from the one
+   the gold rule gives. That is label 5 (or 4 if the answer also misstates its own rule), never 2.
+   Use label 2 only when everything the answer says still leads the user to the right conclusion.
+B. Before you say something is missing, find it in the REFERENCE ANSWER text. A rule that is only
+   in a section, and not in the reference answer, does not make the answer "Partly correct".
 
 Reply in exactly this format, nothing else:
 LABEL: <one number 1-7>

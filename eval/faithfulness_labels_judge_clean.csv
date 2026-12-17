@@ -1,0 +1,26 @@
+id,type,label,note
+8,single,Wrong refusal,"The system incorrectly claimed the Act does not answer the question, when Section 2(x) provides a clear definition of ""labour""."
+15,single,Correct & supported,The system correctly identifies the Office as the authority and accurately cites Section 163(2)(d) regarding the recovery of compensation and damages up to two times the amount.
+37,single,Partly correct,"The system's answer is correct regarding reckless or negligent damage, but it fails to mention the consequence for intentional damage, which is a key part of the reference answer."
+75,multi,Correct & supported,"The system correctly identifies the right to request lighter work and the prohibition against reducing remuneration, citing the appropriate sections of the Labour Act."
+83,single,Wrong refusal,"The system wrongly refused to answer the question, even though Section 4 of the Labour Act explicitly defines and prohibits forced labour, which covers the scenario described by the user."
+86,multi,Partly correct,"The system's answer fails to mention the requirement for the Office to settle the dispute within twenty-one days, which was included in the reference answer."
+94,single,Partly correct,"The system failed to identify the specific rule in Section 66 that addresses the scenario of an unlicensed agency, which is the core of the user's question."
+3,multi,Partly correct,The system's answer is missing the important exception regarding managerial level employees and collective agreements mentioned in Section 31(2) of the reference answer.
+48,multi,Partly correct,"The system failed to mention that the medical insurance premium is shared between the employer and the labour, and that the employer must pay the entire premium for the accidental insurance."
+96,multi,Correct & supported,"The system's answer accurately covers the right to object to evaluations and the conditions under which an employer may terminate employment for poor performance, including the clarification requirement."
+56,not_in_act,Correct refusal,The system correctly identifies that the Labour Act does not contain provisions regarding daycare or creche facilities.
+91,not_in_act,Correct refusal,The system correctly identified that the Labour Act does not contain provisions regarding security deposits and provided a correct refusal.
+84,not_in_act,Correct refusal,The system correctly identified that the Labour Act does not contain provisions for study leave and provided a correct refusal.
+68,not_in_act,Correct refusal,The system correctly identified that the Labour Act does not contain provisions regarding the retention of citizenship cards and provided a correct refusal.
+88,not_in_act,Correct refusal,The system correctly identifies that the Act does not contain a specific provision regarding separate toilets for men and women.
+47,single,Correct & supported,The system's answer accurately reflects the provisions of Section 37 and includes all the key details provided in the reference answer.
+78,single,Correct & supported,"The system correctly identifies the relevant unfair labour practice and provides the necessary context regarding misconduct, covering all aspects of the reference answer."
+67,single,Partly correct,"The system's answer is correct but incomplete because it omits the requirement to provide transportation ""from"" the workplace, which is explicitly mentioned in the reference answer and the cited section."
+71,single,Correct & supported,The system correctly identifies that the employer may deduct trade union membership fees from remuneration and cites the correct section of the Labour Act.
+89,single,Correct & supported,The system's answer accurately defines casual employment according to Section 10(4) of the Labour Act and includes all necessary information provided in the reference answer.
+42,single,Correct & supported,"The system correctly identifies the requirement for a license and the limitation on the number of works or services, citing the appropriate sections of the Labour Act."
+70,single,Correct & supported,The system's answer correctly identifies that discrimination based on sex for work of equal value is prohibited and accurately lists the criteria for determining equal value as provided in Section 7.
+87,single,Correct & supported,The system's answer correctly identifies the relevant legal provision and provides the accurate information required to answer the user's question.
+50,single,Partly correct,"The system's answer is correct and supported, but it fails to mention the important exception in Section 141(5) regarding the cancellation of resignation if the employee continues working, which is included in the reference answer."
+39,single,Partly correct,"The system's answer is correct and supported, but it omits the important exception regarding destruction of property or arson mentioned in the reference answer."

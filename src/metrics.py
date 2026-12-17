@@ -47,6 +47,35 @@ def is_refusal(answer):
     return "do not answer this question" in answer.lower()
 
 
+def is_mixed(answer):
+    # Gives an answer first and only later says the Act does not answer it
+    # (row 94 in the noise-floor rerun). A real refusal says so in its first line.
+    if not is_refusal(answer):
+        return False
+    first_line = ""
+    for line in answer.split("\n"):
+        if line.strip() != "":
+            first_line = line
+            break
+    return "do not answer this question" not in first_line.lower()
+
+
+def needs_review(item):
+    # Flag for a human: the answer gives content (not a clean refusal) but does not cite
+    # every gold section, or it answers a question the Act does not answer.
+    # Catches answers that the "cited" score cannot judge, like row 94 (cites 2(m), gold 66).
+    gives_content = (not is_refusal(item["answer"])) or is_mixed(item["answer"])
+    if not gives_content:
+        return False
+    if item["type"] == "not_in_act":
+        return True
+    cited = cited_sections(item["answer"])
+    for gold in gold_sections(item["gold"]):
+        if gold not in cited:
+            return True
+    return False
+
+
 # Pieces of a citation, used by cited_sections
 SECTION_WORD = re.compile(r"Sections?\s+")
 SECTION_NUMBER = re.compile(r"(\d+)(\s*\([0-9a-zA-Z]+\))*")   # 163, 163(2)(d), 128 (1)

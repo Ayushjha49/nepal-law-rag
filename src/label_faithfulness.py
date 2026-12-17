@@ -208,6 +208,8 @@ def agree_mode(labeller_a, labeller_b):
     same = 0
     both = 0
     harmful_same = 0
+    harmful_in_a = 0
+    harmful_caught = 0
     differences = []
     for qid in labels_a:
         if qid not in labels_b:
@@ -221,9 +223,15 @@ def agree_mode(labeller_a, labeller_b):
             differences.append((qid, label_a, label_b))
         if (label_a in HARMFUL) == (label_b in HARMFUL):
             harmful_same = harmful_same + 1
+        if label_a in HARMFUL:
+            harmful_in_a = harmful_in_a + 1
+            if label_b in HARMFUL:
+                harmful_caught = harmful_caught + 1
     print("Labelled by both:", both)
     print("Exact same label:", same, "of", both)
     print("Agree on harmful / not harmful:", harmful_same, "of", both)
+    print("Harmful answers (by " + labeller_a + ") also labelled harmful by " + labeller_b + ":",
+          harmful_caught, "of", harmful_in_a)
     for qid, label_a, label_b in differences:
         print("   " + qid.ljust(4), labeller_a + ":", label_a.ljust(22), "|", labeller_b + ":", label_b)
 

@@ -207,6 +207,11 @@ print("   Wrongly refused               :", len(summary["wrong_refusals"]), summ
 print("Questions with NO answer in the Act:", summary["no_answer_total"])
 print("   Refused correctly             :", summary["no_answer_refused"], "of", summary["no_answer_total"])
 print("   Answered anyway (check these) :", summary["no_answer_answered"])
+flagged = []
+for row in questions:
+    if row["id"] in results and metrics.needs_review(results[row["id"]]):
+        flagged.append(row["id"])
+print("Gold section not cited, or mixed answer (check by hand):", flagged)
 
 prompt_word_counts = []
 for row in questions:

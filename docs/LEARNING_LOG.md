@@ -564,6 +564,44 @@ The one flip turned out to be a scoring artifact: a misleading answer that also 
 
 **Hand labels stay fixed.** Rows 50, 78 and 67 keep their hand labels. The judge is scored against the labels as they were made before it ran.
 
-**Interview version:**
+**Clean run (`tag=clean`, no test rows in the rubric):**
+
+| Check | Leaked rubric | Clean rubric |
+|---|---|---|
+| Exact same label | 22 / 25 | 22 / 25 |
+| Harmful / not harmful | 25 / 25 | 24 / 25 |
+| Harmful answers caught | 1 / 1 | **0 / 1** |
+| Disagreements | 50, 78, 67 | 94, 67, 50 |
+
+- **Row 94** fell from Faithful but wrong to **Partly correct**. Its own reason says the answer "failed to identify the specific rule in Section 66 … the core of the user's question". So it saw the problem but chose the label for a *missing part*, not for a *wrong conclusion*. With the leaked example it had been told the answer.
+- **Row 50:** the same invented claim as before, that the reference includes 141(5).
+- **Row 3** matches the hand label for the wrong reason: it says 31(2) is missing "from the reference", and the reference does not mention 31(2). So the honest agreement is closer to 21 / 25.
+
+**Decision (17 Dec, Ayush's proposal, agreed):**
+1. **A new adoption rule:** the judge also has to label every hand-labelled harmful answer as harmful. The clean run fails it (0 / 1), so it is not adopted even though it reaches 22 / 25. Agreement on labels is not the job. Catching the misleading answer is.
+2. **The plan's one prompt improvement, now used.** These are instructions for the judge only; the human rubric is unchanged, so the hand labels stay valid.
+   - (A) Read the gold sections and check whether the rule the answer relies on decides the user's situation. If following the answer leads to a different conclusion, the label is 5 (or 4), never 2.
+   - (B) Only call something missing if it is in the reference answer (aimed at rows 50 and 3).
+
+   Checked: the new text has no test-row content. Re-run with `tag=v2`. If it fails either part of the rule, the judge is not used, and hand checks continue.
+3. **A review flag that does not depend on the judge.** `metrics.needs_review` flags any answer that gives content but does not cite every gold section, or that answers a no-answer question. "Gives content" includes a **mixed** answer, which answers first and then adds the refusal sentence (`metrics.is_mixed`, row 94 in the rerun). `compare.py` and `eval_answers.py` print the list.
+
+| Saved file | Flagged for a human |
+|---|---|
+| top10 `rrf` (baseline) | 94 |
+| top10 `rrf` rerun1 | 94 (mixed) |
+| top10 `unique` | 75, 86 (multi, one gold section not cited) |
+| other four files | none |
+
+**Limits, stated honestly:**
+- With 1 harmful answer in 25, "caught 1 of 1" is weak evidence either way.
+- The v2 instructions were written after reading these 25 answers. So v2's score on them is not an unseen test, and the per-stage spot checks of 10 are the real test.
+- The flag cannot catch a wrong answer that cites the gold section. Old row 37 in the pieces run was exactly that, and the flag shows nothing there.
+
+**Interview version (updated after the clean run):**
+After I removed test examples that had leaked into the judge prompt, my Gemini judge still agreed on 22 of 25 labels but missed the only misleading answer, so I added a second adoption rule: it must catch every harmful answer.
+Independently of the judge, I flag every answer that does not cite the gold section, including answers that give advice and then refuse, for a human to read.
+
+**First interview version (before the clean run):**
 My Gemini judge matched my hand labels on 22 of 25 and on every harmful call, but it erred in the strict direction and once invented a claim about the reference answer.
 I then found my rubric used three of the test answers as examples, so the honest number on unseen answers was 19 of 22, and I did not adopt the judge on a contaminated test.
