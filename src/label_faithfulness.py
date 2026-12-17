@@ -10,6 +10,13 @@
 #       no mixed answers, none of the 25 validation answers), picked at random with a fixed
 #       seed. The judge's label is never shown. Then compare with the judge's whole-run file:
 #       python src/label_faithfulness.py agree <labeller> judge_v2_<run without "answers_">
+#   python src/label_faithfulness.py rest <labeller> [results name]
+#       Hand-labels every remaining REAL answer of the run: not a clean refusal (labelled by
+#       code), not one of the 25 validation answers, not one of the 10 spot-check answers.
+#   python src/label_faithfulness.py hand [results name]
+#       The run's faithfulness from HAND labels only (the headline number): the 25 sample
+#       (ayush), the spot check (ayush_spot_stage2), the rest (ayush_rest), code labels for
+#       clean refusals. Says how many answers still have no hand label.
 #   python src/label_faithfulness.py agree <labeller A> <labeller B>
 #       Agreement between two label files, and every answer where they differ.
 #
@@ -97,6 +104,53 @@ def spot_ids(questions, results):
     return random.Random(SPOT_SEED).sample(pool, SPOT_COUNT)
 
 
+def rest_ids(questions, results):
+    # Every real answer not yet in the 25 sample or the spot check, in golden-set order
+    done = sample_ids(questions) + spot_ids(questions, results)
+    ids = []
+    for row in questions:
+        qid = row["id"]
+        if qid not in results or qid in done:
+            continue
+        if label_by_code(results[qid]) is not None:
+            continue
+        ids.append(qid)
+    return ids
+
+
+HAND_LABELLERS = ["ayush", "ayush_spot_stage2", "ayush_rest"]
+
+
+def hand_mode(results_name):
+    questions = corpus.load_golden_set()
+    with open(os.path.join(config.EVAL_DIR, results_name + ".json"), "r", encoding="utf-8") as f:
+        results = json.load(f)
+    hand = {}
+    for labeller in HAND_LABELLERS:
+        file_labels = load_labels(labeller)
+        for qid in file_labels:
+            if qid not in hand:
+                hand[qid] = file_labels[qid]
+    final = {}
+    missing = []
+    for row in questions:
+        qid = row["id"]
+        if qid not in results:
+            continue
+        if qid in hand:
+            final[qid] = hand[qid]
+        elif label_by_code(results[qid]) is not None:
+            final[qid] = {"label": label_by_code(results[qid]), "note": "by code (clean refusal)"}
+        else:
+            missing.append(qid)
+    print("Run:", results_name, "| hand files:", ", ".join(HAND_LABELLERS))
+    print("Labelled:", len(final), "of", len(final) + len(missing), "| no hand label yet:", len(missing))
+    if len(missing) > 0:
+        print("   Not final until these are labelled:", missing)
+    print_label_summary(final)
+    print("   Harmful rows:", label_summary(final)["harmful_ids"])
+
+
 def labels_path(labeller):
     return os.path.join(config.EVAL_DIR, "faithfulness_labels_" + labeller + ".csv")
 
@@ -168,7 +222,7 @@ def show_answer(row, item, section_by_number):
         show_wrapped(section["text"])
 
 
-def label_mode(labeller, results_name, spot=False):
+def label_mode(labeller, results_name, spot=False, rest=False):
     questions = corpus.load_golden_set()
     row_by_id = {}
     for row in questions:
@@ -179,6 +233,8 @@ def label_mode(labeller, results_name, spot=False):
 
     if spot:
         order = spot_ids(questions, results)
+    elif rest:
+        order = rest_ids(questions, results)
     else:
         order = sample_ids(questions)
     labels = load_labels(labeller)
@@ -322,11 +378,23 @@ def main():
         if len(sys.argv) > 3:
             name = sys.argv[3]
         label_mode(sys.argv[2], name, spot=True)
+    elif len(sys.argv) >= 3 and sys.argv[1] == "rest":
+        name = BASELINE_NAME
+        if len(sys.argv) > 3:
+            name = sys.argv[3]
+        label_mode(sys.argv[2], name, rest=True)
+    elif len(sys.argv) >= 2 and sys.argv[1] == "hand":
+        name = BASELINE_NAME
+        if len(sys.argv) > 2:
+            name = sys.argv[2]
+        hand_mode(name)
     elif len(sys.argv) >= 4 and sys.argv[1] == "agree":
         agree_mode(sys.argv[2], sys.argv[3])
     else:
         print("Usage: python src/label_faithfulness.py label <labeller> [results name]")
         print("       python src/label_faithfulness.py spot <labeller> [results name]")
+        print("       python src/label_faithfulness.py rest <labeller> [results name]")
+        print("       python src/label_faithfulness.py hand [results name]")
         print("       python src/label_faithfulness.py agree <labeller A> <labeller B>")
 
 

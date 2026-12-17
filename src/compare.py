@@ -126,8 +126,10 @@ for label, path in [("A", path_a), ("B", path_b)]:
         harmful_text[label] = "-"
         judge_notes.append(label + ": " + str(len(not_judged)) + " real answers not judged yet" +
                            "; run: python src/judge.py " + os.path.basename(path)[:-len(".json")] + " all")
-rows.append(("Faithfulness (judge " + judge.JUDGE_VERSION + ", refusals by code)", faithfulness_text["A"], faithfulness_text["B"]))
-rows.append(("Harmful answers (judge)", harmful_text["A"], harmful_text["B"]))
+# Triage only: the judge failed the Stage 2 spot check (missed a Wrong answer, row 16).
+# The headline faithfulness comes from hand labels: python src/label_faithfulness.py hand
+rows.append(("Judge triage: correct & supported (not a result)", faithfulness_text["A"], faithfulness_text["B"]))
+rows.append(("Judge triage: harmful (misses some)", harmful_text["A"], harmful_text["B"]))
 
 rows.append(("Average prompt words", number_text(average_words_a, 0), number_text(average_words_b, 0)))
 

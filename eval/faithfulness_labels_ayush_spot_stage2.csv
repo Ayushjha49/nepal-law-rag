@@ -1,0 +1,11 @@
+id,type,label,note
+7,single,Correct & supported,"All three repealed Acts match Section 183(1) and the reference answer. The answer says ""Labour Act, 2017 (2074)"", but the Act is the same one the question calls the Labour Act 2074, so this isn't an error."
+52,single,Correct & supported,"It matches Section 36: after one year of service, an annual increment of at least half a day's remuneration based on the monthly basic remuneration. The wording ""half of a day of your monthly basic remuneration"" is slightly loose, but the meaning is the same."
+26,single,Correct & supported,Correct and supported by Section 35(2): the interval between salary payments can't exceed one month. It matches the reference answer fully.
+31,single,Correct & supported,Correct and supported by Section 45(7): a male labour whose wife is going to deliver gets fifteen days of paid maternity care leave. It matches the reference answer fully.
+5,single,Correct & supported,Correct and supported by the proviso to Section 19(1): a full-time worker can't be moved to part-time work without consent. It matches the reference answer fully.
+23,single,Partly correct,"What it says is correct and supported by Section 143(2), but it leaves out the home-treatment rule: no termination until one year from the start of treatment at home. The reference answer includes it."
+30,single,Correct & supported,"Both rules match Section 127(1) and 127(3): no pay for an unlawful strike, and half pay for a lawful one unless a collective agreement says otherwise. It matches the reference answer fully."
+16,single,Wrong,"Two claims are misread. Section 72(1)(e) only says the manufacturer, importer or supplier must prepare a manual, and 72(2) applies to equipment makers and installers, not chemical suppliers. Only the safety data sheet claim under 72(4) is correct."
+4,single,Correct & supported,Correct and supported by Section 19(4): overtime for a part-time labour is paid at 1.5 times the remuneration fixed under 19(2). It matches the reference answer fully.
+25,single,Correct & supported,Correct and supported by Section 35(1)(b): casual labour must be paid immediately after the work is completed. It matches the reference answer fully.

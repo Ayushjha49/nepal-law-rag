@@ -107,3 +107,20 @@ def test_spot_check_sample_is_real_answers_outside_the_25():
         assert qid not in sample_ids(questions)
         assert label_by_code(results[qid]) is None
         assert not metrics.is_mixed(results[qid]["answer"])
+
+
+def test_rest_covers_every_real_answer_once():
+    import json, os
+    import config
+    from label_faithfulness import rest_ids, spot_ids, label_by_code, BASELINE_NAME
+    questions = corpus.load_golden_set()
+    with open(os.path.join(config.EVAL_DIR, BASELINE_NAME + ".json"), "r", encoding="utf-8") as f:
+        results = json.load(f)
+    rest = rest_ids(questions, results)
+    spot = spot_ids(questions, results)
+    sample = sample_ids(questions)
+    assert len(set(rest) & set(spot)) == 0 and len(set(rest) & set(sample)) == 0
+    # every real answer is hand-labelled in exactly one of the three sets
+    for qid in results:
+        if label_by_code(results[qid]) is None:
+            assert (qid in rest) + (qid in spot) + (qid in sample) == 1

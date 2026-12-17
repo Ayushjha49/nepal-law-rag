@@ -613,7 +613,7 @@ The one flip turned out to be a scoring artifact: a misleading answer that also 
 - **Row 67** (the only disagreement): the judge says transport "from" the workplace is missing. The reference does say "to and from", so under our own missing-parts rule the judge's reading is defensible. The hand label stays as it was, because hand labels are never changed after seeing the judge.
 - **Check leak:** the only digits in the judge rules are 1–7 (the label numbers). The only words shared with the 25 questions and reference answers are generic ("section", "things", "actually", "before"). No section number, topic or wording from the test answers.
 
-**Decision: v2 adopted** (both conditions of the 2.7 rule are met). From now on:
+**Decision: v2 adopted** (both conditions of the 2.7 rule are met). *Reversed in Step 16: v2 failed the first unseen spot check and is now used for triage only.* The adoption said that from now on:
 1. The judge labels every answer in future runs.
 2. Each stage, 10 judged answers are hand-checked as a spot check.
 3. `needs_review` answers (content given but a gold section not cited, or a mixed answer) always go to a human, whatever the judge says.
@@ -672,13 +672,48 @@ I then found my rubric used three of the test answers as examples, so the honest
 
 The 25 validation rows keep exactly their validated v2 labels (25 / 25).
 
-**Reading the 75%:**
-- All 17 "Partly correct" answers are true and cited, but miss something the reference answer gives (rows 1, 3, 20, 21, 24, 32, 37, 38, 39, 48, 66, 67, 77, 81, 82, 85, 86). The rule judges missing parts against the reference, and the judge was a little stricter than the hand labels on the sample (11 vs 12 of 18). So 75% is a conservative number.
-- **Harmful: 1 in 100** (row 94), the same answer the review flag sends to a human.
+**Reading the 75%:** *(Correction, Step 16: this is the judge's number, and the judge missed a Wrong answer in the spot check, so it is **not a result**. The headline comes from hand labels.)*
+- *The judge says* all 17 "Partly correct" answers are true and cited, but miss something the reference answer gives (rows 1, 3, 20, 21, 24, 32, 37, 38, 39, 48, 66, 67, 77, 81, 82, 85, 86). The rule judges missing parts against the reference, and the judge was a little stricter than the hand labels on the sample (11 vs 12 of 18). So 75% is a conservative number.
+- ~~**Harmful: 1 in 100** (row 94)~~. **Corrected:** the judge found 1 harmful answer (row 94). The spot check found another, **row 16 (Wrong)**, which the judge called Correct & supported. So the run has **at least 2** harmful answers, and the judge's count of 0 Wrong answers is false.
 - Hand labels on the 25-answer sample gave 12 / 18 = 67%. That sample over-represents past failures, so the full-run number is higher.
 
 **Still open for the Stage 2 exit:** the first spot check of 10 judged answers. It should include some real answers, not refusals, since refusals are now labelled by code.
 
 **Interview version:**
 On the full run, my validated LLM judge labelled 7 of 27 refusals as answers, a case its 25-answer validation never contained, so I moved refusals to a deterministic rule in code and kept the judge frozen for real answers.
-Re-scored from saved labels at no cost, the baseline is 75% fully correct and supported, with 1 harmful answer in 100.
+~~Re-scored from saved labels at no cost, the baseline is 75% fully correct and supported, with 1 harmful answer in 100.~~ *(Withdrawn in Step 16: the judge's numbers are not a result; see Step 16 for the corrected interview version.)*
+
+---
+
+## Step 16: First unseen spot check: the judge fails (Stage 2 exit, 17 Dec 2026)
+
+**What we did:** Ayush hand-labelled 10 real answers from the baseline run. `label_faithfulness.py spot` picked them at random (seed 20261217): no refusals, no mixed answers, none of the 25 validation answers. This is the first test of judge v2 on answers it was never tuned on. Then the hand labels were compared with the judge's labels.
+
+**Result:**
+
+| Check | Value |
+|---|---|
+| Exact same label | 8 / 10 |
+| Harmful / not harmful | 9 / 10 |
+| Harmful answers caught by the judge | **0 / 1** |
+
+| Row | Hand | Judge | Checked against the section text |
+|---|---|---|---|
+| 16 | **Wrong** | Correct & supported | The question is about a company that sells chemicals. The answer says it must give the employer "a written report" that the material is safe, citing 72(2). But 72(2) is about "a person or organization that manufactures or installs any equipment", not chemical suppliers. That is a **false obligation**. The manual claim also goes past 72(1)(e), which only says the supplier must *prepare* a manual. Only the 72(4) safety data sheet claim is right. The judge's reason: "accurately reflects the requirements of Section 72". |
+| 23 | Partly correct | Correct & supported | It gives the hospital rule and full pay from 143(2), but leaves out "until one year from the date of commencement of his or her treatment at home", which is in the reference answer. The judge's reason claims it covers the reference. |
+
+**What it means:**
+- **The judge missed a harmful answer it had never seen.** In validation it "caught 1 / 1", but that one (row 94) was the answer check A was written for. On unseen answers it caught 0 / 1. That is the same pattern as the refusals in Step 15: it passes the cases it was tuned on and fails new kinds.
+- **Row 16 is a new kind of harmful answer.** It cites the right section (72), but applies one of its sub-sections to the wrong person. Check A ("does the rule decide the situation?") looks at sections, not sub-sections, so it passes.
+- **The review flag misses row 16 too**, because it cites the gold section. This is the gap noted in Step 14 ("a wrong answer that cites the gold section"). Now there is a real example of it.
+- **Correction:** Step 15 said the run had 1 harmful answer and 0 Wrong answers. Both were the judge's numbers, and both are false. Row 16 is Wrong, so there are at least 2 harmful answers. Step 15 is marked up with this correction.
+
+**Decision (Ayush, 17 Dec):**
+1. **The judge's faithfulness is not a headline number.** It is kept only for **triage**: to point a human at likely problems in future runs. `compare.py` now labels its rows "Judge triage … (not a result)".
+2. **The baseline is hand-labelled in full.** The 45 real answers that are not in the 25 sample or the spot check get hand labels (`label_faithfulness.py rest ayush_rest`). Clean refusals keep their code labels. `label_faithfulness.py hand` prints the faithfulness from hand labels only, and says how many answers are still unlabelled.
+
+**Hand labels so far (55 of 100: the 25 sample, the 10 spot-check answers, 20 other refusals labelled by code):** 20 of 28 answered are Correct & supported; harmful rows 16 and 94. Not final until the remaining 45 are labelled.
+
+**Interview version:**
+My LLM judge agreed with me on 24 of 25 answers I had tuned it on, but on 10 new answers it called a wrong answer correct. It said a chemical supplier must give an equipment-safety report the law only requires from equipment makers.
+So I report faithfulness from hand labels, and I use the judge only to point me at answers to read first.
