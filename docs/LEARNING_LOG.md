@@ -481,3 +481,48 @@ That turned "add a reranker" from a free accuracy win into a measured trade-off 
 **Interview version:**
 I hand-labelled 25 answers with a 7-label faithfulness rubric. A second labeller agreed on 23 of 25 labels and on every harmful vs safe call, and only one answer in 25 was misleading.
 Both disagreements came from one unclear rule (complete against the question or against the reference?). I wrote the rule down, so the numbers are repeatable and the LLM judge uses the same standard.
+
+---
+
+## Step 13: Noise floor, the same baseline run twice (Stage 2.4, 17 Dec 2026)
+
+**What we did:** re-ran the `rrf` baseline on all 100 questions with the cache off (`tag=rerun1`): same retrieval, same prompt, same model, same temperature. Then `compare.py` compared it with the original run.
+
+**Why:** Gemini is not fully deterministic. Before we call any later change an improvement, we need to know how much the score moves when *nothing* changes. That amount is the noise floor.
+
+**Plan rule (2.4):** if more than 2 outcomes flip, test `temperature=0` as its own experiment.
+
+**Result:**
+
+| Check | Value |
+|---|---|
+| Fresh Gemini calls (not from cache) | 100 / 100 |
+| Retrieved sections identical | 100 / 100 |
+| Outcomes flipped (pile, cited, refused) | **1 / 100** (row 94) |
+| Answer text changed at all | 95 / 100 |
+| Cited sections changed | 10 / 100 (8 are refusals naming different "nearest sections"; 1 is an extra citation in row 22; 1 is row 8) |
+| In pile / cited | 0.96 / 0.96 in both runs |
+| Wrongly refused | 2 (8, 83) → 3 (8, 83, 94) |
+| No-answer refused | 25 / 25 in both runs |
+
+**Decision:** 1 flip is within the rule (≤ 2), so no `temperature=0` experiment. The baseline stays the original `rrf` run. **Noise floor: about 1 question in 100.** A later change that moves only one question is not evidence of an improvement.
+
+**Problem: the one flip is not a real refusal.** In run B, row 94 gives the same misleading 2(m) answer and *then* adds the refusal sentence. `is_refusal` only checks whether the sentence appears anywhere, so this mixed answer counts as "refused". This is the only such answer in either run. Possible fix: a separate "mixed" outcome (content plus a refusal). That changes a metric's definition, so it waits for the Stage 2 checkpoint. It is the same kind of issue as the "nearest sections" note in Step 10.
+
+**What it means for faithfulness:** the 25 hand labels describe run A. Row 94 behaves differently from run to run, so a faithfulness % from a single run also carries about ±1 question of noise.
+
+**Latency and cost (first full fresh run, this Mac, free tier):**
+
+| Part | p50 | p95 |
+|---|---|---|
+| Retrieval (search + reranker) | 3.04 s | 5.53 s |
+| Gemini | 3.06 s | 9.10 s |
+| Whole question | 6.16 s | 11.76 s |
+
+- Average tokens: 3,159 input, 58 output + thinking.
+- Cost per 1,000 questions: 3,159 × $0.25 / 1M + 58 × $1.50 / 1M = $0.000790 + $0.000087 = $0.000877 per question, so **$0.88**. This is higher than the $0.52 estimate in Step 11, because that smoke-test prompt had only 1,823 input tokens. Input tokens are 90% of the cost.
+- Retrieval and Gemini each take about half the typical time. The slow tail (p95) comes mostly from Gemini.
+
+**Interview version:**
+I ran the same baseline twice with nothing changed: 1 of 100 outcomes flipped even though 95 of 100 answer texts differed, so I treat a one-question change as noise.
+The one flip turned out to be a scoring artifact: a misleading answer that also contained the refusal sentence, which my refusal check counted as a refusal.
